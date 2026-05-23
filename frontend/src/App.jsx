@@ -8,9 +8,9 @@ import CourseDetail from "./pages/CourseDetailsUp";
 import About from "./pages/About";
 import FacultyPage from "./pages/FacultyPage";
 import Contact from "./pages/Contact";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
+import PrivacyPolicy from "./pages/LegalPrivacy";
 import TermsConditions from "./pages/TermsConditions";
-import CookiePolicy from "./pages/CookiePolicy.jsx";
+import CookiePolicy from "./pages/LegalCookie";
 // ================= AUTH =================
 import Sign from "./component/Auth/loginSignup";
 import RequireAuth from "./components/RequireAuth";

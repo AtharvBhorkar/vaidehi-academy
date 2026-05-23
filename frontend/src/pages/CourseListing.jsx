@@ -461,8 +461,8 @@ const AllCoursesPage = () => {
         />
 
         <div className="relative z-10 flex flex-col items-center justify-center text-center"
-          style={{ height: "100dvh" }}
           style={{
+            height: "100dvh",
             /* BEFORE: px-4 sm:px-8 — used Tailwind classes that didn't apply inside style prop */
             /* AFTER: symmetric clamp padding so nothing clips on any width ≥ 320px */
             padding: "4.5rem clamp(1.25rem,6vw,5rem)",
