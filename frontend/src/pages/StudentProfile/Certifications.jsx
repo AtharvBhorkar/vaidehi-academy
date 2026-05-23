@@ -26,15 +26,15 @@ const Certificates = () => {
 
   const handleDownloadCertificate = (cert) => {
     const studentName =
-      localStorage.getItem("kaumudi_user_name") ||
-      `${(localStorage.getItem("kaumudi_user_first_name") || "").trim()} ${(localStorage.getItem("kaumudi_user_last_name") || "").trim()}`.trim() ||
+      localStorage.getItem("Vaidehi_user_name") ||
+      `${(localStorage.getItem("Vaidehi_user_first_name") || "").trim()} ${(localStorage.getItem("Vaidehi_user_last_name") || "").trim()}`.trim() ||
       "Student";
 
-    const studentId = localStorage.getItem("kaumudi_user_id") || "KSA-STUDENT";
+    const studentId = localStorage.getItem("Vaidehi_user_id") || "KSA-STUDENT";
     const enrollmentId = cert.enrollmentId || studentId;
     const sanskritName =
-      localStorage.getItem("kaumudi_user_name_sanskrit") ||
-      localStorage.getItem("kaumudi_user_name_hindi") ||
+      localStorage.getItem("Vaidehi_user_name_sanskrit") ||
+      localStorage.getItem("Vaidehi_user_name_hindi") ||
       "श्रद्धेय छात्र";
 
     const html = `
@@ -665,10 +665,10 @@ const Certificates = () => {
             <div class="certificate-header">
                 <div class="logo-container">
                     <div class="certificate-logo">
-                        <img src="${logo}" alt="Kaumudi Sanskrit Academy">
+                        <img src="${logo}" alt="Vaidehi Sanskrit Academy">
                     </div>
                     <div class="academy-info">
-                        <h1 class="academy-name">KAUMUDI SANSKRIT ACADEMY</h1>
+                        <h1 class="academy-name">Vaidehi SANSKRIT ACADEMY</h1>
                         <div class="academy-subtitle">
                             <span>✦</span> Established 2026 <span>✦</span>
                         </div>
@@ -771,7 +771,7 @@ const Certificates = () => {
                 <svg viewBox="0 0 24 24">
                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
                 </svg>
-                Verify at: kaumudiacademy.edu/verify/${cert.certificateId.slice(-6)}
+                Verify at: Vaidehiacademy.edu/verify/${cert.certificateId.slice(-6)}
             </div>
         </div>
     </div>
@@ -866,7 +866,7 @@ const Certificates = () => {
                   })
                 : "—",
               grade: item?.grade || "A+",
-              issuer: "Kaumudi Sanskrit Academy",
+              issuer: "Vaidehi Sanskrit Academy",
               type: item?.type || "Course Completion",
               description: item?.description || "Certificate of Excellence",
               enrollmentId: item?.enrollmentId || "",
@@ -941,7 +941,7 @@ const Certificates = () => {
               </h2>
               <p className="text-gray-600 max-w-md mx-auto mb-8">
                 Complete your first course to earn a prestigious certificate
-                from Kaumudi Sanskrit Academy.
+                from Vaidehi Sanskrit Academy.
               </p>
               <Link
                 to="/allcourses"

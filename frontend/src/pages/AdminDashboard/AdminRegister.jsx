@@ -71,10 +71,10 @@ const AdminRegister = () => {
             // Auto-login after registration
             const loginRes = await loginSuperAdmin(form.email, form.password);
             if (loginRes?.token) {
-                localStorage.setItem("kaumudi_token", loginRes.token);
-                localStorage.setItem("kaumudi_role", "SUPER_ADMIN");
-                localStorage.setItem("kaumudi_user_email", form.email);
-                localStorage.setItem("kaumudi_user_name", form.name);
+                localStorage.setItem("Vaidehi_token", loginRes.token);
+                localStorage.setItem("Vaidehi_role", "SUPER_ADMIN");
+                localStorage.setItem("Vaidehi_user_email", form.email);
+                localStorage.setItem("Vaidehi_user_name", form.name);
                 setAuthToken(loginRes.token);
                 navigate("/admin/dashboard");
             } else {
@@ -99,8 +99,8 @@ const AdminRegister = () => {
             className="min-h-screen bg-[#F4ECE1] flex items-center justify-center px-4"
         >
             <SEO
-                title="Admin Register | Kaumudi Sanskrit Academy"
-                description="Create an administrator account for Kaumudi Sanskrit Academy."
+                title="Admin Register | Vaidehi Sanskrit Academy"
+                description="Create an administrator account for Vaidehi Sanskrit Academy."
                 canonicalPath="/admin-register"
                 robots="noindex, nofollow"
                 og={{ type: "website" }}
@@ -121,7 +121,7 @@ const AdminRegister = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#5c1c11]/70 via-[#5c1c11]/30 to-transparent flex items-end p-8">
                         <div className="text-white">
                             <h2 className="text-xl font-semibold">
-                                KAUMUDI Sanskrit Academy
+                                Vaidehi Sanskrit Academy
                             </h2>
                             <p className="text-xs opacity-80 mt-1">
                                 Traditional Knowledge • Modern Administration

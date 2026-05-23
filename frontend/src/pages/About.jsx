@@ -122,12 +122,12 @@ export default function About() {
   return (
     <div className="w-full overflow-x-hidden">
       <SEO
-        title="About Us | Kaumudi Sanskrit Academy by Graphura India"
-        description="Learn more about Kaumudi Sanskrit Academy and our mission to spread Sanskrit education. A premier venture of Graphura India Private Limited."
+        title="About Us | Vaidehi Sanskrit Academy by Graphura India"
+        description="Learn more about Vaidehi Sanskrit Academy and our mission to spread Sanskrit education. A premier venture of Graphura India Private Limited."
         canonicalPath="/about"
         og={{ type: "website" }}
         keywords={[
-          "About Kaumudi Academy",
+          "About Vaidehi Academy",
           "Graphura India Private Limited",
           "Sanskrit education mission",
           "Sanskrit scholars India",
@@ -256,7 +256,7 @@ export default function About() {
                 className="text-sm sm:text-base leading-relaxed"
                 style={{ color: "rgba(242,230,217,0.78)" }}
               >
-                Over the years, Kaumudi Academy has become a meeting ground for
+                Over the years, Vaidehi Academy has become a meeting ground for
                 traditional scholars and modern researchers, fostering dialogue across
                 generations. Through rigorous textual analysis, oral recitation, and
                 interpretive study, students are guided toward a deeper engagement with
@@ -504,7 +504,7 @@ export default function About() {
               className="font-serif italic text-3xl sm:text-4xl md:text-5xl font-bold"
               style={{ color: "#5A3626" }}
             >
-              Guiding Lights of Kaumudi
+              Guiding Lights of Vaidehi
             </h2>
             <Divider center />
             <p className="text-sm sm:text-base" style={{ color: "#A46A3F" }}>

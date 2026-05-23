@@ -427,11 +427,11 @@ const AllCoursesPage = () => {
       style={{ overflowX: "hidden" }}
     >
       <SEO
-        title="Sanskrit Courses | Kaumudi Sanskrit Academy by Graphura India"
-        description="Explore authentic Sanskrit courses at Kaumudi Sanskrit Academy."
+        title="Sanskrit Courses | Vaidehi Sanskrit Academy by Graphura India"
+        description="Explore authentic Sanskrit courses at Vaidehi Sanskrit Academy."
         canonicalPath="/allcourses"
         og={{ type: "website" }}
-        keywords={["Sanskrit courses online", "Kaumudi Sanskrit Academy"]}
+        keywords={["Sanskrit courses online", "Vaidehi Sanskrit Academy"]}
       />
 
       {/* ══════════════════════════════

@@ -50,7 +50,7 @@ export const sendOtpVerificationMail = async ({
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Verify Your Email - Kaumudi Sanskrit Academy</title>
+      <title>Verify Your Email - VAIDEHI Sanskrit Academy</title>
       <style>
         @media only screen and (max-width: 600px) {
           .container { width: 100% !important; }
@@ -71,11 +71,11 @@ export const sendOtpVerificationMail = async ({
                   <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                     <tr>
                       <td style="background: #74271E; width: 70px; height: 70px; border-radius: 16px; text-align: center; vertical-align: middle; box-shadow: 0 0 25px rgba(214,177,92,0.55);">
-                        <img src="${LOGO_URL}" alt="Kaumudi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
+                        <img src="${LOGO_URL}" alt="Vaidehi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
                       </td>
                     </tr>
                   </table>
-                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 28px; font-weight: 900; letter-spacing: 2px;">KAUMUDI</h1>
+                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 28px; font-weight: 900; letter-spacing: 2px;">Vaidehi</h1>
                   <p style="color: #d6b15c; margin: 0; font-size: 16px; letter-spacing: 0.18em;">SANSKRIT ACADEMY</p>
                 </td>
               </tr>
@@ -90,7 +90,7 @@ export const sendOtpVerificationMail = async ({
                   </p>
                   
                   <p style="color: #2a0b08; line-height: 1.8; font-size: 16px; margin-bottom: 25px;">
-                    Thank you for registering with Kaumudi Sanskrit Academy. Please use the following OTP to verify your email address and complete your registration.
+                    Thank you for registering with Vaidehi Sanskrit Academy. Please use the following OTP to verify your email address and complete your registration.
                   </p>
                   
                   <!-- OTP Box -->
@@ -113,7 +113,7 @@ export const sendOtpVerificationMail = async ({
               <!-- Footer -->
               <tr>
                 <td style="background: linear-gradient(135deg, #2a0b08 0%, #3b120e 100%); padding: 25px; text-align: center; border-top: 2px solid #d6b15c;">
-                  <p style="color: #e6d0bd; margin: 0; font-size: 13px;">This is an automated message from Kaumudi Sanskrit Academy</p>
+                  <p style="color: #e6d0bd; margin: 0; font-size: 13px;">This is an automated message from Vaidehi Sanskrit Academy</p>
                 </td>
               </tr>
             </table>
@@ -126,7 +126,7 @@ export const sendOtpVerificationMail = async ({
 
   await sendEmail({
     to: email,
-    subject: "Verify Your Email - Kaumudi Sanskrit Academy",
+    subject: "Verify Your Email - Vaidehi Sanskrit Academy",
     html,
   });
 };
@@ -158,7 +158,7 @@ export const sendCourseEnrollmentSuccessMail = async ({
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Enrollment Confirmed - Kaumudi Sanskrit Academy</title>
+      <title>Enrollment Confirmed - Vaidehi Sanskrit Academy</title>
       <style>
         @media only screen and (max-width: 600px) {
           .container { width: 100% !important; }
@@ -178,11 +178,11 @@ export const sendCourseEnrollmentSuccessMail = async ({
                   <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                     <tr>
                       <td style="background: #74271E; width: 70px; height: 70px; border-radius: 16px; text-align: center; vertical-align: middle; box-shadow: 0 0 25px rgba(214,177,92,0.55);">
-                        <img src="${LOGO_URL}" alt="Kaumudi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
+                        <img src="${LOGO_URL}" alt="Vaidehi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
                       </td>
                     </tr>
                   </table>
-                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 28px; font-weight: 900; letter-spacing: 2px;">KAUMUDI</h1>
+                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 28px; font-weight: 900; letter-spacing: 2px;">Vaidehi</h1>
                   <p style="color: #d6b15c; margin: 0; font-size: 16px; letter-spacing: 0.18em;">SANSKRIT ACADEMY</p>
                 </td>
               </tr>
@@ -246,7 +246,7 @@ export const sendCourseEnrollmentSuccessMail = async ({
               <!-- Footer -->
               <tr>
                 <td style="background: linear-gradient(135deg, #2a0b08 0%, #3b120e 100%); padding: 25px; text-align: center; border-top: 2px solid #d6b15c;">
-                  <p style="color: #e6d0bd; margin: 0; font-size: 13px;">Kaumudi Sanskrit Academy</p>
+                  <p style="color: #e6d0bd; margin: 0; font-size: 13px;">Vaidehi Sanskrit Academy</p>
                   <p style="color: #d6b15c; margin: 5px 0 0; font-size: 12px;">Kadi, Mehsana, Gujarat, India</p>
                 </td>
               </tr>
@@ -260,7 +260,7 @@ export const sendCourseEnrollmentSuccessMail = async ({
 
   await sendEmail({
     to: studentEmail,
-    subject: "Enrollment Confirmed - Kaumudi Sanskrit Academy",
+    subject: "Enrollment Confirmed - Vaidehi Sanskrit Academy",
     html,
   });
 };
@@ -281,7 +281,7 @@ export const sendAdminCredentialsMail = async ({
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Admin Credentials - Kaumudi Sanskrit Academy</title>
+      <title>Admin Credentials - Vaidehi Sanskrit Academy</title>
       <style>
         @media only screen and (max-width: 600px) {
           .container { width: 100% !important; }
@@ -302,11 +302,11 @@ export const sendAdminCredentialsMail = async ({
                   <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                     <tr>
                       <td style="background: #74271E; width: 70px; height: 70px; border-radius: 16px; text-align: center; vertical-align: middle; box-shadow: 0 0 25px rgba(214,177,92,0.55);">
-                        <img src="${LOGO_URL}" alt="Kaumudi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
+                        <img src="${LOGO_URL}" alt="Vaidehi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
                       </td>
                     </tr>
                   </table>
-                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 32px; font-weight: 900; letter-spacing: 2px;">KAUMUDI</h1>
+                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 32px; font-weight: 900; letter-spacing: 2px;">Vaidehi</h1>
                   <p style="color: #d6b15c; margin: 0; font-size: 16px; letter-spacing: 0.18em;">SANSKRIT ACADEMY</p>
                 </td>
               </tr>
@@ -321,7 +321,7 @@ export const sendAdminCredentialsMail = async ({
                   </p>
                   
                   <p style="color: #2a0b08; line-height: 1.8; font-size: 16px; margin-bottom: 25px;">
-                    Your administrator account for Kaumudi Sanskrit Academy has been successfully created. You now have access to the administrative dashboard where you can manage courses, students, and academy operations.
+                    Your administrator account for Vaidehi Sanskrit Academy has been successfully created. You now have access to the administrative dashboard where you can manage courses, students, and academy operations.
                   </p>
                   
                   <!-- Credentials Box -->
@@ -368,7 +368,7 @@ export const sendAdminCredentialsMail = async ({
               <!-- Footer -->
               <tr>
                 <td style="background: linear-gradient(135deg, #2a0b08 0%, #3b120e 100%); padding: 25px; text-align: center; border-top: 2px solid #d6b15c;">
-                  <p style="color: #e6d0bd; margin: 0 0 10px; font-size: 14px;">This is an automated message from Kaumudi Sanskrit Academy</p>
+                  <p style="color: #e6d0bd; margin: 0 0 10px; font-size: 14px;">This is an automated message from Vaidehi Sanskrit Academy</p>
                   <p style="color: #d6b15c; margin: 0; font-size: 13px;">Kadi, Mehsana, Gujarat, India</p>
                 </td>
               </tr>
@@ -382,7 +382,7 @@ export const sendAdminCredentialsMail = async ({
 
   await sendEmail({
     to: adminEmail,
-    subject: "Your Admin Account Credentials - Kaumudi Sanskrit Academy",
+    subject: "Your Admin Account Credentials - Vaidehi Sanskrit Academy",
     html,
   });
 };
@@ -403,7 +403,7 @@ export const sendResetPasswordMail = async ({
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Password Reset - Kaumudi Sanskrit Academy</title>
+      <title>Password Reset - Vaidehi Sanskrit Academy</title>
       <style>
         @media only screen and (max-width: 600px) {
           .container { width: 100% !important; }
@@ -423,11 +423,11 @@ export const sendResetPasswordMail = async ({
                   <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                     <tr>
                       <td style="background: #74271E; width: 70px; height: 70px; border-radius: 16px; text-align: center; vertical-align: middle; box-shadow: 0 0 25px rgba(214,177,92,0.55);">
-                        <img src="${LOGO_URL}" alt="Kaumudi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
+                        <img src="${LOGO_URL}" alt="Vaidehi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
                       </td>
                     </tr>
                   </table>
-                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 28px; font-weight: 900; letter-spacing: 2px;">KAUMUDI</h1>
+                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 28px; font-weight: 900; letter-spacing: 2px;">Vaidehi</h1>
                   <p style="color: #d6b15c; margin: 0; font-size: 16px; letter-spacing: 0.18em;">SANSKRIT ACADEMY</p>
                 </td>
               </tr>
@@ -442,7 +442,7 @@ export const sendResetPasswordMail = async ({
                   </p>
                   
                   <p style="color: #2a0b08; line-height: 1.8; font-size: 16px; margin-bottom: 25px;">
-                    We received a request to reset your password for your Kaumudi Sanskrit Academy account. Click the button below to create a new password.
+                    We received a request to reset your password for your Vaidehi Sanskrit Academy account. Click the button below to create a new password.
                   </p>
                   
                   <!-- Reset Button -->
@@ -474,7 +474,7 @@ export const sendResetPasswordMail = async ({
               <!-- Footer -->
               <tr>
                 <td style="background: linear-gradient(135deg, #2a0b08 0%, #3b120e 100%); padding: 25px; text-align: center; border-top: 2px solid #d6b15c;">
-                  <p style="color: #e6d0bd; margin: 0; font-size: 13px;">This is an automated message from Kaumudi Sanskrit Academy</p>
+                  <p style="color: #e6d0bd; margin: 0; font-size: 13px;">This is an automated message from Vaidehi Sanskrit Academy</p>
                 </td>
               </tr>
             </table>
@@ -487,7 +487,7 @@ export const sendResetPasswordMail = async ({
 
   await sendEmail({
     to: userEmail,
-    subject: "Password Reset Request - Kaumudi Sanskrit Academy",
+    subject: "Password Reset Request - Vaidehi Sanskrit Academy",
     html,
   });
 };
@@ -504,7 +504,7 @@ export const sendInquiryMailToAdmin = async (inquiry) => {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>New Course Inquiry - Kaumudi Sanskrit Academy</title>
+      <title>New Course Inquiry - Vaidehi Sanskrit Academy</title>
       <style>
         @media only screen and (max-width: 600px) {
           .container { width: 100% !important; }
@@ -526,7 +526,7 @@ export const sendInquiryMailToAdmin = async (inquiry) => {
                   <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                     <tr>
                       <td style="background: #74271E; width: 60px; height: 60px; border-radius: 16px; text-align: center; vertical-align: middle; box-shadow: 0 0 25px rgba(214,177,92,0.55);">
-                        <img src="${LOGO_URL}" alt="Kaumudi Sanskrit Academy" style="width: 50px; height: 50px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
+                        <img src="${LOGO_URL}" alt="Vaidehi Sanskrit Academy" style="width: 50px; height: 50px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
                       </td>
                     </tr>
                   </table>
@@ -617,7 +617,7 @@ export const sendInquiryMailToAdmin = async (inquiry) => {
     "/smtp/email",
     {
       sender: {
-        name: "Kaumudi Sanskrit Academy",
+        name: "Vaidehi Sanskrit Academy",
         email: config.BREVO_SENDER_EMAIL,
       },
       to: [
@@ -626,7 +626,7 @@ export const sendInquiryMailToAdmin = async (inquiry) => {
           name: "Admin",
         },
       ],
-      subject: "New Course Inquiry - Kaumudi Sanskrit Academy",
+      subject: "New Course Inquiry - Vaidehi Sanskrit Academy",
       htmlContent: html,
     },
     {
@@ -653,7 +653,7 @@ export const sendContactMailToAdmin = async (contact) => {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>New Contact Form - Kaumudi Sanskrit Academy</title>
+      <title>New Contact Form - Vaidehi Sanskrit Academy</title>
       <style>
         @media only screen and (max-width: 600px) {
           .container { width: 100% !important; }
@@ -674,7 +674,7 @@ export const sendContactMailToAdmin = async (contact) => {
                   <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                     <tr>
                       <td style="background: #74271E; width: 60px; height: 60px; border-radius: 16px; text-align: center; vertical-align: middle; box-shadow: 0 0 25px rgba(214,177,92,0.55);">
-                        <img src="${LOGO_URL}" alt="Kaumudi Sanskrit Academy" style="width: 50px; height: 50px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
+                        <img src="${LOGO_URL}" alt="Vaidehi Sanskrit Academy" style="width: 50px; height: 50px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
                       </td>
                     </tr>
                   </table>
@@ -749,7 +749,7 @@ export const sendContactMailToAdmin = async (contact) => {
 
   await sendEmail({
     to: config.ADMIN_EMAIL,
-    subject: "New Contact Form Submission - Kaumudi Sanskrit Academy",
+    subject: "New Contact Form Submission - Vaidehi Sanskrit Academy",
     html,
   });
 };
@@ -766,7 +766,7 @@ export const sendSubscriptionConfirmation = async ({ email }) => {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Welcome to Kaumudi Sanskrit Academy</title>
+      <title>Welcome to Vaidehi Sanskrit Academy</title>
       <style>
         @media only screen and (max-width: 600px) {
           .container { width: 100% !important; }
@@ -787,11 +787,11 @@ export const sendSubscriptionConfirmation = async ({ email }) => {
                   <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                     <tr>
                       <td style="background: #74271E; width: 80px; height: 80px; border-radius: 16px; text-align: center; vertical-align: middle; box-shadow: 0 0 25px rgba(214,177,92,0.55);">
-                        <img src="${LOGO_URL}" alt="Kaumudi Sanskrit Academy" style="width: 70px; height: 70px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
+                        <img src="${LOGO_URL}" alt="Vaidehi Sanskrit Academy" style="width: 70px; height: 70px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
                       </td>
                     </tr>
                   </table>
-                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 36px; font-weight: 900; letter-spacing: 2px;">KAUMUDI</h1>
+                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 36px; font-weight: 900; letter-spacing: 2px;">Vaidehi</h1>
                   <p style="color: #d6b15c; margin: 0; font-size: 18px; letter-spacing: 0.18em;">SANSKRIT ACADEMY</p>
                 </td>
               </tr>
@@ -806,7 +806,7 @@ export const sendSubscriptionConfirmation = async ({ email }) => {
                   </p>
                   
                   <p style="color: #2a0b08; line-height: 1.8; font-size: 16px; margin-bottom: 25px;">
-                    Thank you for subscribing to Kaumudi Sanskrit Academy. You are now part of a community dedicated to reviving and preserving the timeless wisdom of Sanskrit.
+                    Thank you for subscribing to Vaidehi Sanskrit Academy. You are now part of a community dedicated to reviving and preserving the timeless wisdom of Sanskrit.
                   </p>
                   
                   <p style="color: #74271E; font-weight: 600; margin-bottom: 15px; font-size: 18px;">As a subscriber, you'll receive:</p>
@@ -914,7 +914,7 @@ export const sendSubscriptionConfirmation = async ({ email }) => {
               <tr>
                 <td style="background: linear-gradient(135deg, #2a0b08 0%, #3b120e 100%); padding: 30px; text-align: center; border-top: 2px solid #d6b15c;">
                   <p style="color: #d6b15c; margin: 0 0 15px; font-size: 14px;">
-                    © 2026 Kaumudi Sanskrit Academy. All Wisdom Reserved.
+                    © 2026 Vaidehi Sanskrit Academy. All Wisdom Reserved.
                   </p>
                   <p style="margin: 0;">
                     <a href="${config.FRONTEND_URL}/privacy" style="color: #e6d0bd; text-decoration: none; margin: 0 12px; font-size: 13px;">Privacy</a>
@@ -935,7 +935,7 @@ export const sendSubscriptionConfirmation = async ({ email }) => {
 
   await sendEmail({
     to: email,
-    subject: "Welcome to Kaumudi Sanskrit Academy - Subscription Confirmed",
+    subject: "Welcome to Vaidehi Sanskrit Academy - Subscription Confirmed",
     html,
   });
 };
@@ -957,7 +957,7 @@ export const sendSubscriptionAdminNotification = async ({ email }) => {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>New Subscriber Alert - Kaumudi Sanskrit Academy</title>
+      <title>New Subscriber Alert - Vaidehi Sanskrit Academy</title>
       <style>
         @media only screen and (max-width: 600px) {
           .container { width: 100% !important; }
@@ -980,11 +980,11 @@ export const sendSubscriptionAdminNotification = async ({ email }) => {
                   <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                     <tr>
                       <td style="background: #74271E; width: 70px; height: 70px; border-radius: 16px; text-align: center; vertical-align: middle; box-shadow: 0 0 25px rgba(214,177,92,0.55);">
-                        <img src="${LOGO_URL}" alt="Kaumudi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
+                        <img src="${LOGO_URL}" alt="Vaidehi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
                       </td>
                     </tr>
                   </table>
-                  <h1 style="color: #ffffff; margin: 10px 0 5px; font-size: 28px; font-weight: 900; letter-spacing: 1px;">KAUMUDI SANSKRIT ACADEMY</h1>
+                  <h1 style="color: #ffffff; margin: 10px 0 5px; font-size: 28px; font-weight: 900; letter-spacing: 1px;">Vaidehi SANSKRIT ACADEMY</h1>
                   <p style="color: #d6b15c; margin: 0; font-size: 16px; letter-spacing: 0.18em;">ADMIN NOTIFICATION</p>
                 </td>
               </tr>
@@ -1076,7 +1076,7 @@ export const sendSubscriptionAdminNotification = async ({ email }) => {
               <tr>
                 <td style="background: linear-gradient(135deg, #2a0b08 0%, #3b120e 100%); padding: 20px; text-align: center; border-top: 2px solid #d6b15c;">
                   <p style="margin: 0; color: #e6d0bd; font-size: 13px; line-height: 1.6;">
-                    This is an automated notification from Kaumudi Sanskrit Academy<br>
+                    This is an automated notification from Vaidehi Sanskrit Academy<br>
                     <span style="color: #d6b15c;">Kadi, Mehsana, Gujarat, India</span>
                   </p>
                 </td>
@@ -1091,7 +1091,7 @@ export const sendSubscriptionAdminNotification = async ({ email }) => {
 
   await sendEmail({
     to: config.ADMIN_EMAIL,
-    subject: "New Subscriber Alert - Kaumudi Sanskrit Academy",
+    subject: "New Subscriber Alert - Vaidehi Sanskrit Academy",
     html,
   });
 };
@@ -1108,7 +1108,7 @@ export const sendInquiryAcknowledgementToUser = async (inquiry) => {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Thank You for Your Inquiry - Kaumudi Sanskrit Academy</title>
+      <title>Thank You for Your Inquiry - Vaidehi Sanskrit Academy</title>
       <style>
         @media only screen and (max-width: 600px) {
           .container { width: 100% !important; }
@@ -1128,11 +1128,11 @@ export const sendInquiryAcknowledgementToUser = async (inquiry) => {
                   <table cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
                     <tr>
                       <td style="background: #74271E; width: 70px; height: 70px; border-radius: 16px; text-align: center; vertical-align: middle; box-shadow: 0 0 25px rgba(214,177,92,0.55);">
-                        <img src="${LOGO_URL}" alt="Kaumudi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
+                        <img src="${LOGO_URL}" alt="Vaidehi Sanskrit Academy" style="width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto; border-radius: 12px;">
                       </td>
                     </tr>
                   </table>
-                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 28px; font-weight: 900; letter-spacing: 2px;">KAUMUDI</h1>
+                  <h1 style="color: #ffffff; margin: 15px 0 5px; font-size: 28px; font-weight: 900; letter-spacing: 2px;">Vaidehi</h1>
                   <p style="color: #d6b15c; margin: 0; font-size: 16px; letter-spacing: 0.18em;">SANSKRIT ACADEMY</p>
                 </td>
               </tr>
@@ -1211,7 +1211,7 @@ export const sendInquiryAcknowledgementToUser = async (inquiry) => {
               <!-- Footer -->
               <tr>
                 <td style="background: linear-gradient(135deg, #2a0b08 0%, #3b120e 100%); padding: 25px; text-align: center; border-top: 2px solid #d6b15c;">
-                  <p style="color: #e6d0bd; margin: 0; font-size: 13px;">Kaumudi Sanskrit Academy</p>
+                  <p style="color: #e6d0bd; margin: 0; font-size: 13px;">Vaidehi Sanskrit Academy</p>
                   <p style="color: #d6b15c; margin: 5px 0 0; font-size: 12px;">Kadi, Mehsana, Gujarat, India</p>
                 </td>
               </tr>
@@ -1225,7 +1225,7 @@ export const sendInquiryAcknowledgementToUser = async (inquiry) => {
 
   await sendEmail({
     to: inquiry.email,
-    subject: "Thank You for Your Inquiry - Kaumudi Sanskrit Academy",
+    subject: "Thank You for Your Inquiry - Vaidehi Sanskrit Academy",
     html,
   });
 };

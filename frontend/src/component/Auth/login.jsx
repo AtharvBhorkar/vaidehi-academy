@@ -31,15 +31,15 @@ export default function Login() {
           userPayload?.fullName ||
           userPayload?.full_name ||
           (firstName || lastName ? [firstName, lastName].filter(Boolean).join(' ') : null);
-        localStorage.setItem('kaumudi_token', token);
-        localStorage.setItem('kaumudi_role', 'STUDENT');
-        localStorage.setItem('kaumudi_user_email', email);
-        if (firstName) localStorage.setItem('kaumudi_user_first_name', firstName);
-        else localStorage.removeItem('kaumudi_user_first_name');
-        if (lastName) localStorage.setItem('kaumudi_user_last_name', lastName);
-        else localStorage.removeItem('kaumudi_user_last_name');
-        if (name) localStorage.setItem('kaumudi_user_name', name);
-        else localStorage.removeItem('kaumudi_user_name');
+        localStorage.setItem('Vaidehi_token', token);
+        localStorage.setItem('Vaidehi_role', 'STUDENT');
+        localStorage.setItem('Vaidehi_user_email', email);
+        if (firstName) localStorage.setItem('Vaidehi_user_first_name', firstName);
+        else localStorage.removeItem('Vaidehi_user_first_name');
+        if (lastName) localStorage.setItem('Vaidehi_user_last_name', lastName);
+        else localStorage.removeItem('Vaidehi_user_last_name');
+        if (name) localStorage.setItem('Vaidehi_user_name', name);
+        else localStorage.removeItem('Vaidehi_user_name');
         setAuthToken(token);
       }
       navigate('/student/overview', { replace: true });

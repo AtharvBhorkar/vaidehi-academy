@@ -469,9 +469,9 @@ const CourseDetails = () => {
           <div class="watermark"></div>
           <div class="header">
             <div class="brand">
-              <img src="${logo}" alt="Kaumudi Sanskrit Academy" />
+              <img src="${logo}" alt="Vaidehi Sanskrit Academy" />
               <div>
-                <div class="org">Kaumudi Sanskrit Academy</div>
+                <div class="org">Vaidehi Sanskrit Academy</div>
                 <div class="tag">प्राचीन ज्ञान • आधुनिक पद्धति</div>
               </div>
             </div>
@@ -539,8 +539,8 @@ const CourseDetails = () => {
             }
           </div>
           <div class="footer">
-            <div>© Kaumudi Sanskrit Academy</div>
-            <div class="badge">www.kaumudi.academy</div>
+            <div>© Vaidehi Sanskrit Academy</div>
+            <div class="badge">www.Vaidehi.academy</div>
           </div>
           <div class="actions">
             <button class="btn" onclick="window.print()">Print</button>
@@ -584,7 +584,7 @@ const CourseDetails = () => {
   return (
     <div className="bg-[#FBF4E2] min-h-screen font-sans-serif text-[#2D2417]">
       <SEO
-        title={`${courseData.title} | Kaumudi Sanskrit Academy`}
+        title={`${courseData.title} | Vaidehi Sanskrit Academy`}
         description={
           courseData.description?.slice(0, 160) ||
           "Explore this Sanskrit course with our expert Acharyas."
@@ -600,10 +600,10 @@ const CourseDetails = () => {
             name: courseData.title,
             description:
               courseData.description ||
-              "Sanskrit course by Kaumudi Sanskrit Academy",
+              "Sanskrit course by Vaidehi Sanskrit Academy",
             provider: {
               "@type": "Organization",
-              name: "Kaumudi Sanskrit Academy",
+              name: "Vaidehi Sanskrit Academy",
             },
             educationalLevel: courseData.level || "All Levels",
             inLanguage: courseData.language || "sa",

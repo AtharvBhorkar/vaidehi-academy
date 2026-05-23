@@ -277,7 +277,7 @@ export default function Navbar() {
               whileTap={{ scale: 0.96 }}
               style={{ width: 48, height: 48, display: "grid", placeItems: "center", padding: 6, flexShrink: 0 }}
             >
-              <img src={logo} alt="Kaumudi Logo" style={{ width: "100%", filter: "brightness(1.1) contrast(1.05)" }} />
+              <img src={logo} alt="Vaidehi Logo" style={{ width: "100%", filter: "brightness(1.1) contrast(1.05)" }} />
             </motion.div>
 
             <div style={{ lineHeight: 1.15 }}>
@@ -291,7 +291,7 @@ export default function Navbar() {
                   textShadow: "0 0 14px rgba(214,177,92,0.4)",
                 }}
               >
-                KAUMUDI
+                VAIDEHI
               </div>
               <div style={{
                 fontSize: 9,

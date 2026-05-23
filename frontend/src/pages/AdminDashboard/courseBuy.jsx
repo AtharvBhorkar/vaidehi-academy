@@ -444,7 +444,7 @@ const EnrollmentPage = () => {
         currency: "INR",
         order_id: orderResponse.orderId,
 
-        name: "Kaumudi Trust",
+        name: "Vaidehi Trust",
         description:
           paymentType === "EMI"
             ? `EMI Payment (1/3) for ${courseData.courseName}`
@@ -578,7 +578,7 @@ const EnrollmentPage = () => {
   return (
     <div className="min-h-screen bg-[#f1e4c8] py-16 px-4 md:px-11 font-sans-serif relative overflow-hidden">
       <SEO
-        title="Checkout | Kaumudi Sanskrit Academy"
+        title="Checkout | Vaidehi Sanskrit Academy"
         description="Secure enrollment checkout."
         canonicalPath="/courseBuy"
         robots="noindex, nofollow"

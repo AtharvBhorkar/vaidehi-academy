@@ -39,7 +39,7 @@ export default function StudentProfile() {
 
   const [profile, setProfile] = useState({
     name: "Rajesh Sharma",
-    email: "rajesh.sharma@kaumudi.edu",
+    email: "rajesh.sharma@Vaidehi.edu",
     phone: "+91 98765 43210",
     dob: "1995-06-15",
     address: "123 Sanskrit Nagar",

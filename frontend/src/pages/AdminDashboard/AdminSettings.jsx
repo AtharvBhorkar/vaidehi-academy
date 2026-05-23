@@ -23,7 +23,7 @@ const AdminSettings = () => {
 
   const [profile, setProfile] = useState({
     name: "Admin User",
-    email: "admin@kaumudi.com"
+    email: "admin@Vaidehi.com"
   });
 
   const [coursePref, setCoursePref] = useState({
@@ -45,7 +45,7 @@ const AdminSettings = () => {
   });
 
   const [branding, setBranding] = useState({
-    academyName: "KAUMUDI Sanskrit Academy",
+    academyName: "Vaidehi Sanskrit Academy",
     tagline: "Preserving Tradition through Technology",
     accent: "#6b1d14"
   });

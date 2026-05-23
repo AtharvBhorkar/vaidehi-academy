@@ -283,9 +283,9 @@ const FeePurchase = () => {
       }
 
       const userFirstName =
-        localStorage.getItem("kaumudi_user_first_name") || "";
-      const userLastName = localStorage.getItem("kaumudi_user_last_name") || "";
-      const userEmail = localStorage.getItem("kaumudi_user_email") || "";
+        localStorage.getItem("Vaidehi_user_first_name") || "";
+      const userLastName = localStorage.getItem("Vaidehi_user_last_name") || "";
+      const userEmail = localStorage.getItem("Vaidehi_user_email") || "";
 
       console.log("Creating Razorpay with amount:", orderResponse.amount);
 
@@ -294,7 +294,7 @@ const FeePurchase = () => {
         amount: orderResponse.amount,
         currency: "INR",
         order_id: orderResponse.orderId,
-        name: "Kaumudi Trust",
+        name: "Vaidehi Trust",
         description:
           paymentMode === "EMI"
             ? `EMI Installment for ${item.desc}`
@@ -387,18 +387,18 @@ const FeePurchase = () => {
 
     // Get user details from localStorage
     const studentName =
-      localStorage.getItem("kaumudi_user_name") ||
-      `${(localStorage.getItem("kaumudi_user_first_name") || "").trim()} ${(localStorage.getItem("kaumudi_user_last_name") || "").trim()}`.trim() ||
+      localStorage.getItem("Vaidehi_user_name") ||
+      `${(localStorage.getItem("Vaidehi_user_first_name") || "").trim()} ${(localStorage.getItem("Vaidehi_user_last_name") || "").trim()}`.trim() ||
       "Student";
-    const studentEmail = localStorage.getItem("kaumudi_user_email") || "";
-    const studentId = localStorage.getItem("kaumudi_user_id") || "";
+    const studentEmail = localStorage.getItem("Vaidehi_user_email") || "";
+    const studentId = localStorage.getItem("Vaidehi_user_id") || "";
     // Use studentPhone from state (fetched from profile), fallback to localStorage
     const phone = studentPhone || 
-      localStorage.getItem("kaumudi_user_phone") ||
-      localStorage.getItem("kaumudi_user_whatsapp") ||
+      localStorage.getItem("Vaidehi_user_phone") ||
+      localStorage.getItem("Vaidehi_user_whatsapp") ||
       "-";
     const studentAddress =
-      localStorage.getItem("kaumudi_user_address") || "Not Provided";
+      localStorage.getItem("Vaidehi_user_address") || "Not Provided";
 
     // Calculate financial details
     const basePrice = item.originalAmount || 0;
@@ -822,10 +822,10 @@ const FeePurchase = () => {
             <div class="receipt-header">
                 <div class="institution-info">
                     <div class="institution-logo">
-                        <img src="${logo}" alt="Kaumudi Logo" />
+                        <img src="${logo}" alt="Vaidehi Logo" />
                     </div>
                     <div class="institution-text">
-                        <h1>Kaumudi Sanskrit Academy</h1>
+                        <h1>Vaidehi Sanskrit Academy</h1>
                         <p>Education for Excellence</p>
                     </div>
                 </div>
@@ -837,7 +837,7 @@ const FeePurchase = () => {
                     </div>
                 </div>
                 
-                <div class="watermark">KAUMUDI ACADEMY</div>
+                <div class="watermark">Vaidehi ACADEMY</div>
             </div>
             
             <div class="receipt-content">
@@ -936,7 +936,7 @@ const FeePurchase = () => {
                 <div class="signature-area">
                     <div class="signature-line"></div>
                     <div class="signature-text">Authorized Signatory</div>
-                    <div style="font-size: 11px; color: #74271E; font-weight: 800; margin-top: 5px;">KAUMUDI SANSKRIT ACADEMY</div>
+                    <div style="font-size: 11px; color: #74271E; font-weight: 800; margin-top: 5px;">Vaidehi SANSKRIT ACADEMY</div>
                 </div>
             </div>
         </div>
@@ -956,7 +956,7 @@ const FeePurchase = () => {
             const element = document.getElementById('receipt-container');
             const opt = {
                 margin: 0,
-                filename: 'Kaumudi_Receipt_${item.paymentId ? item.paymentId.slice(-6) : "Receipt"}.pdf',
+                filename: 'Vaidehi_Receipt_${item.paymentId ? item.paymentId.slice(-6) : "Receipt"}.pdf',
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: { 
                     scale: 2, 

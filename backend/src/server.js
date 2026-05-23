@@ -48,7 +48,7 @@ app.post("/api/send-otp", async (req, res) => {
   otpStore[email] = otp;
 
   const mailOptions = {
-    from: `"Kaumudi Trust" <${process.env.EMAIL_USER}>`,
+    from: `"Vaidehi Trust" <${process.env.EMAIL_USER}>`,
     to: email,
     subject: "Enrollment Verification OTP",
     html: `<h3>Namaste!</h3><p>Aapka verification code hai: <b>${otp}</b></p>`,

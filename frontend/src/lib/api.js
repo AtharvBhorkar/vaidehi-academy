@@ -7,9 +7,9 @@ export const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  // Check for both token keys - "kaumudi_token" for students, "token" for other users
+  // Check for both token keys - "Vaidehi_token" for students, "token" for other users
   let token =
-    localStorage.getItem("kaumudi_token") || localStorage.getItem("token");
+    localStorage.getItem("Vaidehi_token") || localStorage.getItem("token");
 
   if (token && token !== "null" && token !== "undefined") {
     config.headers.Authorization = `Bearer ${token}`;
@@ -27,13 +27,13 @@ api.interceptors.response.use(
       error.response?.data?.message?.includes("deactivated")
     ) {
       // Clear all student auth data
-      localStorage.removeItem("kaumudi_token");
-      localStorage.removeItem("kaumudi_user_email");
-      localStorage.removeItem("kaumudi_user_id");
-      localStorage.removeItem("kaumudi_role");
-      localStorage.removeItem("kaumudi_user_first_name");
-      localStorage.removeItem("kaumudi_user_last_name");
-      localStorage.removeItem("kaumudi_user_name");
+      localStorage.removeItem("Vaidehi_token");
+      localStorage.removeItem("Vaidehi_user_email");
+      localStorage.removeItem("Vaidehi_user_id");
+      localStorage.removeItem("Vaidehi_role");
+      localStorage.removeItem("Vaidehi_user_first_name");
+      localStorage.removeItem("Vaidehi_user_last_name");
+      localStorage.removeItem("Vaidehi_user_name");
       delete api.defaults.headers.common.Authorization;
 
       // Redirect to login page

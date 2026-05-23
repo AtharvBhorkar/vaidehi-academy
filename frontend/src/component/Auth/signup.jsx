@@ -46,8 +46,8 @@ export default function Signup() {
       console.log("Registering student with:", { firstName, lastName, email, password });
       
       await registerStudent({ firstName, lastName, email, password });
-      localStorage.setItem("kaumudi_user_name", `${firstName} ${lastName}`.trim());
-      localStorage.setItem("kaumudi_user_email", email);
+      localStorage.setItem("Vaidehi_user_name", `${firstName} ${lastName}`.trim());
+      localStorage.setItem("Vaidehi_user_email", email);
       setSuccess("Account created successfully. Redirecting to login...");
       setTimeout(() => navigate("/login"), 1200);
     } catch (err) {

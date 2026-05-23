@@ -105,7 +105,7 @@ export default function SEO({
     /* =========================
        OPEN GRAPH + TWITTER
     ========================== */
-    const siteName = "Kaumudi Sanskrit Academy";
+    const siteName = "Vaidehi Sanskrit Academy";
 
     // Safe image handling
     let ogImage = og?.image;

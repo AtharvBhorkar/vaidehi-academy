@@ -73,7 +73,7 @@ const AdminLayout = () => {
   return (
     <div className="bg-[#f1e4c8] min-h-screen w-full overflow-x-hidden">
       <SEO
-        title="Admin • Dashboard | Kaumudi Sanskrit Academy"
+        title="Admin • Dashboard | Vaidehi Sanskrit Academy"
         description="Admin dashboard."
         canonicalPath="/admin"
         robots="noindex, nofollow"

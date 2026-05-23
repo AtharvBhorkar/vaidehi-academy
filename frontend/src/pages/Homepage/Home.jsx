@@ -41,12 +41,12 @@ export default function Home() {
       style={{ overflowX: "hidden" }}
     >
       <SEO
-        title="Kaumudi Sanskrit Academy | Learn Sanskrit with Experts"
-        description="Kaumudi Sanskrit Academy, a venture of Graphura India Private Limited, offers authentic Sanskrit learning in Paninian Grammar, Vedanta, and Kavya. Join our live online courses today."
+        title="Vaidehi Sanskrit Academy | Learn Sanskrit with Experts"
+        description="Vaidehi Sanskrit Academy, a venture of Graphura India Private Limited, offers authentic Sanskrit learning in Paninian Grammar, Vedanta, and Kavya. Join our live online courses today."
         canonicalPath="/"
         og={{ type: "website" }}
         keywords={[
-          "Kaumudi Sanskrit Academy",
+          "Vaidehi Sanskrit Academy",
           "Graphura India Private Limited",
           "Sanskrit learning platform",
           "Paninian Grammar",
@@ -62,14 +62,14 @@ export default function Home() {
           {
             "@context": "https://schema.org",
             "@type": "Organization",
-            name: "Kaumudi Sanskrit Academy",
+            name: "Vaidehi Sanskrit Academy",
             url: typeof window !== "undefined" ? window.location.origin : "",
             logo: "/src/assets/logo-bgremove.webp",
           },
           {
             "@context": "https://schema.org",
             "@type": "WebSite",
-            name: "Kaumudi Sanskrit Academy",
+            name: "Vaidehi Sanskrit Academy",
             url: typeof window !== "undefined" ? window.location.origin : "",
             potentialAction: {
               "@type": "SearchAction",

@@ -56,7 +56,7 @@ export const subscribeNewsletter = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Successfully subscribed to Kaumudi Sanskrit Academy newsletter!'
+      message: 'Successfully subscribed to Vaidehi Sanskrit Academy newsletter!'
     });
 
   } catch (error) {

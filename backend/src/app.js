@@ -30,11 +30,11 @@ import cors from "cors";
 // dotenv.config();
 
 // const allowedOrigin = config.FRONTEND_URL || "http://localhost:5173";
-// const allowedOrigin = config.FRONTEND_URL || "kaumudi-academy.vercel.app";
+// const allowedOrigin = config.FRONTEND_URL || "Vaidehi-academy.vercel.app";
 app.use(
   cors({
     origin: [
-      "https://kaumudi-academy-seven.vercel.app",
+      "https://Vaidehi-academy-seven.vercel.app",
       "http://localhost:5173",
     ],
     credentials: true,

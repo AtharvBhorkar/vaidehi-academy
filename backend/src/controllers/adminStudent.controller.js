@@ -42,7 +42,7 @@ export const createStudentByAdmin = async (req, res) => {
 
   if (req.file) {
     const upload = await cloudinary.uploader.upload(req.file.path, {
-      folder: "kaumudi/students"
+      folder: "Vaidehi/students"
     });
 
     imageData = {
@@ -82,7 +82,7 @@ export const updateStudentByAdmin = async (req, res) => {
     }
 
     const upload = await cloudinary.uploader.upload(req.file.path, {
-      folder: "kaumudi/students"
+      folder: "Vaidehi/students"
     });
 
     student.image = {

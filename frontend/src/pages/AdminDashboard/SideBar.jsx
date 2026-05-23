@@ -232,7 +232,7 @@ function Sidebar({
                 exit={{ opacity: 0, x: -10 }}
                 className="ml-3"
               >
-                <h1 className="font-serif font-extrabold text-2xl">KAUMUDI</h1>
+                <h1 className="font-serif font-extrabold text-2xl">Vaidehi</h1>
                 <p className="text-[10px] uppercase font-bold tracking-widest">
                   Sanskrit Academy
                 </p>

@@ -104,8 +104,8 @@ const Settings = () => {
       setHindi(res);
       setSanskrit(res);
       if (res) {
-        localStorage.setItem("kaumudi_user_name_hindi", res);
-        localStorage.setItem("kaumudi_user_name_sanskrit", res);
+        localStorage.setItem("Vaidehi_user_name_hindi", res);
+        localStorage.setItem("Vaidehi_user_name_sanskrit", res);
       }
     });
   }, [romanName]);

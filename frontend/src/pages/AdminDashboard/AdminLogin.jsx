@@ -100,8 +100,8 @@ const AdminLogin = () => {
       className="bg-[#f1e4c8] min-h-screen flex items-center justify-center px-4"
     >
       <SEO
-        title="Admin Login | Kaumudi Sanskrit Academy"
-        description="Secure admin login for Kaumudi Sanskrit Academy."
+        title="Admin Login | Vaidehi Sanskrit Academy"
+        description="Secure admin login for Vaidehi Sanskrit Academy."
         canonicalPath="/admin-login"
         robots="noindex, nofollow"
         og={{ type: "website" }}
@@ -119,7 +119,7 @@ const AdminLogin = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-[#5c1c11]/60 via-transparent to-transparent flex items-end p-8">
             <div className="text-white">
               <h2 className="text-xl font-semibold">
-                KAUMUDI Sanskrit Academy
+                Vaidehi Sanskrit Academy
               </h2>
               <p className="text-xs opacity-80 font-sans mt-1">
                 Traditional Knowledge • Modern Administration
@@ -146,7 +146,7 @@ const AdminLogin = () => {
                 />
                 <input
                   type="email"
-                  placeholder="admin@kaumudi.com"
+                  placeholder="admin@Vaidehi.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="username"

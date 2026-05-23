@@ -37,7 +37,7 @@ export default function Home() {
                 <span className="text-5xl font-serif float-left mr-2 leading-none">
                   F
                 </span>
-                ounded in 2008, Kaumudi Academy was born from a vision to preserve
+                ounded in 2008, Vaidehi Academy was born from a vision to preserve
                 the rhythmic beauty and philosophical depth of Sanskrit
                 literature. What started as a small gathering of scholars in the
                 shadows of the Himalayas has blossomed into a globally recognized

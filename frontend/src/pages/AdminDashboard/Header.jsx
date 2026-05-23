@@ -186,7 +186,7 @@ function Header({ showAlerts, setShowAlerts, mobileOpen, setMobileOpen }) {
 
               {!isMobile && (
                 <span className="text-[11px] text-[#D4AF37]/80 font-medium">
-                  Kaumudi Sanskrit Academy Panel
+                  Vaidehi Sanskrit Academy Panel
                 </span>
               )}
             </div>

@@ -13,7 +13,7 @@ export const createGallery = async (req, res) => {
 
         // Upload to Cloudinary
         const result = await cloudinary.uploader.upload(req.file.path, {
-            folder: "kaumudi-gallery",
+            folder: "Vaidehi-gallery",
         });
 
         const gallery = await Gallery.create({
@@ -62,7 +62,7 @@ export const deleteGallery = async (req, res) => {
 
         // Extract public_id from Cloudinary URL and delete it
         const publicId = gallery.image.split("/").pop().split(".")[0];
-        await cloudinary.uploader.destroy(`kaumudi-gallery/${publicId}`);
+        await cloudinary.uploader.destroy(`Vaidehi-gallery/${publicId}`);
 
         await gallery.deleteOne();
         res.status(200).json({ success: true, message: "Image deleted successfully" });

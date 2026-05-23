@@ -454,7 +454,7 @@ const AuthPage = () => {
                 <GraduationCap size={28} className="text-[#74271E]" />
               </div>
               <span className="font-bold tracking-[0.15em] text-sm">
-                KAUMUDI ACADEMY
+                VAIDEHI ACADEMY
               </span>
             </motion.div>
 
@@ -506,7 +506,7 @@ const AuthPage = () => {
               <div className="flex items-center gap-4 text-[#b8973d]">
                 <div className="w-12 h-[1px] bg-[#b8973d]/50" />
                 <span className="text-[10px] uppercase tracking-widest font-bold">
-                  • Kaumudi Academy
+                  • Vaidehi Academy
                 </span>
               </div>
             </div>
@@ -599,7 +599,7 @@ const AuthPage = () => {
                         type="email"
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="shastri@kaumudi.com"
+                        placeholder="shastri@Vaidehi.com"
                         required
                         className="w-full px-5 py-3 rounded-2xl bg-[#fdfaf2] border border-[#e8dfc4] focus:border-[#b8973d] focus:ring-4 focus:ring-[#b8973d]/10 outline-none transition-all shadow-inner text-sm"
                       />
@@ -720,7 +720,7 @@ const AuthPage = () => {
                       type="email"
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="shastri@kaumudi.com"
+                      placeholder="shastri@Vaidehi.com"
                     />
                   ) : (
                     <div className="space-y-1">
@@ -740,7 +740,7 @@ const AuthPage = () => {
                           type="email"
                           value={formData.email}
                           onChange={handleChange}
-                          placeholder="shastri@kaumudi.com"
+                          placeholder="shastri@Vaidehi.com"
                           required
                           className="w-full px-5 py-3 rounded-2xl bg-[#fdfaf2] border border-[#e8dfc4] focus:border-[#b8973d] focus:ring-4 focus:ring-[#b8973d]/10 outline-none transition-all shadow-inner text-sm"
                         />

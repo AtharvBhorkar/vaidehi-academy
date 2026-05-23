@@ -155,7 +155,7 @@ const Sidebar = () => {
               </div>
               <div>
                 <div className="text-sm font-black tracking-widest uppercase">
-                  KAUMUDI
+                  Vaidehi
                 </div>
                 <div className="text-[10px] tracking-[0.18em] text-white/75">
                   SANSKRIT ACADEMY

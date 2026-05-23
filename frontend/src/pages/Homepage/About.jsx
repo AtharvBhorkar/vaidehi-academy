@@ -116,7 +116,7 @@ const About = () => {
     <section
       className="relative pt-20 pb-8 md:pt-28 md:pb-16"
       style={{ background: "#F2E6D9" }}
-      aria-labelledby="about-kaumudi-heading"
+      aria-labelledby="about-Vaidehi-heading"
     >
       <div className="relative mx-auto max-w-[1320px] px-6">
 
@@ -146,11 +146,11 @@ const About = () => {
 
           {/* Heading */}
           <h2
-            id="about-kaumudi-heading"
+            id="about-Vaidehi-heading"
             className="font-serif text-4xl font-extrabold leading-tight md:text-5xl"
             style={{ color: C.brownDeep }}
           >
-            About Kaumudi Academy
+            About Vaidehi Academy
           </h2>
 
           {/* Lotus divider */}
@@ -261,7 +261,7 @@ const About = () => {
               }}
             >
               <p className="text-base leading-relaxed md:text-lg" style={{ color: C.brown }}>
-                Kaumudi Academy was born from a vision to democratize Sanskrit
+                Vaidehi Academy was born from a vision to democratize Sanskrit
                 education for the modern world. We unite the disciplined scholarship
                 of traditional Pathashalas with digital learning making classical
                 wisdom accessible to seekers everywhere.

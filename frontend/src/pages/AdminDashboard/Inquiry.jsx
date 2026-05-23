@@ -182,7 +182,7 @@ export default function Inquiry() {
             Journey
           </span>{" "}
           <br />
-          with Kaumudi
+          with Vaidehi
         </motion.h2>
 
         <motion.p

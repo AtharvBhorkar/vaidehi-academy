@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 const CurriculumAccordion = ({ curriculumData }) => {
   const [openIndex, setOpenIndex] = useState(-1);
   const navigate = useNavigate();
-  const isLoggedIn = !!localStorage.getItem("kaumudi_token");
+  const isLoggedIn = !!localStorage.getItem("Vaidehi_token");
 
   const fallbackModules = [
     {

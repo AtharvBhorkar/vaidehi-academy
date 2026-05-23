@@ -439,12 +439,12 @@ export default function Contact() {
   return (
     <>
       <SEO
-        title="Contact Us | Kaumudi Sanskrit Academy by Graphura India"
-        description="Connect with Kaumudi Sanskrit Academy for admissions, scholarly inquiries, and Vedic learning support."
+        title="Contact Us | Vaidehi Sanskrit Academy by Graphura India"
+        description="Connect with Vaidehi Sanskrit Academy for admissions, scholarly inquiries, and Vedic learning support."
         canonicalPath="/contact"
         og={{ type: "website" }}
         keywords={[
-          "Contact Kaumudi Academy",
+          "Contact Vaidehi Academy",
           "Sanskrit admission inquiries",
           "Vedic education support",
         ]}
@@ -452,7 +452,7 @@ export default function Contact() {
           {
             "@context": "https://schema.org",
             "@type": "ContactPage",
-            name: "Contact Kaumudi Sanskrit Academy",
+            name: "Contact Vaidehi Sanskrit Academy",
             url:
               (typeof window !== "undefined" ? window.location.origin : "") +
               "/contact",
@@ -600,7 +600,7 @@ export default function Contact() {
                   textTransform: "uppercase",
                 }}
               >
-                KAUMUDI SANSKRIT ACADEMY
+                Vaidehi SANSKRIT ACADEMY
               </span>
               <Lotus />
             </motion.div>
@@ -1065,7 +1065,7 @@ export default function Contact() {
                     </div>
                   </div>
                   <iframe
-                    title="Kaumudi Academy Map"
+                    title="Vaidehi Academy Map"
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2152.510980173506!2d72.32957612395224!3d23.29815853737631!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395c18078321e28f%3A0xdca9292f4989571c!2sKadi%2C%20Gujarat%20384440!5e1!3m2!1sen!2sin!4v1771429182287!5m2!1sen!2sin"
                     style={{
                       flex: 1,

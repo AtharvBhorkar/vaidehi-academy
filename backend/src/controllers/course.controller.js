@@ -57,7 +57,7 @@ export const createCourse = async (req, res) => {
     }
 
     const upload = await cloudinary.uploader.upload(req.file.path, {
-      folder: "kaumudi/courses",
+      folder: "Vaidehi/courses",
     });
     cleanupLocalFile(req.file.path);
 
@@ -180,7 +180,7 @@ export const updateCourse = async (req, res) => {
       }
 
       const upload = await cloudinary.uploader.upload(req.file.path, {
-        folder: "kaumudi/courses",
+        folder: "Vaidehi/courses",
       });
       cleanupLocalFile(req.file.path);
 

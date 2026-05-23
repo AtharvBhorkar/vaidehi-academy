@@ -329,7 +329,7 @@ export default function Footer() {
                   boxShadow: `${NEO.inset}, inset 0 0 0 1px rgba(214,177,92,0.12)`,
                   display: "grid", placeItems: "center", padding: 6,
                 }}>
-                  <img src={logo} alt="Kaumudi logo" style={{ width: "100%", filter: "brightness(1.1)" }} />
+                  <img src={logo} alt="Vaidehi logo" style={{ width: "100%", filter: "brightness(1.1)" }} />
                 </div>
 
                 <div style={{ lineHeight: 1.2 }}>
@@ -339,7 +339,7 @@ export default function Footer() {
                     letterSpacing: "0.2em", color: NEO.gold,
                     textShadow: `0 0 14px rgba(214,177,92,0.4)`,
                   }}>
-                    KAUMUDI
+                    VAIDEHI
                   </div>
                   <div style={{
                     fontSize: 9, fontWeight: 600,
@@ -551,7 +551,7 @@ borderTop: "none",
           >
             {/* copyright */}
             <p style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", letterSpacing: "0.03em", margin: 0 }}>
-              © {year} Kaumudi Sanskrit Academy.{" "}
+              © {year} Vaidehi Sanskrit Academy.{" "}
               <span style={{ color: "rgba(214,177,92,0.45)" }}>All Wisdom Reserved.</span>
             </p>
 

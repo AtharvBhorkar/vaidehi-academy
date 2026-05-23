@@ -56,18 +56,18 @@ import Certificates from "./pages/StudentProfile/Certifications.jsx";
 function PublicLayout() {
   const location = useLocation();
 
-  // Define structured data (JSON-LD) for Kaumudi Academy & Graphura India
+  // Define structured data (JSON-LD) for Vaidehi Academy & Graphura India
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "EducationalOrganization",
-        "@id": "https://kaumudiacademy.in/#organization",
-        name: "Kaumudi Sanskrit Academy",
-        url: "https://kaumudiacademy.in",
+        "@id": "https://Vaidehiacademy.in/#organization",
+        name: "Vaidehi Sanskrit Academy",
+        url: "https://Vaidehiacademy.in",
         logo: {
           "@type": "ImageObject",
-          url: "https://kaumudiacademy.in/assets/logo-bgremove.webp",
+          url: "https://Vaidehiacademy.in/assets/logo-bgremove.webp",
         },
         description:
           "Premier institute for Sanskrit education, specializing in Paninian Grammar, Vedanta, and Vedic studies.",
@@ -79,10 +79,10 @@ function PublicLayout() {
       },
       {
         "@type": "WebSite",
-        "@id": "https://kaumudiacademy.in/#website",
-        url: "https://kaumudiacademy.in",
-        name: "Kaumudi Sanskrit Academy",
-        publisher: { "@id": "https://kaumudiacademy.in/#organization" },
+        "@id": "https://Vaidehiacademy.in/#website",
+        url: "https://Vaidehiacademy.in",
+        name: "Vaidehi Sanskrit Academy",
+        publisher: { "@id": "https://Vaidehiacademy.in/#organization" },
       },
     ],
   };
@@ -90,17 +90,17 @@ function PublicLayout() {
   return (
     <>
       <SEO
-        title="Kaumudi Sanskrit Academy | Learn Sanskrit with Experts"
-        description="Kaumudi Sanskrit Academy, a venture of Graphura India Private Limited, offers authentic Sanskrit learning in Paninian Grammar, Vedanta, and Kavya. Join our live online courses today."
+        title="Vaidehi Sanskrit Academy | Learn Sanskrit with Experts"
+        description="Vaidehi Sanskrit Academy, a venture of Graphura India Private Limited, offers authentic Sanskrit learning in Paninian Grammar, Vedanta, and Kavya. Join our live online courses today."
         canonicalPath={location.pathname}
         og={{
           type: "website",
           image: logo,
-          site_name: "Kaumudi Sanskrit Academy",
+          site_name: "Vaidehi Sanskrit Academy",
         }}
         jsonLd={jsonLd}
         keywords={[
-          "Kaumudi Sanskrit Academy",
+          "Vaidehi Sanskrit Academy",
           "Graphura India Private Limited",
           "Sanskrit learning platform",
           "Paninian Grammar",

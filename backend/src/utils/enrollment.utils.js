@@ -1,5 +1,5 @@
 /**
- * Formats a raw ID into a unique Kaumudi Sanskrit Academy Enrollment ID format.
+ * Formats a raw ID into a unique Vaidehi Sanskrit Academy Enrollment ID format.
  * Format: KSA-YYYY-XXXXXX where XXXXXX is the last 6 characters of the raw ID.
  * 
  * @param {string} rawId - The original ID from the backend.

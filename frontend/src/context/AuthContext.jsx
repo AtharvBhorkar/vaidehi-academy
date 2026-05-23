@@ -21,24 +21,24 @@ export function AuthProvider({ children }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!sessionStorage.getItem("kaumudi_session_started")) {
-      localStorage.removeItem("kaumudi_token");
-      localStorage.removeItem("kaumudi_user_email");
-      localStorage.removeItem("kaumudi_user_id");
-      localStorage.removeItem("kaumudi_role");
-      localStorage.removeItem("kaumudi_user_first_name");
-      localStorage.removeItem("kaumudi_user_last_name");
-      localStorage.removeItem("kaumudi_user_name");
+    if (!sessionStorage.getItem("Vaidehi_session_started")) {
+      localStorage.removeItem("Vaidehi_token");
+      localStorage.removeItem("Vaidehi_user_email");
+      localStorage.removeItem("Vaidehi_user_id");
+      localStorage.removeItem("Vaidehi_role");
+      localStorage.removeItem("Vaidehi_user_first_name");
+      localStorage.removeItem("Vaidehi_user_last_name");
+      localStorage.removeItem("Vaidehi_user_name");
       setAuthToken(null);
-      sessionStorage.setItem("kaumudi_session_started", "1");
+      sessionStorage.setItem("Vaidehi_session_started", "1");
     }
-    const storedToken = localStorage.getItem("kaumudi_token");
-    const storedEmail = localStorage.getItem("kaumudi_user_email");
-    const storedRole = localStorage.getItem("kaumudi_role");
-    const storedId = localStorage.getItem("kaumudi_user_id");
-    const storedFirstName = localStorage.getItem("kaumudi_user_first_name");
-    const storedLastName = localStorage.getItem("kaumudi_user_last_name");
-    const storedName = localStorage.getItem("kaumudi_user_name");
+    const storedToken = localStorage.getItem("Vaidehi_token");
+    const storedEmail = localStorage.getItem("Vaidehi_user_email");
+    const storedRole = localStorage.getItem("Vaidehi_role");
+    const storedId = localStorage.getItem("Vaidehi_user_id");
+    const storedFirstName = localStorage.getItem("Vaidehi_user_first_name");
+    const storedLastName = localStorage.getItem("Vaidehi_user_last_name");
+    const storedName = localStorage.getItem("Vaidehi_user_name");
 
     if (storedToken) {
       setToken(storedToken);
@@ -71,7 +71,7 @@ export function AuthProvider({ children }) {
   const login = (userData, authToken) => {
     // store token and derive id/role from it if possible
     setToken(authToken);
-    localStorage.setItem("kaumudi_token", authToken);
+    localStorage.setItem("Vaidehi_token", authToken);
     setAuthToken(authToken);
 
     const payload = decodeJwt(authToken) || {};
@@ -97,15 +97,15 @@ export function AuthProvider({ children }) {
 
     setUser(nextUser);
     if (nextUser.email)
-      localStorage.setItem("kaumudi_user_email", nextUser.email);
-    if (nextUser.id) localStorage.setItem("kaumudi_user_id", nextUser.id);
-    if (firstName) localStorage.setItem("kaumudi_user_first_name", firstName);
-    else localStorage.removeItem("kaumudi_user_first_name");
-    if (lastName) localStorage.setItem("kaumudi_user_last_name", lastName);
-    else localStorage.removeItem("kaumudi_user_last_name");
-    if (name) localStorage.setItem("kaumudi_user_name", name);
-    else localStorage.removeItem("kaumudi_user_name");
-    localStorage.setItem("kaumudi_role", role);
+      localStorage.setItem("Vaidehi_user_email", nextUser.email);
+    if (nextUser.id) localStorage.setItem("Vaidehi_user_id", nextUser.id);
+    if (firstName) localStorage.setItem("Vaidehi_user_first_name", firstName);
+    else localStorage.removeItem("Vaidehi_user_first_name");
+    if (lastName) localStorage.setItem("Vaidehi_user_last_name", lastName);
+    else localStorage.removeItem("Vaidehi_user_last_name");
+    if (name) localStorage.setItem("Vaidehi_user_name", name);
+    else localStorage.removeItem("Vaidehi_user_name");
+    localStorage.setItem("Vaidehi_role", role);
   };
 
   const logout = (redirectTo = "/") => {
@@ -113,22 +113,22 @@ export function AuthProvider({ children }) {
     setToken(null);
     // Clear all possible localStorage keys
     const keysToRemove = [
-      "kaumudi_token",
-      "kaumudi_user_email",
-      "kaumudi_user_id",
-      "kaumudi_role",
-      "kaumudi_user_first_name",
-      "kaumudi_user_last_name",
-      "kaumudi_user_name",
-      "kaumudi_user_name_hindi",
-      "kaumudi_user_name_sanskrit",
-      "kaumudi_user_phone",
-      "kaumudi_user_whatsapp",
-      "kaumudi_user_address",
+      "Vaidehi_token",
+      "Vaidehi_user_email",
+      "Vaidehi_user_id",
+      "Vaidehi_role",
+      "Vaidehi_user_first_name",
+      "Vaidehi_user_last_name",
+      "Vaidehi_user_name",
+      "Vaidehi_user_name_hindi",
+      "Vaidehi_user_name_sanskrit",
+      "Vaidehi_user_phone",
+      "Vaidehi_user_whatsapp",
+      "Vaidehi_user_address",
       "token", // Just in case admin keys are mixed
     ];
     keysToRemove.forEach((key) => localStorage.removeItem(key));
-    sessionStorage.removeItem("kaumudi_session_started");
+    sessionStorage.removeItem("Vaidehi_session_started");
 
     setAuthToken(null);
     try {
@@ -153,18 +153,18 @@ export function AuthProvider({ children }) {
 
       // Sync with localStorage
       if (nextUser.email)
-        localStorage.setItem("kaumudi_user_email", nextUser.email);
-      if (nextUser.id) localStorage.setItem("kaumudi_user_id", nextUser.id);
+        localStorage.setItem("Vaidehi_user_email", nextUser.email);
+      if (nextUser.id) localStorage.setItem("Vaidehi_user_id", nextUser.id);
       if (nextUser.firstName)
-        localStorage.setItem("kaumudi_user_first_name", nextUser.firstName);
-      else localStorage.removeItem("kaumudi_user_first_name");
+        localStorage.setItem("Vaidehi_user_first_name", nextUser.firstName);
+      else localStorage.removeItem("Vaidehi_user_first_name");
       if (nextUser.lastName)
-        localStorage.setItem("kaumudi_user_last_name", nextUser.lastName);
-      else localStorage.removeItem("kaumudi_user_last_name");
+        localStorage.setItem("Vaidehi_user_last_name", nextUser.lastName);
+      else localStorage.removeItem("Vaidehi_user_last_name");
       if (nextUser.name)
-        localStorage.setItem("kaumudi_user_name", nextUser.name);
-      else localStorage.removeItem("kaumudi_user_name");
-      if (nextUser.role) localStorage.setItem("kaumudi_role", nextUser.role);
+        localStorage.setItem("Vaidehi_user_name", nextUser.name);
+      else localStorage.removeItem("Vaidehi_user_name");
+      if (nextUser.role) localStorage.setItem("Vaidehi_role", nextUser.role);
 
       return nextUser;
     });

@@ -88,17 +88,17 @@ export default function TermsCondition() {
   return (
     <section className="bg-[#FBF4E2] min-h-screen py-10 mb-[-70px]">
       <SEO
-        title="Terms & Conditions | Kaumudi Sanskrit Academy by Graphura India"
-        description="Read the terms and conditions for using Kaumudi Sanskrit Academy services, a venture of Graphura India Private Limited."
+        title="Terms & Conditions | Vaidehi Sanskrit Academy by Graphura India"
+        description="Read the terms and conditions for using Vaidehi Sanskrit Academy services, a venture of Graphura India Private Limited."
         canonicalPath="/terms"
         og={{ type: "website" }}
-        keywords={["Terms and Conditions", "Kaumudi Academy terms", "Graphura India Private Limited legal", "Academy service agreement"]}
+        keywords={["Terms and Conditions", "Vaidehi Academy terms", "Graphura India Private Limited legal", "Academy service agreement"]}
         jsonLd={[
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
             name: "Terms & Conditions",
-            description: "Read the terms and conditions for using Kaumudi Sanskrit Academy services.",
+            description: "Read the terms and conditions for using Vaidehi Sanskrit Academy services.",
             url: (typeof window !== "undefined" ? window.location.origin : "") + "/terms",
           },
           {

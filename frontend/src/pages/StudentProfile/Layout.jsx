@@ -105,7 +105,7 @@ const Layout = () => {
   return (
     <div className="flex h-screen bg-[#f7f1e3] font-sans text-gray-800 overflow-hidden">
       <SEO
-        title={`Student • ${pageTitle} | Kaumudi Sanskrit Academy`}
+        title={`Student • ${pageTitle} | Vaidehi Sanskrit Academy`}
         description="Student dashboard area. Personalized overview, courses, certificates, and settings."
         canonicalPath={location.pathname}
         robots="noindex, nofollow"

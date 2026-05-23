@@ -158,13 +158,13 @@ export default function CookiePolicy() {
       ))}
 
       <SEO
-        title="Cookie Policy | Kaumudi Sanskrit Academy by Graphura India"
-        description="Learn how Kaumudi Sanskrit Academy, a venture of Graphura India Private Limited, uses cookies and how you can control them."
+        title="Cookie Policy | Vaidehi Sanskrit Academy by Graphura India"
+        description="Learn how Vaidehi Sanskrit Academy, a venture of Graphura India Private Limited, uses cookies and how you can control them."
         canonicalPath="/cookies"
         og={{ type: "website" }}
         keywords={[
           "Cookie Policy",
-          "Kaumudi Academy cookies",
+          "Vaidehi Academy cookies",
           "Graphura India Private Limited privacy",
           "Website tracking policy",
         ]}
@@ -174,7 +174,7 @@ export default function CookiePolicy() {
             "@type": "WebPage",
             name: "Cookie Policy",
             description:
-              "Learn how Kaumudi Sanskrit Academy uses cookies and how you can control them.",
+              "Learn how Vaidehi Sanskrit Academy uses cookies and how you can control them.",
             url:
               (typeof window !== "undefined" ? window.location.origin : "") +
               "/cookies",
