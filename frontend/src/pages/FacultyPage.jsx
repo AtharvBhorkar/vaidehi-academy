@@ -4,12 +4,12 @@ import { BookOpen, GraduationCap, Award, ScrollText } from "lucide-react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import heroBgVideo from "../assets/hero-bg1.mp4";
-import faculty1 from "../assets/about/about3.webp";
-import faculty2 from "../assets/about/about4.webp";
-import faculty3 from "../assets/about/about5.webp";
-import faculty4 from "../assets/home/faculty2.webp";
-import faculty5 from "../assets/home/faculty3.webp";
-import faculty6 from "../assets/home/faculty4.webp";
+import faculty1 from "../assets/about/teacher1.jpg";
+import faculty2 from "../assets/about/teacher2.jpg";
+import faculty3 from "../assets/about/teacher3.jpg";
+import faculty4 from "../assets/about/teacher4.jpg";
+import faculty5 from "../assets/about/teacher5.jpg";
+import faculty6 from "../assets/about/teacher6.jpg";
 
 const FacultyPage = () => {
   const [ctaHovered, setCtaHovered] = useState(false);
@@ -17,7 +17,7 @@ const FacultyPage = () => {
   const facultyMembers = [
     {
       name: "Dr. Ananth Narayan",
-      role: "HOD · Vyakarana Shastra",
+      role: "HOD Â· Vyakarana Shastra",
       image: faculty1,
       bio: "A PhD from BHU with 20 years of experience in Paninian Grammar. Expert in the Mahabhashya tradition.",
       subjectIcon: (
@@ -28,18 +28,18 @@ const FacultyPage = () => {
     },
     {
       name: "Acharya Meera Iyer",
-      role: "Dean · Vedic Studies",
+      role: "Dean Â· Vedic Studies",
       image: faculty2,
       bio: "Specializes in Rigveda Bhashya and Advaita Vedanta.",
       subjectIcon: (
         <svg width="18" height="18" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="50" y="78" textAnchor="middle" fontSize="72" fontFamily="serif" fill="#d6b15c">ॐ</text>
+          <text x="50" y="78" textAnchor="middle" fontSize="72" fontFamily="serif" fill="#d6b15c">à¥</text>
         </svg>
       ),
     },
     {
       name: "Pandit Rajiv Misra",
-      role: "Senior Lecturer · Sahitya",
+      role: "Senior Lecturer Â· Sahitya",
       image: faculty3,
       bio: "Scholar in Kavyashastra and Dramaturgy.",
       subjectIcon: (
@@ -50,7 +50,7 @@ const FacultyPage = () => {
     },
     {
       name: "Vidushi Priya Sharma",
-      role: "Instructor · Spoken Sanskrit",
+      role: "Instructor Â· Spoken Sanskrit",
       image: faculty4,
       bio: "Dedicated to conversational Sanskrit.",
       subjectIcon: (
@@ -72,7 +72,7 @@ const FacultyPage = () => {
     },
     {
       name: "Prof. Rahul Dev",
-      role: "Expert · Epigraphy",
+      role: "Expert Â· Epigraphy",
       image: faculty6,
       bio: "Unlocking history through inscriptions.",
       subjectIcon: (
@@ -214,17 +214,10 @@ const FacultyPage = () => {
         }
       `}</style>
 
-      {/* ───────────── HERO ───────────── */}
-      {/* 
-        KEY CHANGE: 
-        - Changed min-h-[90vh] → h-screen (exact full viewport height, no cut)
-        - Added w-screen to video and overlays to guarantee full width
-        - Used h-full on inner motion div so content stays centered in full height
-      */}
+      
       <section
         className="relative min-h-screen w-full flex items-center justify-center text-center overflow-hidden py-20 sm:py-24 md:py-0"
       >
-        {/* Background Video — covers exactly 100vh × 100vw */}
         <video
           autoPlay
           loop
@@ -236,13 +229,10 @@ const FacultyPage = () => {
           <source src={heroBgVideo} type="video/mp4" />
         </video>
 
-        {/* Dark colour overlay */}
         <div
           className="absolute inset-0"
           style={{ backgroundColor: "#5a3626", opacity: 0.2, zIndex: 1 }}
         />
-
-        {/* Radial vignette overlay */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
@@ -251,8 +241,6 @@ const FacultyPage = () => {
               "radial-gradient(ellipse 75% 65% at 50% 50%, rgba(214,177,92,0.20) 0%, rgba(90,54,38,0.50) 55%, rgba(30,18,10,0.20) 100%)",
           }}
         />
-
-        {/* Ambient glow orbs */}
         <motion.div
           animate={{ scale: [1, 1.22, 1], opacity: [0.14, 0.26, 0.14] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
@@ -284,7 +272,6 @@ const FacultyPage = () => {
           style={{ zIndex: 2, top: "15%", right: "10%", background: "radial-gradient(circle, rgba(255,220,120,0.20) 0%, transparent 70%)", filter: "blur(14px)" }}
         />
 
-        {/* Hero Content */}
         <motion.div
           initial={{ opacity: 0, y: 45 }}
           animate={{ opacity: 1, y: 0 }}
@@ -404,14 +391,12 @@ const FacultyPage = () => {
         </motion.div>
       </section>
 
-      {/* ───────────── FACULTY GRID SECTION ───────────── */}
       <section
         className="relative py-14 overflow-hidden"
         style={{
           background: "linear-gradient(160deg, #f2e6d9 0%, #f2e6d9 30%, #f2e6d9 60%, #f2e6d9 100%)",
         }}
       >
-        {/* Ambient background orbs */}
         <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 0 }}>
           <div style={{ position: "absolute", top: "10%", left: "5%", width: 300, height: 300, borderRadius: "50%", background: "radial-gradient(circle, rgba(214,177,92,0.18) 0%, transparent 70%)", filter: "blur(40px)" }} />
           <div style={{ position: "absolute", bottom: "10%", right: "5%", width: 350, height: 350, borderRadius: "50%", background: "radial-gradient(circle, rgba(214,177,92,0.15) 0%, transparent 70%)", filter: "blur(50px)" }} />
@@ -420,7 +405,6 @@ const FacultyPage = () => {
 
         <div className="relative max-w-7xl mx-auto px-6" style={{ zIndex: 1 }}>
 
-          {/* ── SECTION HEADING ── */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -469,7 +453,6 @@ const FacultyPage = () => {
             </p>
           </motion.div>
 
-          {/* ── CARD GRID ── */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
             {facultyMembers.map((member, i) => (
               <motion.div
@@ -488,7 +471,6 @@ const FacultyPage = () => {
                   boxShadow: "0 16px 32px rgba(120, 80, 20, 0.15), 0 8px 8px rgba(120, 80, 20, 0.10), inset 0 1px 0 rgba(255,255,255,0.70)",
                 }}
               >
-                {/* Image area */}
                 <div
                   className="relative overflow-hidden w-full p-2"
                   style={{ aspectRatio: "4/3" }}
@@ -523,7 +505,6 @@ const FacultyPage = () => {
                   </div>
                 </div>
 
-                {/* Content area */}
                 <div
                   className="flex flex-col flex-1 px-6 pt-5 pb-5"
                   style={{
@@ -544,7 +525,6 @@ const FacultyPage = () => {
                     position: "relative",
                   }}
                 >
-                  {/* Overlay */}
                   <div style={{
                     position: "absolute",
                     inset: 0,
@@ -629,7 +609,6 @@ const FacultyPage = () => {
         </div>
       </section>
 
-      {/* ───────────── CTA ───────────── */}
       <section
         className="relative py-28 text-center text-white overflow-hidden"
         onMouseEnter={() => setCtaHovered(true)}

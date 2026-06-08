@@ -39,7 +39,6 @@ function CarvedPanel({ variant }) {
           "inset 2px 2px 8px oklch(0.5 0.06 60 / 0.15), inset -2px -2px 8px oklch(0.05 0.012 35 / 0.6), 8px 10px 24px oklch(0.05 0.012 35 / 0.7), -4px -4px 12px oklch(0.45 0.05 55 / 0.15)",
       }}
     >
-      {/* Inner glow */}
       <div
         className="absolute inset-2 rounded-t-[92px] rounded-b-[14px] pointer-events-none"
         style={{
@@ -123,7 +122,6 @@ function BigCard({ icon, title, description, cta, carving, to }) {
           "-8px -8px 20px oklch(0.45 0.05 55 / 0.15), 12px 14px 30px oklch(0.05 0.012 35 / 0.8), inset 2px 2px 4px oklch(0.5 0.06 60 / 0.12), inset -2px -2px 4px oklch(0.05 0.012 35 / 0.5)",
       }}
     >
-      {/* Inner highlight overlay */}
       <div
         className="pointer-events-none absolute inset-0 rounded-[30px]"
         style={{
@@ -131,7 +129,6 @@ function BigCard({ icon, title, description, cta, carving, to }) {
             "linear-gradient(145deg, oklch(0.55 0.06 60 / 0.18) 0%, transparent 40%, transparent 60%, oklch(0.05 0.012 35 / 0.25) 100%)",
         }}
       />
-      {/* Top-right rivet */}
       <span
         className="absolute right-5 top-5 h-2.5 w-2.5 rounded-full"
         style={{
@@ -182,7 +179,7 @@ function BigCard({ icon, title, description, cta, carving, to }) {
               whileHover={{ y: -2 }}
               whileTap={{ y: 0, scale: 0.98 }}
               transition={{ type: "spring", stiffness: 400, damping: 20 }}
-              className="group mt-6 inline-flex items-center gap-2 rounded-full px-7 py-3 text-[14px] font-semibold text-[oklch(0.98_0.02_75)]"
+              className="group mt-6 inline-flex items-center gap-2 rounded-full px-7 py-3 text-[14px] font-semibold text-[oklch(0.98_0.02_75)]  cursor-pointer"
               style={{
                 background:
                   "linear-gradient(135deg, oklch(0.62 0.12 60), oklch(0.48 0.1 50))",
@@ -211,7 +208,6 @@ const Learning = () => {
           "linear-gradient(145deg, oklch(0.28 0.04 42) 0%, oklch(0.20 0.032 38) 50%, oklch(0.28 0.04 42) 100%)",
       }}
     >
-      {/* Top-left glow */}
       <div
         className="pointer-events-none absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full opacity-40 blur-3xl"
         style={{
@@ -219,7 +215,6 @@ const Learning = () => {
             "radial-gradient(circle, oklch(0.6 0.09 65 / 0.5), transparent 70%)",
         }}
       />
-      {/* Vignette */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -227,8 +222,7 @@ const Learning = () => {
             "radial-gradient(ellipse at center, transparent 40%, oklch(0.1 0.02 38 / 0.7) 100%)",
         }}
       />
-      {/* Subtle noise/texture */}
-      <div
+       <div
         className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-overlay"
         style={{
           backgroundImage:
@@ -244,12 +238,10 @@ const Learning = () => {
           viewport={{ once: true, margin: "-80px" }}
           className="grid gap-8 lg:grid-cols-12"
         >
-          {/* ===== LEFT COLUMN ===== */}
-          <div className="lg:col-span-5 flex flex-col gap-8">
+           <div className="lg:col-span-5 flex flex-col gap-8">
             <motion.div variants={fadeUp} className="text-center items-center flex flex-col">
-              {/* Pill label */}
-              <div
-                className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 mb-8"
+               <div
+                className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 mb-5"
                 style={{
                   background:
                     "linear-gradient(145deg, oklch(0.32 0.042 42), oklch(0.26 0.038 40))",
@@ -305,13 +297,11 @@ const Learning = () => {
               </p>
             </motion.div>
 
-            {/* Two small offset feature cards */}
-            <motion.div variants={fadeUp} className="flex gap-5 mt-2">
-              {/* Cream card */}
-              <motion.div
+             <motion.div variants={fadeUp} className="flex gap-5 mt-2">
+               <motion.div
                 whileHover={{ y: -6, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 280, damping: 22 }}
-                className="relative flex-1 rounded-[26px] p-6 h-[220px] flex flex-col justify-between"
+                className="relative flex-1 rounded-[26px] p-5 sm:p-6 min-h-[220px] flex flex-col justify-between overflow-hidden"
                 style={{
                   background:
                     "linear-gradient(145deg, oklch(0.88 0.04 72), oklch(0.78 0.055 65))",
@@ -320,7 +310,7 @@ const Learning = () => {
                 }}
               >
                 <div
-                  className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl"
+                  className="mb-5 flex h-12 min-h-12 w-12 min-w-12 shrink-0 items-center justify-center rounded-2xl"
                   style={{
                     background:
                       "linear-gradient(145deg, oklch(0.55 0.1 58), oklch(0.38 0.07 48))",
@@ -330,7 +320,7 @@ const Learning = () => {
                 >
                   <BookOpen className="h-5 w-5 text-[oklch(0.96_0.025_75)]" />
                 </div>
-                <h4 className="font-serif text-lg font-semibold text-[oklch(0.32_0.04_45)]">
+                <h4 className="font-serif text-base sm:text-lg font-semibold leading-tight text-[oklch(0.32_0.04_45)]">
                   Ancestral Methods
                 </h4>
                 <p className="mt-2 text-[13px] leading-relaxed text-[oklch(0.45_0.04_45)]">
@@ -345,11 +335,10 @@ const Learning = () => {
                 />
               </motion.div>
 
-              {/* Terracotta card */}
-              <motion.div
+               <motion.div
                 whileHover={{ y: -6, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 280, damping: 22 }}
-                className="relative flex-1 rounded-[26px] p-6 h-[220px] flex flex-col justify-between"
+                className="relative flex-1 rounded-[26px] p-5 sm:p-6 min-h-[220px] flex flex-col justify-between overflow-hidden"
                 style={{
                   background:
                     "linear-gradient(145deg, oklch(0.52 0.12 42), oklch(0.38 0.1 38))",
@@ -358,7 +347,7 @@ const Learning = () => {
                 }}
               >
                 <div
-                  className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl"
+                  className="mb-5 flex h-12 min-h-12 w-12 min-w-12 shrink-0 items-center justify-center rounded-2xl"
                   style={{
                     background:
                       "linear-gradient(145deg, oklch(0.94 0.028 75), oklch(0.78 0.05 65))",
@@ -371,7 +360,7 @@ const Learning = () => {
                 <h4 className="font-serif text-lg font-semibold text-[oklch(0.96_0.025_75)]">
                   Modern Delivery
                 </h4>
-                <p className="mt-2 text-[13px] leading-relaxed text-[oklch(0.9_0.03_70)]">
+                <p className="mt-2 text-xs sm:text-[13px] leading-relaxed break-words text-[oklch(0.9_0.03_70)]">
                   Interactive digital portals and live HD sessions.
                 </p>
                 <div
@@ -385,8 +374,7 @@ const Learning = () => {
             </motion.div>
           </div>
 
-          {/* ===== RIGHT COLUMN ===== */}
-          <div className="lg:col-span-7 flex flex-col gap-8">
+           <div className="lg:col-span-7 flex flex-col gap-8">
             <BigCard
               icon={<Globe className="h-6 w-6 text-[oklch(0.96_0.025_75)]" />}
               title="Online Academy"

@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import home1 from "../../assets/home/home1.mp4";
 import { Link } from "react-router-dom";
 
-// ─── Animation variants ────────────────────────────────────────────────────
 const fadeLeft = {
   hidden: { opacity: 0, x: -40 },
   show: { opacity: 1, x: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
@@ -24,7 +23,6 @@ const cardItem = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
-// ─── Design tokens ─────────────────────────────────────────────────────────
 const C = {
   terracotta: "#B86A45",
   cinnamon: "#9B5235",
@@ -44,7 +42,6 @@ const shadow = {
   ctaHover: "0 12px 32px rgba(184,106,69,0.56), 0 0 20px rgba(209,154,91,0.30)",
 };
 
-// ─── Icons ─────────────────────────────────────────────────────────────────
 const TempleIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
     strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
@@ -91,7 +88,6 @@ const ArrowIcon = () => (
   </svg>
 );
 
-// ─── Feature data ──────────────────────────────────────────────────────────
 const features = [
   {
     icon: <AcharyaIcon />,
@@ -110,7 +106,6 @@ const features = [
   },
 ];
 
-// ─── Component ─────────────────────────────────────────────────────────────
 const About = () => {
   return (
     <section
@@ -120,7 +115,6 @@ const About = () => {
     >
       <div className="relative mx-auto max-w-[1320px] px-6">
 
-        {/* ── Centered Header Block ────────────────────────────────────── */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -128,7 +122,6 @@ const About = () => {
           viewport={{ once: true, amount: 0.4 }}
           className="mb-14 flex flex-col items-center gap-5 text-center"
         >
-          {/* OUR STORY pill */}
           <div
             className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em]"
             style={{
@@ -144,7 +137,6 @@ const About = () => {
             Our Story
           </div>
 
-          {/* Heading */}
           <h2
             id="about-Vaidehi-heading"
             className="font-serif text-4xl font-extrabold leading-tight md:text-5xl"
@@ -153,7 +145,6 @@ const About = () => {
             About Vaidehi Academy
           </h2>
 
-          {/* Lotus divider */}
           <div className="flex items-center gap-3">
             <div
               className="h-[3px] w-16 rounded-full"
@@ -169,10 +160,8 @@ const About = () => {
           </div>
         </motion.div>
 
-        {/* ── Two-column grid ──────────────────────────────────────────── */}
         <div className="grid items-center gap-16 md:grid-cols-[1.1fr_1fr]">
 
-          {/* LEFT — Image */}
           <motion.div
             variants={fadeLeft}
             initial="hidden"
@@ -202,7 +191,6 @@ const About = () => {
                 />
               </div>
 
-              {/* Badge — top-left */}
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -222,7 +210,6 @@ const About = () => {
 </motion.span>
               </motion.div>
 
-              {/* Badge — bottom-right */}
               <motion.div
                 animate={{ y: [0, 8, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
@@ -244,7 +231,6 @@ const About = () => {
             </div>
           </motion.div>
 
-          {/* RIGHT — Content */}
           <motion.div
             variants={fadeRight}
             initial="hidden"
@@ -252,7 +238,6 @@ const About = () => {
             viewport={{ once: true, amount: 0.3 }}
             className="relative space-y-7"
           >
-            {/* Inset text box */}
             <div
               className="space-y-5 rounded-3xl p-6"
               style={{
@@ -273,7 +258,6 @@ const About = () => {
               </p>
             </div>
 
-            {/* Feature pill cards */}
             <motion.ul
               variants={staggerCards}
               initial="hidden"
@@ -307,14 +291,13 @@ const About = () => {
               ))}
             </motion.ul>
 
-            {/* CTA */}
             <div className="pt-4 flex justify-center md:justify-start">
               <Link to="/about">
                 <motion.button
                   whileHover={{ y: -3, scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                  className="group inline-flex items-center gap-3 rounded-full px-8 py-4 text-base font-semibold tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                  className="group inline-flex items-center gap-3 rounded-full px-8 py-4 text-base font-semibold tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 cursor-pointer"
                   style={{
                     background: `linear-gradient(135deg, ${C.terracotta} 0%, ${C.brownDeep} 100%)`,
                     color: "#F5EDE3",

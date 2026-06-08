@@ -21,6 +21,352 @@ import {
   toggleStaffPayment,
 } from "../../lib/api";
 
+/* ─── Decorative SVG motifs ─────────────────────────────────────── */
+const MandalaRing = ({ size = 120, opacity = 0.08, className = "" }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 120 120"
+    className={`pointer-events-none select-none ${className}`}
+    style={{ opacity }}
+  >
+    <circle
+      cx="60"
+      cy="60"
+      r="55"
+      fill="none"
+      stroke="#D4AF37"
+      strokeWidth="0.8"
+      strokeDasharray="4 3"
+    />
+    <circle
+      cx="60"
+      cy="60"
+      r="44"
+      fill="none"
+      stroke="#D4AF37"
+      strokeWidth="0.5"
+    />
+    <circle
+      cx="60"
+      cy="60"
+      r="32"
+      fill="none"
+      stroke="#D4AF37"
+      strokeWidth="0.8"
+      strokeDasharray="2 4"
+    />
+    <circle
+      cx="60"
+      cy="60"
+      r="18"
+      fill="none"
+      stroke="#D4AF37"
+      strokeWidth="0.5"
+    />
+    {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => (
+      <line
+        key={i}
+        x1="60"
+        y1="5"
+        x2="60"
+        y2="22"
+        stroke="#D4AF37"
+        strokeWidth="0.7"
+        transform={`rotate(${deg} 60 60)`}
+      />
+    ))}
+    {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => (
+      <polygon
+        key={i}
+        points="60,26 63,34 57,34"
+        fill="#D4AF37"
+        transform={`rotate(${deg} 60 60)`}
+      />
+    ))}
+  </svg>
+);
+
+const DiamondDivider = () => (
+  <div className="flex items-center gap-2 my-1">
+    <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]/40" />
+    <div className="w-1.5 h-1.5 bg-[#D4AF37] rotate-45 flex-shrink-0" />
+    <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]/40" />
+  </div>
+);
+
+const CornerOrnament = ({ position = "tl", size = 28 }) => {
+  const corners = {
+    tl: "top-0 left-0",
+    tr: "top-0 right-0 rotate-90",
+    br: "bottom-0 right-0 rotate-180",
+    bl: "bottom-0 left-0 -rotate-90",
+  };
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      className={`absolute ${corners[position]} pointer-events-none select-none`}
+      style={{ opacity: 0.35 }}
+    >
+      <path
+        d="M2 2 L14 2 L2 14 Z"
+        fill="none"
+        stroke="#D4AF37"
+        strokeWidth="1"
+      />
+      <path d="M2 2 L8 2 L2 8 Z" fill="#D4AF37" />
+      <circle cx="16" cy="16" r="1.5" fill="#D4AF37" />
+    </svg>
+  );
+};
+
+/* ─── Stat Card ─────────────────────────────────────────────────── */
+const StatCard = ({ label, value, icon: Icon, delay = 0 }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 24, scale: 0.95 }}
+    animate={{ opacity: 1, y: 0, scale: 1 }}
+    transition={{ delay, type: "spring", stiffness: 260, damping: 22 }}
+    className="relative overflow-hidden rounded-2xl bg-[#FBF4E2] shadow-lg border border-[#D4AF37]/20 group"
+    style={{
+      boxShadow:
+        "0 4px 24px rgba(107,29,20,0.08), inset 0 1px 0 rgba(212,175,55,0.15)",
+    }}
+  >
+    {/* Sheen */}
+    <div className="absolute inset-0 bg-gradient-to-br from-[#D4AF37]/5 via-transparent to-[#6b1d14]/5 pointer-events-none" />
+    <CornerOrnament position="tl" />
+    <CornerOrnament position="br" />
+    <div className="px-6 py-5 flex items-center gap-4">
+      <div
+        className="w-12 h-12 rounded-xl bg-[#6b1d14] flex items-center justify-center shadow-md flex-shrink-0"
+        style={{ boxShadow: "0 4px 12px rgba(107,29,20,0.35)" }}
+      >
+        <Icon size={22} className="text-[#D4AF37]" />
+      </div>
+      <div>
+        <p className="text-[11px] uppercase tracking-widest font-bold text-[#856966]">
+          {label}
+        </p>
+        <motion.h3
+          key={value}
+          initial={{ scale: 1.3, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="text-3xl font-black text-[#6b1d14] leading-none mt-0.5"
+        >
+          {value}
+        </motion.h3>
+      </div>
+    </div>
+    {/* Bottom accent bar */}
+    <div className="h-0.5 w-full bg-gradient-to-r from-[#6b1d14]/60 via-[#D4AF37] to-[#6b1d14]/60" />
+  </motion.div>
+);
+
+/* ─── Faculty Card ──────────────────────────────────────────────── */
+const FacultyCard = ({
+  f,
+  onEdit,
+  onDelete,
+  onToggleStatus,
+  deletingId,
+  statusUpdatingId,
+  formatMoney,
+}) => (
+  <motion.div
+    layout
+    initial={{ opacity: 0, y: 28, scale: 0.97 }}
+    animate={{ opacity: 1, y: 0, scale: 1 }}
+    exit={{ opacity: 0, scale: 0.94, y: -10 }}
+    whileHover={{ y: -4, boxShadow: "0 16px 48px rgba(107,29,20,0.18)" }}
+    transition={{ type: "spring", stiffness: 280, damping: 26 }}
+    className="relative overflow-hidden rounded-3xl bg-[#FBF4E2] border border-[#D4AF37]/25 group"
+    style={{
+      boxShadow:
+        "0 4px 20px rgba(107,29,20,0.09), inset 0 1px 0 rgba(212,175,55,0.12)",
+    }}
+  >
+    {/* Warm gradient wash */}
+    <div className="absolute inset-0 bg-gradient-to-br from-[#D4AF37]/6 via-transparent to-[#6b1d14]/4 pointer-events-none" />
+
+    {/* Gold top stripe */}
+    <div className="h-1 w-full bg-gradient-to-r from-[#6b1d14] via-[#D4AF37] to-[#6b1d14]" />
+
+    {/* Corner ornaments */}
+    <CornerOrnament position="tl" size={24} />
+    <CornerOrnament position="br" size={24} />
+
+    {/* Subtle mandala in bg */}
+    <MandalaRing
+      size={140}
+      opacity={0.045}
+      className="absolute -right-8 -bottom-8"
+    />
+
+    <div className="relative p-5">
+      {/* Header row */}
+      <div className="flex items-start gap-3 mb-3">
+        <div
+          className="w-13 h-13 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-md"
+          style={{
+            background: "linear-gradient(135deg, #6b1d14 0%, #9a2a1f 100%)",
+            boxShadow: "0 4px 14px rgba(107,29,20,0.4)",
+            width: 52,
+            height: 52,
+          }}
+        >
+          <MdPerson size={26} className="text-[#D4AF37]" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-black text-[#6b1d14] text-base truncate leading-tight">
+            {f.name}
+          </h3>
+          <p className="text-xs text-[#856966] font-medium mt-0.5 truncate">
+            {f.course}
+          </p>
+          <div className="flex items-center gap-1.5 mt-1.5">
+            <span
+              className={`text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-wider ${
+                f.status === "ACTIVE"
+                  ? "bg-emerald-100 text-emerald-700 border border-emerald-200"
+                  : "bg-zinc-100 text-zinc-500 border border-zinc-200"
+              }`}
+            >
+              {f.status}
+            </span>
+          </div>
+        </div>
+        {/* Action cluster */}
+        <div className="flex flex-col gap-1.5 items-center">
+          <motion.button
+            onClick={() => onEdit(f)}
+            whileHover={{ scale: 1.2 }}
+            whileTap={{ scale: 0.85 }}
+            className="w-8 h-8 rounded-lg bg-[#D4AF37]/15 flex items-center justify-center text-[#6b1d14] hover:bg-[#D4AF37]/30 transition"
+          >
+            <MdEdit size={15} />
+          </motion.button>
+          <motion.button
+            onClick={() => onDelete(f.id)}
+            disabled={deletingId === f.id}
+            whileHover={{ scale: 1.2 }}
+            whileTap={{ scale: 0.85 }}
+            className="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center text-red-500 hover:bg-red-100 transition disabled:opacity-50"
+          >
+            <MdDelete size={15} />
+          </motion.button>
+          <motion.button
+            onClick={() => onToggleStatus(f)}
+            disabled={statusUpdatingId === f.id}
+            whileHover={{ scale: 1.2 }}
+            whileTap={{ scale: 0.85 }}
+            className={`w-8 h-8 rounded-lg flex items-center justify-center transition disabled:opacity-50 ${
+              f.status === "ACTIVE"
+                ? "bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
+                : "bg-zinc-100 text-zinc-500 hover:bg-zinc-200"
+            }`}
+          >
+            {f.status === "ACTIVE" ? (
+              <MdToggleOn size={18} />
+            ) : (
+              <MdToggleOff size={18} />
+            )}
+          </motion.button>
+        </div>
+      </div>
+
+      <DiamondDivider />
+
+      {/* Salary grid */}
+      <div className="grid grid-cols-2 gap-2 mt-3">
+        {[
+          { label: "Base Salary", value: formatMoney(f.salary) },
+          {
+            label: "Net Salary",
+            value: formatMoney(f.netSalary),
+            highlight: true,
+          },
+        ].map(({ label, value, highlight }) => (
+          <div
+            key={label}
+            className={`rounded-xl p-3 ${
+              highlight
+                ? "bg-[#6b1d14] text-white"
+                : "bg-[#D4AF37]/10 text-[#4A2B07]"
+            }`}
+          >
+            <p
+              className={`text-[9px] uppercase tracking-widest font-bold mb-0.5 ${highlight ? "text-[#D4AF37]/80" : "text-[#856966]"}`}
+            >
+              {label}
+            </p>
+            <p
+              className={`text-sm font-black flex items-center gap-0.5 ${highlight ? "text-[#D4AF37]" : ""}`}
+            >
+              <span className="text-[10px]">₹</span>
+              {value}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {(Number(f.bonus) > 0 || Number(f.deduction) > 0) && (
+        <div className="flex gap-2 mt-2">
+          {Number(f.bonus) > 0 && (
+            <div className="flex-1 rounded-lg bg-emerald-50 border border-emerald-100 px-3 py-1.5 text-center">
+              <p className="text-[9px] text-emerald-600 font-bold uppercase tracking-wider">
+                Bonus
+              </p>
+              <p className="text-xs font-black text-emerald-700">
+                ₹{formatMoney(f.bonus)}
+              </p>
+            </div>
+          )}
+          {Number(f.deduction) > 0 && (
+            <div className="flex-1 rounded-lg bg-red-50 border border-red-100 px-3 py-1.5 text-center">
+              <p className="text-[9px] text-red-500 font-bold uppercase tracking-wider">
+                Deduction
+              </p>
+              <p className="text-xs font-black text-red-600">
+                ₹{formatMoney(f.deduction)}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  </motion.div>
+);
+
+/* ─── Input Field ───────────────────────────────────────────────── */
+const FormField = ({ label, icon: Icon, error, children, delay = 0 }) => (
+  <motion.div
+    initial={{ opacity: 0, x: 18 }}
+    animate={{ opacity: 1, x: 0 }}
+    transition={{ delay, type: "spring", stiffness: 260, damping: 24 }}
+    className="space-y-1.5"
+  >
+    <label className="text-[10px] font-black text-[#6b1d14] uppercase tracking-widest flex items-center gap-1.5">
+      {Icon && <Icon size={12} />}
+      {label}
+    </label>
+    {children}
+    {error && (
+      <p className="text-[10px] text-red-500 font-semibold flex items-center gap-1">
+        <span className="w-1 h-1 rounded-full bg-red-500 inline-block" />{" "}
+        {error}
+      </p>
+    )}
+  </motion.div>
+);
+
+const inputCls = (err) =>
+  `w-full px-4 py-3 rounded-xl bg-white/80 border-2 ${
+    err ? "border-red-400" : "border-[#D4AF37]/30 focus:border-[#D4AF37]"
+  } focus:outline-none transition-all text-[#6b1d14] placeholder-[#856966]/50 text-sm shadow-sm focus:shadow-md focus:bg-white`;
+
+/* ─── Main Component ────────────────────────────────────────────── */
 const FacultyManagement = () => {
   const [loading, setLoading] = useState(true);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -30,7 +376,6 @@ const FacultyManagement = () => {
   const [statusUpdatingId, setStatusUpdatingId] = useState(null);
   const [paymentUpdatingId, setPaymentUpdatingId] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
-
   const [faculty, setFaculty] = useState([]);
 
   const [form, setForm] = useState({
@@ -42,7 +387,6 @@ const FacultyManagement = () => {
     deduction: "",
     status: "ACTIVE",
   });
-
   const [validationErrors, setValidationErrors] = useState({});
 
   useEffect(() => {
@@ -72,11 +416,10 @@ const FacultyManagement = () => {
           setFaculty(mapped);
         }
       } catch (err) {
-        if (mounted) {
+        if (mounted)
           setError(
             err?.response?.data?.message || "Failed to load faculty list.",
           );
-        }
       } finally {
         if (mounted) setLoading(false);
       }
@@ -87,18 +430,12 @@ const FacultyManagement = () => {
     };
   }, []);
 
-  /* ================= STATS ================= */
-
   const stats = useMemo(() => {
     const total = faculty.length;
     const active = faculty.filter((f) => f.status === "ACTIVE").length;
     const inactive = faculty.filter((f) => f.status === "INACTIVE").length;
-    const paid = faculty.filter((f) => f.paid).length;
-    const pending = total - paid;
-    return { total, active, inactive, paid, pending };
+    return { total, active, inactive };
   }, [faculty]);
-
-  /* ================= ADD FACULTY ================= */
 
   const resetForm = () => {
     setForm({
@@ -138,53 +475,23 @@ const FacultyManagement = () => {
     setSubmitting(true);
     setError("");
     setValidationErrors({});
-
-    // Validate numeric fields
     const errors = {};
-
-    // Salary validation
-    const salaryStr = String(form.salary || "");
     const salaryNum = Number(form.salary);
-    if (!form.salary || salaryStr.trim() === "") {
+    if (!form.salary || String(form.salary).trim() === "")
       errors.salary = "Salary is required";
-    } else if (isNaN(salaryNum) || salaryNum < 0) {
-      errors.salary = "Salary must be a valid positive number";
-    }
-
-    // Bonus validation (optional but must be valid if provided)
-    const bonusStr = String(form.bonus || "");
-    if (bonusStr && bonusStr.trim() !== "") {
-      const bonusNum = Number(form.bonus);
-      if (isNaN(bonusNum) || bonusNum < 0) {
-        errors.bonus = "Bonus must be a valid positive number";
-      }
-    }
-
-    // Deduction validation (optional but must be valid if provided)
-    const deductionStr = String(form.deduction || "");
-    if (deductionStr && deductionStr.trim() !== "") {
-      const deductionNum = Number(form.deduction);
-      if (isNaN(deductionNum) || deductionNum < 0) {
-        errors.deduction = "Deduction must be a valid positive number";
-      }
-    }
-
-    // Name validation
-    if (!form.name || form.name.trim() === "") {
-      errors.name = "Faculty name is required";
-    }
-
-    // Role validation
-    if (!form.role || form.role.trim() === "") {
-      errors.role = "Faculty role is required";
-    }
-
+    else if (isNaN(salaryNum) || salaryNum < 0)
+      errors.salary = "Must be a valid positive number";
+    if (form.bonus && isNaN(Number(form.bonus)))
+      errors.bonus = "Must be a valid number";
+    if (form.deduction && isNaN(Number(form.deduction)))
+      errors.deduction = "Must be a valid number";
+    if (!form.name?.trim()) errors.name = "Faculty name is required";
+    if (!form.role?.trim()) errors.role = "Faculty role is required";
     if (Object.keys(errors).length > 0) {
       setValidationErrors(errors);
       setSubmitting(false);
       return;
     }
-
     try {
       const requestPayload = {
         name: form.name,
@@ -195,7 +502,6 @@ const FacultyManagement = () => {
         deduction: form.deduction || 0,
         status: form.status || "ACTIVE",
       };
-
       const response = editingId
         ? await updateStaff(editingId, requestPayload)
         : await createStaff(requestPayload);
@@ -229,7 +535,6 @@ const FacultyManagement = () => {
             status: form.status || "ACTIVE",
             paid: false,
           };
-
       setFaculty((prev) =>
         editingId
           ? prev.map((f) => (f.id === editingId ? next : f))
@@ -238,7 +543,7 @@ const FacultyManagement = () => {
       resetForm();
       setDrawerOpen(false);
     } catch (err) {
-      setError(err?.response?.data?.message || "Failed to add faculty.");
+      setError(err?.response?.data?.message || "Failed to save faculty.");
     } finally {
       setSubmitting(false);
     }
@@ -251,7 +556,7 @@ const FacultyManagement = () => {
       await deleteStaff(id);
       setFaculty((prev) => prev.filter((f) => f.id !== id));
     } catch (err) {
-      setError(err?.response?.data?.message || "Failed to delete faculty.");
+      setError(err?.response?.data?.message || "Failed to delete.");
     } finally {
       setDeletingId(null);
     }
@@ -291,324 +596,408 @@ const FacultyManagement = () => {
     }
   };
 
-  const formatMoney = (value) => {
-    const num = Number(value || 0);
-    return num.toLocaleString("en-IN");
-  };
+  const formatMoney = (value) => Number(value || 0).toLocaleString("en-IN");
+
+  const f = form;
+  const ve = validationErrors;
 
   return (
-    <main className="min-h-screen bg-[#F3E6C9] p-6 space-y-8">
-      {/* HEADER */}
-      <div className="relative overflow-hidden rounded-3xl px-8 py-10 text-white shadow-lg bg-[#6b1d14]">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_left,#D4AF37,transparent_60%)]" />
-
-        <div className="relative flex justify-between items-center flex-wrap gap-4">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-black">
-              Faculty Management
-            </h1>
-            <p className="text-sm text-white/90">
-              Control faculty assignments & details.
-            </p>
+    <>
+      <main
+        className="min-h-screen p-4 md:p-6 space-y-8"
+        style={{
+          background:
+            "radial-gradient(ellipse at 20% 10%, #f0d9a8 0%, #F3E6C9 40%, #ecdbb8 100%)",
+        }}
+      >
+        {/* ─── HEADER ─────────────────────────────────────────────── */}
+        <div
+          className="relative overflow-hidden rounded-3xl px-8 py-10 text-white shadow-2xl"
+          style={{
+            background:
+              "linear-gradient(135deg, #4a0f0a 0%, #6b1d14 45%, #7e2419 100%)",
+          }}
+        >
+          {/* Layered glow blobs */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            <div className="absolute -top-12 -left-12 w-56 h-56 rounded-full bg-[#D4AF37]/20 blur-3xl" />
+            <div className="absolute bottom-0 right-0 w-72 h-40 rounded-full bg-[#D4AF37]/10 blur-2xl" />
+            <div className="absolute top-8 right-32 w-24 h-24 rounded-full bg-white/5 blur-2xl" />
           </div>
+          {/* Large bg mandala */}
+          <MandalaRing
+            size={280}
+            opacity={0.07}
+            className="absolute -right-10 -top-10"
+          />
+          <MandalaRing
+            size={160}
+            opacity={0.06}
+            className="absolute left-4 bottom-0 translate-y-1/2"
+          />
 
-          <button
-            onClick={openCreate}
-            className="flex items-center gap-2 bg-[#e6b86a] text-[#4a2b07] px-5 py-2 rounded-xl font-semibold shadow hover:scale-105 transition"
-          >
-            <MdAdd /> Add Faculty
-          </button>
-        </div>
-      </div>
+          {/* Decorative gold line */}
+          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent" />
+          <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent" />
 
-      {/* STATS */}
-      <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6 -mt-14 relative z-10">
-        {[
-          { label: "Total Faculty", value: stats.total },
-          { label: "Active", value: stats.active },
-          { label: "Inactive", value: stats.inactive },
-        ].map((card) => (
-          <div
-            key={card.label}
-            className="bg-[#FBF4E2] rounded-2xl p-6 shadow-md"
-          >
-            <p className="text-sm text-[#7c5a3c]">{card.label}</p>
-            <h3 className="text-3xl font-black text-[#6b1d14]">{card.value}</h3>
-          </div>
-        ))}
-      </div>
-
-      {error && <div className="text-red-600 font-semibold">{error}</div>}
-
-      {/* FACULTY CARDS */}
-      {!loading && (
-        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6 ">
-          {faculty.map((f) => (
-            <motion.div
-              key={f.id}
-              layout
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="bg-[#FBF4E2] rounded-3xl p-6 shadow-md border border-[#D1B062]/40 "
-            >
-              {/* TOP */}
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/20 text-[#6b1d14] flex items-center justify-center flex-shrink-0">
-                  <MdPerson size={24} />
-                </div>
-
-                <div className="flex-1">
-                  <h3 className="font-bold text-[#6b1d14] text-base">
-                    {f.name}
-                  </h3>
-                  <p className="text-xs text-[#856966]">{f.course}</p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2 mb-4">
-                <span
-                  className={`text-[10px] px-2 py-1 rounded-full font-bold ${
-                    f.status === "ACTIVE"
-                      ? "bg-green-100 text-green-700"
-                      : "bg-zinc-200 text-zinc-600"
-                  }`}
-                >
-                  {f.status}
+          <div className="relative flex justify-between items-center flex-wrap gap-4">
+            <div className="space-y-1">
+              {/* Eyebrow */}
+              <div className="flex items-center gap-2 mb-2">
+                <div className="h-px w-8 bg-[#D4AF37]" />
+                <span className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-bold">
+                  Administration Panel
                 </span>
-                {/* <span
-                  className={`text-[10px] px-2 py-1 rounded-full font-bold ${
-                    f.paid
-                      ? "bg-blue-100 text-blue-700"
-                      : "bg-orange-100 text-orange-700"
-                  }`}
-                >
-                  {f.paid == "Paid" }
-                </span> */}
               </div>
+              <h1
+                className="text-3xl md:text-4xl font-black tracking-tight"
+                style={{ textShadow: "0 2px 12px rgba(0,0,0,0.3)" }}
+              >
+                Faculty Management
+              </h1>
+              <p className="text-sm text-white/70 font-medium">
+                Oversee assignments, compensation & records
+              </p>
+            </div>
 
-              {/* DETAILS WITH ACTIONS */}
-              <div className="flex justify-between items-start gap-1 ">
-                {/* LEFT: DETAILS */}
-                <div className="space-y-2.5 text-xs md:text-sm text-[#4A2B07] flex-1">
-                  <div className="flex items-center gap-2">
-                    <MdSchool
-                      className="text-[#6b1d14] flex-shrink-0"
-                      size={18}
-                    />
-                    <span>{f.course}</span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <IndianRupee
-                      className="text-[#6b1d14] flex-shrink-0"
-                      size={18}
-                    />
-                    <span>Salary: {formatMoney(f.salary)}</span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <IndianRupee
-                      className="text-[#6b1d14] flex-shrink-0"
-                      size={18}
-                    />
-                    <span>Net: {formatMoney(f.netSalary)}</span>
-                  </div>
-
-                  {(Number(f.bonus) > 0 || Number(f.deduction) > 0) && (
-                    <div className="text-xs text-[#856966] pt-1">
-                      Bonus: {formatMoney(f.bonus)} · Deduction:{" "}
-                      {formatMoney(f.deduction)}
-                    </div>
-                  )}
-                </div>
-
-                {/* RIGHT: ACTION ICONS */}
-                <div className="flex flex-col gap-2 pt-1 -mr-1">
-                  <motion.button
-                    onClick={() => openEdit(f)}
-                    title="Edit"
-                    whileHover={{ scale: 1.2, color: "#8a2a1f" }}
-                    whileTap={{ scale: 0.9 }}
-                    className="text-[#6b1d14] hover:text-[#8a2a1f] transition flex-shrink-0"
-                  >
-                    <MdEdit size={22} />
-                  </motion.button>
-
-                  <motion.button
-                    onClick={() => handleDelete(f.id)}
-                    disabled={deletingId === f.id}
-                    title="Delete"
-                    whileHover={{ scale: 1.2, color: "#dc2626" }}
-                    whileTap={{ scale: 0.9 }}
-                    className="text-red-600 hover:text-red-700 transition disabled:opacity-60 flex-shrink-0"
-                  >
-                    <MdDelete size={22} />
-                  </motion.button>
-
-                  <motion.button
-                    onClick={() => handleToggleStatus(f)}
-                    disabled={statusUpdatingId === f.id}
-                    title={f.status === "ACTIVE" ? "Deactivate" : "Activate"}
-                    whileHover={{ scale: 1.2, color: "#8a2a1f" }}
-                    whileTap={{ scale: 0.9 }}
-                    className="text-[#6b1d14] hover:text-[#8a2a1f] transition disabled:opacity-60 flex-shrink-0"
-                  >
-                    {f.status === "ACTIVE" ? (
-                      <MdToggleOn size={22} />
-                    ) : (
-                      <MdToggleOff size={22} />
-                    )}
-                  </motion.button>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+            <motion.button
+              onClick={openCreate}
+              whileHover={{
+                scale: 1.05,
+                boxShadow: "0 8px 28px rgba(212,175,55,0.45)",
+              }}
+              whileTap={{ scale: 0.96 }}
+              className="flex items-center gap-2 px-6 py-3 rounded-2xl font-black text-sm shadow-lg"
+              style={{
+                background:
+                  "linear-gradient(135deg, #D4AF37 0%, #e6c85a 50%, #D4AF37 100%)",
+                color: "#4a0f0a",
+                boxShadow:
+                  "0 4px 16px rgba(212,175,55,0.35), inset 0 1px 0 rgba(255,255,255,0.25)",
+              }}
+            >
+              <MdAdd size={18} />
+              Add Faculty
+            </motion.button>
+          </div>
         </div>
-      )}
 
-      {/* ================= ADD FACULTY DRAWER (PREMIUM) ================= */}
+        {/* ─── STATS ──────────────────────────────────────────────── */}
+        <div className="grid sm:grid-cols-3 gap-4 -mt-10 relative z-10">
+          <StatCard
+            label="Total Faculty"
+            value={stats.total}
+            icon={MdPerson}
+            delay={0.05}
+          />
+          <StatCard
+            label="Active Members"
+            value={stats.active}
+            icon={MdToggleOn}
+            delay={0.1}
+          />
+          <StatCard
+            label="Inactive Members"
+            value={stats.inactive}
+            icon={MdToggleOff}
+            delay={0.15}
+          />
+        </div>
+
+        {/* ─── ERROR ──────────────────────────────────────────────── */}
+        <AnimatePresence>
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="flex items-center gap-3 bg-red-50 border border-red-200 rounded-2xl px-5 py-3 text-red-600 font-semibold text-sm shadow"
+            >
+              <span className="w-2 h-2 rounded-full bg-red-500 flex-shrink-0" />
+              {error}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* ─── LOADING ────────────────────────────────────────────── */}
+        {loading && (
+          <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            {[...Array(3)].map((_, i) => (
+              <div
+                key={i}
+                className="rounded-3xl bg-[#FBF4E2]/70 h-52 animate-pulse border border-[#D4AF37]/15"
+              />
+            ))}
+          </div>
+        )}
+
+        {/* ─── CARDS ──────────────────────────────────────────────── */}
+        {!loading && faculty.length === 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="text-center py-20 text-[#856966]"
+          >
+            <MdPerson size={56} className="mx-auto mb-4 text-[#D4AF37]/40" />
+            <p className="text-lg font-bold text-[#6b1d14]/60">
+              No faculty members yet
+            </p>
+            <p className="text-sm mt-1">
+              Click <strong>Add Faculty</strong> to get started.
+            </p>
+          </motion.div>
+        )}
+
+        {!loading && faculty.length > 0 && (
+          <motion.div
+            layout
+            className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5"
+          >
+            <AnimatePresence>
+              {faculty.map((item) => (
+                <FacultyCard
+                  key={item.id}
+                  f={item}
+                  onEdit={openEdit}
+                  onDelete={handleDelete}
+                  onToggleStatus={handleToggleStatus}
+                  deletingId={deletingId}
+                  statusUpdatingId={statusUpdatingId}
+                  formatMoney={formatMoney}
+                />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
+      </main>
+
+      {/* ─── DRAWER — rendered outside <main> so page scroll never affects it ── */}
       <AnimatePresence>
         {drawerOpen && (
           <>
+            {/* Backdrop */}
             <motion.div
               onClick={() => setDrawerOpen(false)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[100]"
+              style={{
+                position: "fixed",
+                inset: 0,
+                zIndex: 100,
+                background: "rgba(30,8,6,0.55)",
+                backdropFilter: "blur(4px)",
+              }}
             />
 
+            {/* Panel */}
             <motion.div
-              initial={{ x: 420, opacity: 0 }}
+              initial={{ x: 440, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
-              exit={{ x: 420, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="fixed right-0 top-0 h-full w-full sm:w-[420px] bg-gradient-to-b from-[#FBF4E2] to-[#F5EDE0] z-[200] shadow-2xl overflow-y-auto"
+              exit={{ x: 440, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 320, damping: 32 }}
+              style={{
+                position: "fixed",
+                top: 0,
+                right: 0,
+                bottom: 0,
+                width: "100%",
+                maxWidth: 430,
+                zIndex: 200,
+                display: "flex",
+                flexDirection: "column",
+                background:
+                  "linear-gradient(180deg,#fef8ec 0%,#f7eed8 40%,#f2e5cc 100%)",
+                boxShadow:
+                  "-8px 0 48px rgba(107,29,20,0.2),-1px 0 0 rgba(212,175,55,0.2)",
+              }}
             >
-              {/* CLOSE BUTTON */}
-              <motion.button
-                onClick={() => setDrawerOpen(false)}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                className="absolute top-6 right-6 text-[#6b1d14] hover:bg-[#D1B062]/20 p-2 rounded-lg transition"
+              {/* ── FIXED HEADER ── */}
+              <div
+                style={{
+                  flexShrink: 0,
+                  position: "relative",
+                  overflow: "hidden",
+                }}
               >
-                <MdClose size={24} />
-              </motion.button>
+                {/* Gold top bar */}
+                <div
+                  style={{
+                    height: 6,
+                    background:
+                      "linear-gradient(90deg,#6b1d14,#D4AF37,#6b1d14)",
+                  }}
+                />
 
-              {/* HEADER */}
-              <div className="relative px-6 pt-8 pb-6 border-b border-[#D1B062]/30">
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,#D1B062,transparent_70%)]" />
+                {/* Mandala */}
+                <MandalaRing
+                  size={200}
+                  opacity={0.06}
+                  className="absolute -right-12 top-6"
+                />
 
-                <div className="relative space-y-2">
-                  <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-lg bg-[#D1B062]/20">
-                      <MdPerson className="text-[#6b1d14] text-2xl" />
+                {/* Close button */}
+                <motion.button
+                  onClick={() => setDrawerOpen(false)}
+                  whileHover={{
+                    scale: 1.1,
+                    backgroundColor: "rgba(212,175,55,0.2)",
+                  }}
+                  whileTap={{ scale: 0.9 }}
+                  style={{
+                    position: "absolute",
+                    top: 20,
+                    right: 20,
+                    zIndex: 10,
+                    padding: 8,
+                    borderRadius: 12,
+                    border: "none",
+                    background: "transparent",
+                    color: "#6b1d14",
+                    cursor: "pointer",
+                  }}
+                >
+                  <MdClose size={22} />
+                </motion.button>
+
+                <div style={{ padding: "32px 28px 20px" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      marginBottom: 12,
+                    }}
+                  >
+                    <div
+                      style={{ height: 1, width: 24, background: "#D4AF37" }}
+                    />
+                    <span
+                      style={{
+                        fontSize: 9,
+                        fontWeight: 900,
+                        letterSpacing: "0.22em",
+                        textTransform: "uppercase",
+                        color: "#D4AF37",
+                      }}
+                    >
+                      {editingId ? "Edit Record" : "New Record"}
+                    </span>
+                  </div>
+                  <div
+                    style={{ display: "flex", alignItems: "center", gap: 12 }}
+                  >
+                    <div
+                      style={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 16,
+                        flexShrink: 0,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        background: "linear-gradient(135deg,#6b1d14,#9a2a1f)",
+                        boxShadow: "0 4px 14px rgba(107,29,20,0.35)",
+                      }}
+                    >
+                      <MdPerson size={24} color="#D4AF37" />
                     </div>
                     <div>
-                      <h2 className="text-2xl font-black text-[#6b1d14]">
-                        Add Faculty
+                      <h2
+                        style={{
+                          margin: 0,
+                          fontSize: 22,
+                          fontWeight: 900,
+                          color: "#6b1d14",
+                          lineHeight: 1.2,
+                        }}
+                      >
+                        {editingId ? "Edit Faculty" : "Add Faculty"}
                       </h2>
-                      <p className="text-xs text-[#856966] font-medium">
-                        Create new faculty member
+                      <p
+                        style={{
+                          margin: "3px 0 0",
+                          fontSize: 12,
+                          color: "#856966",
+                          fontWeight: 500,
+                        }}
+                      >
+                        {editingId
+                          ? "Update member details"
+                          : "Register a new faculty member"}
                       </p>
                     </div>
                   </div>
+                  <div
+                    style={{
+                      marginTop: 16,
+                      height: 1,
+                      background:
+                        "linear-gradient(90deg,rgba(212,175,55,0.5),rgba(212,175,55,0.2),transparent)",
+                    }}
+                  />
                 </div>
               </div>
 
-              {/* FORM CONTENT */}
-              <div className="p-6 space-y-6">
-                <form onSubmit={addFaculty} className="space-y-5">
-                  {/* NAME FIELD */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                    className="space-y-2"
+              {/* ── SCROLLABLE FORM BODY ── */}
+              <div
+                style={{ flex: 1, overflowY: "auto", padding: "0 28px 40px" }}
+              >
+                <form onSubmit={addFaculty} className="space-y-4">
+                  <FormField
+                    label="Faculty Name"
+                    icon={MdPerson}
+                    error={ve.name}
+                    delay={0.08}
                   >
-                    <label className="text-xs font-bold text-[#6b1d14] uppercase tracking-wider flex items-center gap-2">
-                      <MdPerson size={14} />
-                      Faculty Name
-                    </label>
                     <input
                       required
                       placeholder="e.g., Acharya Rahul"
-                      value={form.name}
-                      onChange={(e) =>
-                        setForm({ ...form, name: e.target.value })
-                      }
-                      className={`w-full px-4 py-3 rounded-lg bg-white border-2 ${validationErrors.name ? "border-red-500 focus:border-red-500" : "border-[#D1B062]/30 focus:border-[#D1B062]"} focus:outline-none transition text-[#6b1d14] placeholder-[#856966]/50`}
+                      value={f.name}
+                      onChange={(e) => setForm({ ...f, name: e.target.value })}
+                      className={inputCls(ve.name)}
                     />
-                    {validationErrors.name && (
-                      <p className="text-xs text-red-500 font-medium">
-                        {validationErrors.name}
-                      </p>
-                    )}
-                  </motion.div>
+                  </FormField>
 
-                  {/* COURSE FIELD */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.15 }}
-                    className="space-y-2"
+                  <FormField
+                    label="Faculty Role"
+                    icon={MdSchool}
+                    error={ve.role}
+                    delay={0.11}
                   >
-                    <label className="text-xs font-bold text-[#6b1d14] uppercase tracking-wider flex items-center gap-2">
-                      <MdSchool size={14} />
-                      Faculty Role
-                    </label>
                     <input
                       required
                       placeholder="e.g., Paninian Grammar"
-                      value={form.role}
-                      onChange={(e) =>
-                        setForm({ ...form, role: e.target.value })
-                      }
-                      className={`w-full px-4 py-3 rounded-lg bg-white border-2 ${validationErrors.role ? "border-red-500 focus:border-red-500" : "border-[#D1B062]/30 focus:border-[#D1B062]"} focus:outline-none transition text-[#6b1d14] placeholder-[#856966]/50`}
+                      value={f.role}
+                      onChange={(e) => setForm({ ...f, role: e.target.value })}
+                      className={inputCls(ve.role)}
                     />
-                    {validationErrors.role && (
-                      <p className="text-xs text-red-500 font-medium">
-                        {validationErrors.role}
-                      </p>
-                    )}
-                  </motion.div>
+                  </FormField>
 
-                  {/* DESCRIPTION FIELD */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.17 }}
-                    className="space-y-2"
+                  <FormField
+                    label="Description"
+                    error={ve.description}
+                    delay={0.13}
                   >
-                    <label className="text-xs font-bold text-[#6b1d14] uppercase tracking-wider flex items-center gap-2">
-                      Description
-                    </label>
-
                     <textarea
-                      rows={4}
+                      rows={3}
                       placeholder="Write faculty description..."
-                      value={form.description}
+                      value={f.description}
                       onChange={(e) =>
-                        setForm({ ...form, description: e.target.value })
+                        setForm({ ...f, description: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-lg bg-white border-2 border-[#D1B062]/30 focus:border-[#D1B062] focus:outline-none transition text-[#6b1d14] placeholder-[#856966]/50 resize-none"
+                      className={`${inputCls()} resize-none`}
                     />
-                  </motion.div>
+                  </FormField>
 
-                  {/* SALARY FIELD */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
-                    className="space-y-2"
+                  <FormField
+                    label="Monthly Salary"
+                    icon={IndianRupee}
+                    error={ve.salary}
+                    delay={0.15}
                   >
-                    <label className="text-xs font-bold text-[#6b1d14] uppercase tracking-wider flex items-center gap-2">
-                      <IndianRupee size={14} />
-                      Monthly Salary
-                    </label>
                     <div className="relative">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#856966] font-bold">
+                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#856966] font-black text-sm">
                         ₹
                       </span>
                       <input
@@ -617,145 +1006,114 @@ const FacultyManagement = () => {
                         min="0"
                         step="0.01"
                         placeholder="25000"
-                        value={form.salary}
+                        value={f.salary}
                         onChange={(e) =>
-                          setForm({ ...form, salary: e.target.value })
+                          setForm({ ...f, salary: e.target.value })
                         }
-                        className={`w-full px-4 py-3 pl-7 rounded-lg bg-white border-2 ${validationErrors.salary ? "border-red-500 focus:border-red-500" : "border-[#D1B062]/30 focus:border-[#D1B062]"} focus:outline-none transition text-[#6b1d14] placeholder-[#856966]/50`}
+                        className={`${inputCls(ve.salary)} pl-8`}
                       />
                     </div>
-                    {validationErrors.salary && (
-                      <p className="text-xs text-red-500 font-medium">
-                        {validationErrors.salary}
-                      </p>
-                    )}
-                  </motion.div>
+                  </FormField>
 
-                  {/* BONUS FIELD */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.22 }}
-                    className="space-y-2"
-                  >
-                    <label className="text-xs font-bold text-[#6b1d14] uppercase tracking-wider flex items-center gap-2">
-                      <IndianRupee size={14} />
-                      Bonus
-                    </label>
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      placeholder="0"
-                      value={form.bonus}
-                      onChange={(e) =>
-                        setForm({ ...form, bonus: e.target.value })
-                      }
-                      className={`w-full px-4 py-3 rounded-lg bg-white border-2 ${validationErrors.bonus ? "border-red-500 focus:border-red-500" : "border-[#D1B062]/30 focus:border-[#D1B062]"} focus:outline-none transition text-[#6b1d14] placeholder-[#856966]/50`}
-                    />
-                    {validationErrors.bonus && (
-                      <p className="text-xs text-red-500 font-medium">
-                        {validationErrors.bonus}
-                      </p>
-                    )}
-                  </motion.div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <FormField
+                      label="Bonus"
+                      icon={IndianRupee}
+                      error={ve.bonus}
+                      delay={0.17}
+                    >
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="0"
+                        value={f.bonus}
+                        onChange={(e) =>
+                          setForm({ ...f, bonus: e.target.value })
+                        }
+                        className={inputCls(ve.bonus)}
+                      />
+                    </FormField>
+                    <FormField
+                      label="Deduction"
+                      icon={IndianRupee}
+                      error={ve.deduction}
+                      delay={0.19}
+                    >
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="0"
+                        value={f.deduction}
+                        onChange={(e) =>
+                          setForm({ ...f, deduction: e.target.value })
+                        }
+                        className={inputCls(ve.deduction)}
+                      />
+                    </FormField>
+                  </div>
 
-                  {/* DEDUCTION FIELD */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.24 }}
-                    className="space-y-2"
-                  >
-                    <label className="text-xs font-bold text-[#6b1d14] uppercase tracking-wider flex items-center gap-2">
-                      <IndianRupee size={14} />
-                      Deduction
-                    </label>
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      placeholder="0"
-                      value={form.deduction}
-                      onChange={(e) =>
-                        setForm({ ...form, deduction: e.target.value })
-                      }
-                      className={`w-full px-4 py-3 rounded-lg bg-white border-2 ${validationErrors.deduction ? "border-red-500 focus:border-red-500" : "border-[#D1B062]/30 focus:border-[#D1B062]"} focus:outline-none transition text-[#6b1d14] placeholder-[#856966]/50`}
-                    />
-                    {validationErrors.deduction && (
-                      <p className="text-xs text-red-500 font-medium">
-                        {validationErrors.deduction}
-                      </p>
-                    )}
-                  </motion.div>
-
-                  {/* STATUS FIELD */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.26 }}
-                    className="space-y-2"
-                  >
-                    <label className="text-xs font-bold text-[#6b1d14] uppercase tracking-wider flex items-center gap-2">
-                      <MdBookmark size={14} />
-                      Status
-                    </label>
+                  <FormField label="Status" icon={MdBookmark} delay={0.21}>
                     <select
-                      value={form.status}
+                      value={f.status}
                       onChange={(e) =>
-                        setForm({ ...form, status: e.target.value })
+                        setForm({ ...f, status: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-lg bg-white border-2 border-[#D1B062]/30 focus:border-[#D1B062] focus:outline-none transition text-[#6b1d14]"
+                      className={inputCls()}
                     >
                       <option value="ACTIVE">Active</option>
                       <option value="INACTIVE">Inactive</option>
                     </select>
-                  </motion.div>
+                  </FormField>
 
-                  {/* SUBMIT BUTTON */}
-                  <motion.button
-                    type="submit"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.25 }}
-                    whileHover={{
-                      scale: 1.02,
-                      boxShadow: "0 8px 20px rgba(107, 29, 20, 0.15)",
-                    }}
-                    whileTap={{ scale: 0.98 }}
-                    disabled={submitting}
-                    className="w-full py-3.5 mt-6 bg-gradient-to-r from-[#6b1d14] to-[#7a2517] text-white rounded-lg font-bold shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 uppercase tracking-wider text-sm"
-                  >
-                    <MdAdd size={18} />
-                    {submitting
-                      ? "Saving..."
-                      : editingId
-                        ? "Update Faculty Member"
-                        : "Save Faculty Member"}
-                  </motion.button>
+                  <div className="pt-3 space-y-2.5">
+                    <motion.button
+                      type="submit"
+                      disabled={submitting}
+                      whileHover={{
+                        scale: 1.02,
+                        boxShadow: "0 8px 28px rgba(107,29,20,0.3)",
+                      }}
+                      whileTap={{ scale: 0.97 }}
+                      className="w-full py-3.5 rounded-2xl font-black text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition disabled:opacity-60"
+                      style={{
+                        background:
+                          "linear-gradient(135deg,#4a0f0a 0%,#6b1d14 50%,#7e2419 100%)",
+                        color: "#D4AF37",
+                        boxShadow:
+                          "0 4px 18px rgba(107,29,20,0.28),inset 0 1px 0 rgba(212,175,55,0.15)",
+                      }}
+                    >
+                      <MdAdd size={18} />
+                      {submitting
+                        ? "Saving…"
+                        : editingId
+                          ? "Update Member"
+                          : "Save Member"}
+                    </motion.button>
 
-                  {/* CANCEL OPTION */}
-                  <motion.button
-                    type="button"
-                    onClick={() => {
-                      resetForm();
-                      setDrawerOpen(false);
-                    }}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 }}
-                    whileHover={{ backgroundColor: "#E8DFD3" }}
-                    className="w-full py-3 bg-[#EFE3D5] text-[#6b1d14] rounded-lg font-bold transition"
-                  >
-                    Cancel
-                  </motion.button>
+                    <motion.button
+                      type="button"
+                      onClick={() => {
+                        resetForm();
+                        setDrawerOpen(false);
+                      }}
+                      whileHover={{ backgroundColor: "#e6d7b8" }}
+                      whileTap={{ scale: 0.97 }}
+                      className="w-full py-3 rounded-2xl font-bold text-sm text-[#6b1d14] transition"
+                      style={{ background: "#ede0c4" }}
+                    >
+                      Cancel
+                    </motion.button>
+                  </div>
                 </form>
               </div>
             </motion.div>
           </>
         )}
       </AnimatePresence>
-    </main>
+    </>
   );
 };
 

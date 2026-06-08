@@ -6,18 +6,12 @@ import {
   Mail,
   MapPin,
   Phone,
-  ArrowRight,
   Send,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import wheel from "../assets/wheel.webp";
 import logo from "../assets/logo-bgremove.webp";
 import { getAllCourses } from "../lib/api";
-
-/* ─────────────────────────────────────────
-   NEOMORPHIC DESIGN TOKENS  (dark-maroon)
-   Same palette as Navbar for cohesion
-───────────────────────────────────────── */
 
 const NEO = {
   base:     "#2e0d09",
@@ -37,36 +31,48 @@ const socials = [
   { Icon: Instagram, href: "https://www.instagram.com/sanskritstation/", label: "Instagram" },
 ];
 
-/* ─────────────────────────────────────────
-   ANIMATION VARIANTS
-───────────────────────────────────────── */
-
 const fadeInUp = {
-  hidden:   { opacity: 0, y: 28 },
-  visible:  { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+  hidden:   { opacity: 0, y: 20 },
+  visible:  { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
 };
 
 const staggerContainer = {
   hidden:   { opacity: 0 },
-  visible:  { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
+  visible:  { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
 };
 
-/* ─────────────────────────────────────────
-   SECTION HEADING
-───────────────────────────────────────── */
+function useBreakpoint() {
+  const [width, setWidth] = useState(
+    typeof window !== "undefined" ? window.innerWidth : 1200
+  );
+  useEffect(() => {
+    const handler = () => setWidth(window.innerWidth);
+    window.addEventListener("resize", handler);
+    return () => window.removeEventListener("resize", handler);
+  }, []);
+  return {
+    isMobile:  width < 480,
+    isTablet:  width >= 480 && width < 768,
+    isSmall:   width < 768,
+    isMedium:  width >= 768 && width < 1024,
+    isDesktop: width >= 1024,
+    width,
+  };
+}
 
 function SectionHeading({ children }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
       <h4 style={{
         fontFamily: "'Cinzel', serif",
-        fontSize: 13,
+        fontSize: 11,
         fontWeight: 600,
         letterSpacing: "0.15em",
         color: NEO.gold,
         textShadow: `0 0 12px rgba(214,177,92,0.35)`,
         margin: 0,
         whiteSpace: "nowrap",
+        textTransform: "uppercase",
       }}>
         {children}
       </h4>
@@ -74,10 +80,10 @@ function SectionHeading({ children }) {
         initial={{ scaleX: 0, originX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.7, delay: 0.3 }}
+        transition={{ duration: 0.6, delay: 0.25 }}
         style={{
-          height: 2,
-          width: 36,
+          height: 1,
+          width: 28,
           borderRadius: 2,
           background: `linear-gradient(90deg, ${NEO.gold}, transparent)`,
           flexShrink: 0,
@@ -87,14 +93,10 @@ function SectionHeading({ children }) {
   );
 }
 
-/* ─────────────────────────────────────────
-   FOOTER LINK ITEM
-───────────────────────────────────────── */
-
 function FooterLink({ to, state, children }) {
   return (
     <motion.li
-      whileHover={{ x: 6 }}
+      whileHover={{ x: 5 }}
       transition={{ type: "spring", stiffness: 320, damping: 22 }}
       style={{ listStyle: "none" }}
     >
@@ -104,22 +106,22 @@ function FooterLink({ to, state, children }) {
         style={{
           display: "flex",
           alignItems: "center",
-          gap: 8,
-          fontSize: 12,
+          gap: 7,
+          fontSize: 11.5,
           fontWeight: 500,
-          color: "rgba(230,210,195,0.78)",
+          color: "rgba(230,210,195,0.75)",
           textDecoration: "none",
-          letterSpacing: "0.04em",
-          padding: "5px 0",
+          letterSpacing: "0.03em",
+          padding: "4px 0",
           transition: "color 0.2s",
         }}
         onMouseEnter={e => { e.currentTarget.style.color = NEO.gold; }}
-        onMouseLeave={e => { e.currentTarget.style.color = "rgba(230,210,195,0.78)"; }}
+        onMouseLeave={e => { e.currentTarget.style.color = "rgba(230,210,195,0.75)"; }}
       >
         <span style={{
-          width: 5, height: 5, borderRadius: "50%",
+          width: 4, height: 4, borderRadius: "50%",
           background: NEO.goldDim, flexShrink: 0,
-          boxShadow: `0 0 5px rgba(214,177,92,0.4)`,
+          boxShadow: `0 0 4px rgba(214,177,92,0.35)`,
         }} />
         {children}
       </Link>
@@ -127,33 +129,29 @@ function FooterLink({ to, state, children }) {
   );
 }
 
-/* ─────────────────────────────────────────
-   CONTACT ROW
-───────────────────────────────────────── */
-
 function ContactRow({ icon: Icon, href, children }) {
   const inner = (
     <div style={{
-      display: "flex", alignItems: "flex-start", gap: 12,
-      padding: "10px 14px", borderRadius: 12,
+      display: "flex", alignItems: "center", gap: 10,
+      padding: "8px 12px", borderRadius: 10,
       background: NEO.surface,
-      boxShadow: NEO.raisedSm,
+      boxShadow: NEO.raisedXs,
       cursor: href ? "pointer" : "default",
       transition: "box-shadow 0.2s",
     }}
-      onMouseEnter={e => { e.currentTarget.style.boxShadow = NEO.inset; }}
-      onMouseLeave={e => { e.currentTarget.style.boxShadow = NEO.raisedSm; }}
+      onMouseEnter={e => { e.currentTarget.style.boxShadow = NEO.insetSm; }}
+      onMouseLeave={e => { e.currentTarget.style.boxShadow = NEO.raisedXs; }}
     >
       <div style={{
-        width: 28, height: 28, borderRadius: "50%", flexShrink: 0,
+        width: 24, height: 24, borderRadius: "50%", flexShrink: 0,
         background: NEO.base, boxShadow: NEO.insetSm,
         display: "flex", alignItems: "center", justifyContent: "center",
       }}>
-        <Icon size={13} color={NEO.gold} />
+        <Icon size={11} color={NEO.gold} />
       </div>
       <span style={{
-        fontSize: 12, fontWeight: 500,
-        color: "rgba(230,210,195,0.82)", letterSpacing: "0.03em", lineHeight: 1.5,
+        fontSize: 11, fontWeight: 500,
+        color: "rgba(230,210,195,0.80)", letterSpacing: "0.03em", lineHeight: 1.4,
       }}>
         {children}
       </span>
@@ -174,17 +172,14 @@ function ContactRow({ icon: Icon, href, children }) {
   return <motion.div whileHover={{ y: -1 }}>{inner}</motion.div>;
 }
 
-/* ─────────────────────────────────────────
-   COMPONENT
-───────────────────────────────────────── */
-
 export default function Footer() {
   const year = new Date().getFullYear();
-  const [email, setEmail]           = useState("");
-  const [sent, setSent]             = useState(false);
-  const [error, setError]           = useState("");
+  const [email, setEmail]               = useState("");
+  const [sent, setSent]                 = useState(false);
+  const [error, setError]               = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [courses, setCourses]       = useState([]);
+  const [courses, setCourses]           = useState([]);
+  const { isMobile, isTablet, isSmall, isMedium, isDesktop, width } = useBreakpoint();
 
   const mapUrl = "https://www.google.com/maps/search/?api=1&query=Kadi%2C+Mehsana%2C+Gujarat%2C+India";
 
@@ -196,15 +191,15 @@ export default function Footer() {
 
   const submitEmail = async () => {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (!email)                      { setError("Email is required"); return; }
-    if (!emailRegex.test(email.trim())) { setError("Please enter a valid email address"); return; }
+    if (!email)                          { setError("Email is required"); return; }
+    if (!emailRegex.test(email.trim()))  { setError("Please enter a valid email"); return; }
     setError(""); setIsSubmitting(true);
     try {
       await subscribeToNewsletter(email.trim());
       setSent(true); setEmail("");
       setTimeout(() => setSent(false), 5000);
     } catch (err) {
-      setError(err?.response?.data?.message || "Subscription failed. Please try again.");
+      setError(err?.response?.data?.message || "Subscription failed. Try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -235,24 +230,81 @@ export default function Footer() {
     { label: "Contact", to: "/contact#hero" },
   ];
 
+  const getGridTemplate = () => {
+    if (isDesktop) return "1.2fr 0.8fr 0.8fr 1.3fr";
+    if (isMedium)  return "1fr 1fr";
+    if (isTablet)  return "1fr 1fr";
+    return "1fr";
+  };
+
+  const getGap = () => {
+    if (isDesktop) return "0 36px";
+    if (isMedium)  return "32px 28px";
+    if (isTablet)  return "28px 20px";
+    return "28px 0";
+  };
+
+  const getPadding = () => {
+    if (isDesktop) return "40px 32px 24px";
+    if (isMedium)  return "36px 28px 20px";
+    if (isTablet)  return "32px 20px 20px";
+    return "28px 16px 20px";
+  };
+
+  const getBrandGridColumn = () => {
+    if (isTablet) return "1 / -1";
+    if (isMedium) return "1 / 2";
+    return undefined;
+  };
+
+  const getContactGridColumn = () => {
+    if (isTablet) return "1 / -1";
+    if (isMedium) return "2 / 3";
+    return undefined;
+  };
+
+  const getContactGridRow = () => {
+    if (isMedium) return "1 / 3";
+    return undefined;
+  };
+
   return (
     <>
-      {/* ── GLOBAL FONTS (shared with Navbar) ── */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Raleway:wght@400;500;600;700&display=swap');
         .ksa-footer { font-family: 'Raleway', sans-serif; }
         .ksa-footer a { font-family: 'Raleway', sans-serif; }
         .ksa-footer * { box-sizing: border-box; }
+        @keyframes ksa-spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 767px) and (min-width: 480px) {
+          .ksa-brand-card { width: auto !important; }
+          .ksa-tagline { max-width: 100% !important; }
+          .ksa-brand-col { display: flex; flex-direction: row; align-items: center; gap: 24px; flex-wrap: wrap; }
+          .ksa-brand-text-block { flex: 1; min-width: 180px; }
+        }
+
+        @media (max-width: 479px) {
+          .ksa-brand-col { align-items: flex-start; }
+          .ksa-tagline { max-width: 100% !important; font-size: 11px !important; }
+          .ksa-bottom-bar { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; }
+          .ksa-policy-links { flex-wrap: wrap; gap: 12px !important; }
+        }
+
+        @media (max-width: 360px) {
+          .ksa-footer-main { padding: 24px 12px 16px !important; }
+          .ksa-newsletter-row { flex-direction: column !important; gap: 8px !important; }
+          .ksa-newsletter-btn { width: 100% !important; border-radius: 8px !important; height: 36px !important; }
+        }
       `}</style>
 
       <footer
         className="ksa-footer"
         style={{ position: "relative", overflow: "hidden", color: "#fff" }}
       >
-        {/* ── BACKGROUND WHEEL ── */}
         <motion.div
           initial={{ scale: 1.08, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.18 }}
+          animate={{ scale: 1, opacity: 0.15 }}
           transition={{ duration: 1.8 }}
           style={{
             position: "absolute", inset: 0,
@@ -262,72 +314,80 @@ export default function Footer() {
           }}
         />
 
-        {/* ── NEOMORPHIC BASE OVERLAY ── */}
         <div style={{
           position: "absolute", inset: 0,
           background: `linear-gradient(175deg, ${NEO.surface} 0%, ${NEO.base} 40%, ${NEO.deep} 100%)`,
         }} />
 
-        {/* ── GOLD RADIAL ── */}
         <div style={{
           position: "absolute", inset: 0,
-          background: "radial-gradient(ellipse 80% 40% at 50% 0%, rgba(214,177,92,0.1), transparent 70%)",
+          background: "radial-gradient(ellipse 80% 40% at 50% 0%, rgba(214,177,92,0.08), transparent 70%)",
         }} />
 
-        {/* ── TOP ACCENT LINE ── */}
         <motion.div
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.1, delay: 0.2 }}
+          transition={{ duration: 1.0, delay: 0.2 }}
           style={{
-            position: "absolute", top: 0, left: 0, right: 0, height: 2,
+            position: "absolute", top: 0, left: 0, right: 0, height: 1.5,
             background: `linear-gradient(90deg, transparent 0%, ${NEO.gold} 50%, transparent 100%)`,
             transformOrigin: "left",
           }}
         />
 
-        {/* ── MAIN CONTENT ── */}
         <motion.div
+          className="ksa-footer-main"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, margin: "-60px" }}
           variants={staggerContainer}
           style={{
             position: "relative", zIndex: 10,
-            maxWidth: 1280, margin: "0 auto",
-            padding: "64px 24px 36px",
+            maxWidth: 1200, margin: "0 auto",
+            padding: getPadding(),
           }}
         >
 
-          {/* ── GRID ── */}
           <div style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-            gap: "40px 48px",
-            marginBottom: 48,
+            gridTemplateColumns: getGridTemplate(),
+            gap: getGap(),
+            marginBottom: isSmall ? 20 : 28,
+            alignItems: "start",
           }}>
 
-            {/* ── COL 1: BRAND ── */}
-            <motion.div variants={fadeInUp}>
-              {/* brand card */}
+            <motion.div
+              className="ksa-brand-col"
+              variants={fadeInUp}
+              style={{
+                gridColumn: getBrandGridColumn(),
+                display: "flex",
+                flexDirection: (isTablet) ? "row" : "column",
+                alignItems: (isTablet) ? "center" : "flex-start",
+                gap: isTablet ? 24 : 0,
+                flexWrap: isTablet ? "wrap" : "nowrap",
+              }}
+            >
               <motion.div
+                className="ksa-brand-card"
                 whileHover={{ y: -2 }}
                 style={{
-                  display: "flex", alignItems: "center", gap: 14,
-                  padding: "16px 18px", borderRadius: 16, marginBottom: 20,
+                  display: "flex", alignItems: "center", gap: 12,
+                  padding: "12px 14px", borderRadius: 14,
+                  marginBottom: isTablet ? 0 : 38,
                   background: NEO.surface,
                   boxShadow: NEO.raised,
                   border: "1px solid rgba(214,177,92,0.08)",
                   width: "fit-content",
+                  flexShrink: 0,
                 }}
               >
-                {/* logo */}
                 <div style={{
-                  width: 48, height: 48, borderRadius: 12, flexShrink: 0,
+                  width: 42, height: 42, borderRadius: 10, flexShrink: 0,
                   background: NEO.base,
                   boxShadow: `${NEO.inset}, inset 0 0 0 1px rgba(214,177,92,0.12)`,
-                  display: "grid", placeItems: "center", padding: 6,
+                  display: "grid", placeItems: "center", padding: 5,
                 }}>
                   <img src={logo} alt="Vaidehi logo" style={{ width: "100%", filter: "brightness(1.1)" }} />
                 </div>
@@ -335,15 +395,15 @@ export default function Footer() {
                 <div style={{ lineHeight: 1.2 }}>
                   <div style={{
                     fontFamily: "'Cinzel', serif",
-                    fontSize: 14, fontWeight: 700,
+                    fontSize: 13, fontWeight: 700,
                     letterSpacing: "0.2em", color: NEO.gold,
                     textShadow: `0 0 14px rgba(214,177,92,0.4)`,
                   }}>
                     VAIDEHI
                   </div>
                   <div style={{
-                    fontSize: 9, fontWeight: 600,
-                    letterSpacing: "0.26em", color: "rgba(255,255,255,0.45)",
+                    fontSize: 8, fontWeight: 600,
+                    letterSpacing: "0.26em", color: "rgba(255,255,255,0.42)",
                     textTransform: "uppercase", marginTop: 2,
                   }}>
                     Sanskrit Academy
@@ -351,77 +411,88 @@ export default function Footer() {
                 </div>
               </motion.div>
 
-              {/* tagline */}
-              <p style={{
-                fontSize: 12, lineHeight: 1.8,
-                color: "rgba(230,210,195,0.65)",
-                letterSpacing: "0.04em",
-                maxWidth: 240, marginBottom: 24,
-              }}>
-                Reviving Sanskrit's timeless wisdom through scholarly rigor,
-                authentic pedagogy, and global access.
-              </p>
+              <div
+                className="ksa-brand-text-block"
+                style={{ flex: isTablet ? 1 : undefined, minWidth: isTablet ? 180 : undefined }}
+              >
+                <p
+                  className="ksa-tagline"
+                  style={{
+                    fontSize: 11.5, lineHeight: 1.7,
+                    color: "rgba(230,210,195,0.60)",
+                    letterSpacing: "0.03em",
+                    maxWidth: isTablet ? "100%" : 220,
+                    marginBottom: 12,
+                    marginTop: 0,
+                  }}
+                >
+                  Reviving Sanskrit's timeless wisdom through scholarly rigor,
+                  authentic pedagogy, and global access.
+                </p>
 
-              {/* socials */}
-              <div style={{ display: "flex", gap: 10 }}>
-                {socials.map(({ Icon, href, label }) => (
-                  <motion.a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    whileHover={{ scale: 1.12, y: -3 }}
-                    whileTap={{ scale: 0.94 }}
-                    style={{
-                      width: 38, height: 38, borderRadius: "50%",
-                      background: NEO.surface,
-                      boxShadow: NEO.raisedSm,
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                      border: "1px solid rgba(214,177,92,0.12)",
-                      textDecoration: "none",
-                      transition: "box-shadow 0.2s",
-                    }}
-                    onMouseEnter={e => {
-                      e.currentTarget.style.boxShadow = `${NEO.insetSm}, ${NEO.goldGlow}`;
-                    }}
-                    onMouseLeave={e => {
-                      e.currentTarget.style.boxShadow = NEO.raisedSm;
-                    }}
-                  >
-                    <Icon size={15} color={NEO.gold} />
-                  </motion.a>
-                ))}
+                <div style={{ display: "flex", gap: 8 }}>
+                  {socials.map(({ Icon, href, label }) => (
+                    <motion.a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      whileHover={{ scale: 1.12, y: -2 }}
+                      whileTap={{ scale: 0.94 }}
+                      style={{
+                        width: 34, height: 34, borderRadius: "50%",
+                        background: NEO.surface,
+                        boxShadow: NEO.raisedSm,
+                        display: "flex", alignItems: "center", justifyContent: "center",
+                        border: "1px solid rgba(214,177,92,0.12)",
+                        textDecoration: "none",
+                        transition: "box-shadow 0.2s",
+                      }}
+                      onMouseEnter={e => {
+                        e.currentTarget.style.boxShadow = `${NEO.insetSm}, ${NEO.goldGlow}`;
+                      }}
+                      onMouseLeave={e => {
+                        e.currentTarget.style.boxShadow = NEO.raisedSm;
+                      }}
+                    >
+                      <Icon size={13} color={NEO.gold} />
+                    </motion.a>
+                  ))}
+                </div>
               </div>
             </motion.div>
 
-            {/* ── COL 2: QUICK LINKS ── */}
             <motion.div variants={fadeInUp}>
               <SectionHeading>Quick Links</SectionHeading>
-              <ul style={{ margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 2 }}>
+              <ul style={{ margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 14 }}>
                 {quickLinks.map(({ label, to }) => (
                   <FooterLink key={label} to={to}>{label}</FooterLink>
                 ))}
               </ul>
             </motion.div>
 
-            {/* ── COL 3: COURSES ── */}
             <motion.div variants={fadeInUp}>
               <SectionHeading>Courses</SectionHeading>
-              <ul style={{ margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 2 }}>
+              <ul style={{ margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 14 }}>
                 {courseLinks.map(({ label, to, state }) => (
                   <FooterLink key={label} to={to} state={state}>{label}</FooterLink>
                 ))}
               </ul>
             </motion.div>
 
-            {/* ── COL 4: CONTACT + NEWSLETTER ── */}
-            <motion.div variants={fadeInUp}>
+            <motion.div
+              variants={fadeInUp}
+              style={{
+                gridColumn: getContactGridColumn(),
+                gridRow: getContactGridRow(),
+              }}
+            >
               <SectionHeading>Stay Connected</SectionHeading>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 24 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 5, marginBottom: 10 }}>
                 <ContactRow icon={MapPin} href={mapUrl}>
-                  Kadi, Mehsana,<br />Gujarat, India
+                  Kadi, Mehsana, Gujarat, India
                 </ContactRow>
                 <ContactRow icon={Mail} href="mailto:ksacademy@gmail.com">
                   ksacademy@gmail.com
@@ -431,32 +502,32 @@ export default function Footer() {
                 </ContactRow>
               </div>
 
-              {/* ── NEWSLETTER ── */}
               <motion.div
-                whileHover={{ y: -2 }}
+                whileHover={{ y: -1 }}
                 style={{
                   background: NEO.surface,
                   boxShadow: NEO.raised,
-                  borderRadius: 16,
-                  padding: "18px 16px",
+                  borderRadius: 14,
+                  padding: "12px 14px",
                   border: "1px solid rgba(214,177,92,0.1)",
                 }}
               >
-                {/* label */}
                 <div style={{
-                  fontSize: 10, fontWeight: 700, letterSpacing: "0.2em",
-                  color: "rgba(214,177,92,0.55)", textTransform: "uppercase", marginBottom: 10,
+                  fontSize: 9, fontWeight: 700, letterSpacing: "0.2em",
+                  color: "rgba(214,177,92,0.55)", textTransform: "uppercase", marginBottom: 8,
                 }}>
                   Newsletter
                 </div>
 
-                {/* input row */}
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <div
+                  className="ksa-newsletter-row"
+                  style={{ display: "flex", alignItems: "center", gap: 8 }}
+                >
                   <div style={{
                     flex: 1, borderRadius: 50,
                     background: NEO.base, boxShadow: NEO.inset,
                     border: `1px solid ${error ? "rgba(240,80,60,0.4)" : "rgba(214,177,92,0.1)"}`,
-                    display: "flex", alignItems: "center", padding: "0 14px",
+                    display: "flex", alignItems: "center", padding: "0 12px",
                     transition: "border-color 0.2s",
                   }}>
                     <input
@@ -468,20 +539,22 @@ export default function Footer() {
                       disabled={isSubmitting}
                       style={{
                         flex: 1, background: "transparent", border: "none", outline: "none",
-                        fontSize: 12, color: "rgba(230,210,195,0.9)",
+                        fontSize: 11, color: "rgba(230,210,195,0.9)",
                         fontFamily: "'Raleway', sans-serif", letterSpacing: "0.03em",
-                        padding: "10px 0",
+                        padding: "8px 0",
+                        WebkitTextSizeAdjust: "100%",
                       }}
                     />
                   </div>
 
                   <motion.button
+                    className="ksa-newsletter-btn"
                     onClick={submitEmail}
                     disabled={isSubmitting}
                     whileHover={{ scale: 1.07 }}
                     whileTap={{ scale: 0.94 }}
                     style={{
-                      width: 38, height: 38, borderRadius: "50%", flexShrink: 0,
+                      width: 34, height: 34, borderRadius: "50%", flexShrink: 0,
                       background: `linear-gradient(135deg, #e0be6a, #c49a38 50%, #d6b15c)`,
                       boxShadow: `${NEO.raisedSm}, ${NEO.goldGlow}`,
                       border: "none", cursor: "pointer",
@@ -494,24 +567,23 @@ export default function Footer() {
                   >
                     {isSubmitting
                       ? <div style={{
-                          width: 14, height: 14, borderRadius: "50%",
+                          width: 12, height: 12, borderRadius: "50%",
                           border: "2px solid #2e0d09", borderTopColor: "transparent",
                           animation: "ksa-spin 0.7s linear infinite",
                         }} />
-                      : <Send size={14} color="#2e0d09" />
+                      : <Send size={12} color="#2e0d09" />
                     }
                   </motion.button>
                 </div>
 
-                {/* feedback */}
                 <AnimatePresence>
                   {error && (
                     <motion.div
-                      initial={{ opacity: 0, y: -6 }}
+                      initial={{ opacity: 0, y: -5 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
+                      exit={{ opacity: 0, y: -5 }}
                       style={{
-                        marginTop: 8, fontSize: 10, fontWeight: 700,
+                        marginTop: 6, fontSize: 10, fontWeight: 700,
                         color: "rgba(240,130,110,0.9)", letterSpacing: "0.03em",
                       }}
                     >
@@ -520,11 +592,11 @@ export default function Footer() {
                   )}
                   {sent && !error && (
                     <motion.div
-                      initial={{ opacity: 0, y: -6 }}
+                      initial={{ opacity: 0, y: -5 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
+                      exit={{ opacity: 0, y: -5 }}
                       style={{
-                        marginTop: 8, fontSize: 10, fontWeight: 700,
+                        marginTop: 6, fontSize: 10, fontWeight: 700,
                         color: NEO.gold, letterSpacing: "0.03em",
                       }}
                     >
@@ -537,56 +609,61 @@ export default function Footer() {
 
           </div>
 
-          {/* ── BOTTOM BAR ── */}
+          <div style={{
+            height: 1,
+            background: `linear-gradient(90deg, transparent, rgba(214,177,92,0.2), transparent)`,
+            marginBottom: 16,
+          }} />
+
           <motion.div
+            className="ksa-bottom-bar"
             variants={fadeInUp}
             style={{
-              paddingTop: 24, marginTop: 8,
-              background: "transparent",
-borderTop: "none",
-              display: "flex", flexWrap: "wrap",
-              alignItems: "center", justifyContent: "space-between",
-              gap: "12px 24px",
+              display: "flex",
+              flexWrap: "wrap",
+              flexDirection: isMobile ? "column" : "row",
+              alignItems: isMobile ? "flex-start" : "center",
+              justifyContent: "space-between",
+              gap: isMobile ? "10px" : "8px 20px",
             }}
           >
-            {/* copyright */}
-            <p style={{ fontSize: 11, color: "rgba(255,255,255,0.45)", letterSpacing: "0.03em", margin: 0 }}>
+            <p style={{ fontSize: 10.5, color: "rgba(255,255,255,0.4)", letterSpacing: "0.03em", margin: 0 }}>
               © {year} Vaidehi Sanskrit Academy.{" "}
-              <span style={{ color: "rgba(214,177,92,0.45)" }}>All Wisdom Reserved.</span>
+              <span style={{ color: "rgba(214,177,92,0.4)" }}>All Wisdom Reserved.</span>
             </p>
 
-            {/* developer */}
-            <p style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", margin: 0 }}>
+            <p style={{ fontSize: 10.5, color: "rgba(255,255,255,0.28)", margin: 0 }}>
               Designed & Developed by{" "}
               <a
                 href="https://www.athenura.in/"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  color: "rgba(214,177,92,0.6)", fontWeight: 700,
+                  color: "rgba(214,177,92,0.55)", fontWeight: 700,
                   textDecoration: "none", transition: "color 0.2s",
                 }}
                 onMouseEnter={e => { e.currentTarget.style.color = NEO.gold; }}
-                onMouseLeave={e => { e.currentTarget.style.color = "rgba(214,177,92,0.6)"; }}
+                onMouseLeave={e => { e.currentTarget.style.color = "rgba(214,177,92,0.55)"; }}
               >
                 Athenura India Private Limited
               </a>
             </p>
 
-            {/* policy links */}
-            <div style={{ display: "flex", gap: 20 }}>
+            <div
+              className="ksa-policy-links"
+              style={{ display: "flex", gap: 16, flexWrap: "wrap" }}
+            >
               {["Privacy", "Terms", "Cookies"].map(item => (
                 <Link
                   key={item}
                   to={`/${item.toLowerCase()}`}
                   style={{
-                    fontSize: 11, fontWeight: 600,
-                    color: "rgba(255,255,255,0.4)", textDecoration: "none",
+                    fontSize: 10.5, fontWeight: 600,
+                    color: "rgba(255,255,255,0.38)", textDecoration: "none",
                     letterSpacing: "0.06em", transition: "color 0.2s",
-                    position: "relative",
                   }}
                   onMouseEnter={e => { e.currentTarget.style.color = NEO.gold; }}
-                  onMouseLeave={e => { e.currentTarget.style.color = "rgba(255,255,255,0.4)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.color = "rgba(255,255,255,0.38)"; }}
                 >
                   {item}
                 </Link>
@@ -595,9 +672,6 @@ borderTop: "none",
           </motion.div>
 
         </motion.div>
-
-        {/* spin keyframe */}
-        <style>{`@keyframes ksa-spin { to { transform: rotate(360deg); } }`}</style>
       </footer>
     </>
   );

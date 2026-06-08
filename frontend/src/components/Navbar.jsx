@@ -5,67 +5,48 @@ import { Menu, X, User, LogOut, ChevronRight } from "lucide-react";
 import logo from "../assets/logo-bgremove.webp";
 import { useAuth } from "../context/useAuthHook";
 
-/* ─────────────────────────────────────────
-   CONFIG
-───────────────────────────────────────── */
-
 const NAV_ITEMS = [
-  { label: "Home",    to: "/" },
+  { label: "Home", to: "/" },
   { label: "Courses", to: "/allcourses" },
-  { label: "About",   to: "/about" },
+  { label: "About", to: "/about" },
   { label: "Faculty", to: "/faculty" },
   { label: "Contact", to: "/contact" },
 ];
 
-/* ─────────────────────────────────────────
-   NEOMORPHIC DESIGN TOKENS  (dark-maroon)
-   Base surface   : #2e0d09
-   Highlight wall : rgba(90,22,12, 0.85)   ← "lighter" face
-   Shadow wall    : rgba(6, 0, 0, 0.95)    ← "darker" face
-───────────────────────────────────────── */
-
 const NEO = {
-  base:       "#2e0d09",
-  surface:    "#3a110d",
-  raised:     "-5px -5px 12px rgba(88,20,10,0.75), 6px 6px 14px rgba(4,0,0,0.92)",
-  raisedSm:   "-3px -3px 7px rgba(88,20,10,0.7), 3px 3px 8px rgba(4,0,0,0.9)",
-  inset:      "inset -3px -3px 7px rgba(88,20,10,0.65), inset 3px 3px 8px rgba(4,0,0,0.9)",
-  gold:       "#d6b15c",
-  goldDark:   "#a8842a",
-  goldGlow:   "0 0 18px rgba(214,177,92,0.35), 0 0 40px rgba(214,177,92,0.12)",
+  base: "#2e0d09",
+  surface: "#3a110d",
+  raised: "-5px -5px 12px rgba(88,20,10,0.75), 6px 6px 14px rgba(4,0,0,0.92)",
+  raisedSm: "-3px -3px 7px rgba(88,20,10,0.7), 3px 3px 8px rgba(4,0,0,0.9)",
+  inset: "inset -3px -3px 7px rgba(88,20,10,0.65), inset 3px 3px 8px rgba(4,0,0,0.9)",
+  gold: "#d6b15c",
+  goldDark: "#a8842a",
+  goldGlow: "0 0 18px rgba(214,177,92,0.35), 0 0 40px rgba(214,177,92,0.12)",
   pillRaised: "-4px -4px 9px rgba(88,20,10,0.7), 4px 4px 10px rgba(4,0,0,0.9)",
-  pillInset:  "inset -2px -2px 6px rgba(88,20,10,0.6), inset 2px 2px 7px rgba(4,0,0,0.88)",
+  pillInset: "inset -2px -2px 6px rgba(88,20,10,0.6), inset 2px 2px 7px rgba(4,0,0,0.88)",
 };
 
-/* ─────────────────────────────────────────
-   ANIMATIONS
-───────────────────────────────────────── */
-
 const drawerVariants = {
-  hidden:  { opacity: 0, height: 0, y: -8 },
+  hidden: { opacity: 0, height: 0, y: -8 },
   visible: {
     opacity: 1, height: "auto", y: 0,
     transition: { type: "spring", stiffness: 280, damping: 28 },
   },
-  exit:    { opacity: 0, height: 0, y: -6, transition: { duration: 0.2 } },
+  exit: { opacity: 0, height: 0, y: -6, transition: { duration: 0.2 } },
 };
 
 const stagger = {
   hidden: {},
-  show:   { transition: { staggerChildren: 0.055, delayChildren: 0.07 } },
+  show: { transition: { staggerChildren: 0.055, delayChildren: 0.07 } },
 };
 
 const fadeUp = {
   hidden: { opacity: 0, y: 7 },
-  show:   { opacity: 1, y: 0, transition: { duration: 0.22, ease: "easeOut" } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.22, ease: "easeOut" } },
 };
 
-/* ─────────────────────────────────────────
-   COMPONENT
-───────────────────────────────────────── */
-
 export default function Navbar() {
-  const [open, setOpen]       = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { isAuthenticated, user, loading, logout } = useAuth();
   const { pathname } = useLocation();
@@ -74,12 +55,11 @@ export default function Navbar() {
   const transparentPages = ["/", "/about", "/faculty", "/contact", "/allcourses"];
   const isHome = transparentPages.includes(pathname);
 
-  const role               = user?.role?.toUpperCase();
-  const isStudentLoggedIn  = !loading && isAuthenticated && role === "STUDENT";
+  const role = user?.role?.toUpperCase();
+  const isStudentLoggedIn = !loading && isAuthenticated && role === "STUDENT";
 
   const handleLogout = () => { setOpen(false); logout("/"); };
 
-  /* scroll detection */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
@@ -87,16 +67,13 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* close on route change */
   useEffect(() => { setOpen(false); }, [pathname]);
 
-  /* body scroll lock */
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  /* focus-trap + escape */
   useEffect(() => {
     if (!open) return;
     mobileMenuRef.current?.querySelector("a,button")?.focus();
@@ -105,14 +82,12 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  /* ── helpers ── */
-  const solidBg     = `background: ${NEO.base};`;
-  const navShadow   = `box-shadow: ${NEO.raised}, 0 1px 0 rgba(214,177,92,0.08);`;
+  const solidBg = `background: ${NEO.base};`;
+  const navShadow = `box-shadow: ${NEO.raised}, 0 1px 0 rgba(214,177,92,0.08);`;
   const isTransparent = isHome && !scrolled;
 
   return (
     <>
-      {/* ── GLOBAL STYLES injected once ── */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Raleway:wght@400;500;600;700&display=swap');
 
@@ -123,7 +98,6 @@ export default function Navbar() {
           font-family: 'Cinzel', serif;
           letter-spacing: 0.2em;
         }
-        /* raised neo pill */
         .ksa-neo-pill {
           border-radius: 50px;
           box-shadow: ${NEO.pillRaised};
@@ -133,13 +107,11 @@ export default function Navbar() {
         .ksa-neo-pill:hover {
           box-shadow: ${NEO.pillInset};
         }
-        /* inset active pill */
         .ksa-neo-pill-active {
           border-radius: 50px;
           box-shadow: ${NEO.pillInset};
           background: ${NEO.base};
         }
-        /* gold button */
         .ksa-gold-btn {
           background: linear-gradient(135deg, #e0be6a 0%, #c49a38 50%, #d6b15c 100%);
           box-shadow: ${NEO.raisedSm}, ${NEO.goldGlow};
@@ -158,7 +130,6 @@ export default function Navbar() {
         .ksa-gold-btn:active {
           transform: scale(0.97);
         }
-        /* logo container */
         .ksa-logo-wrap {
           border-radius: 14px;
           box-shadow: ${NEO.raised}, inset 0 0 0 1px rgba(214,177,92,0.12);
@@ -168,12 +139,10 @@ export default function Navbar() {
         .ksa-logo-wrap:hover {
           box-shadow: ${NEO.raisedSm}, inset 0 0 0 1px rgba(214,177,92,0.25), ${NEO.goldGlow};
         }
-        /* divider line */
         .ksa-divider {
           height: 1px;
           background: linear-gradient(90deg, transparent, rgba(214,177,92,0.25), transparent);
         }
-        /* mobile item */
         .ksa-mobile-item {
           border-radius: 12px;
           box-shadow: ${NEO.raisedSm};
@@ -184,7 +153,6 @@ export default function Navbar() {
         .ksa-mobile-item:focus-within {
           box-shadow: ${NEO.inset};
         }
-        /* nav link underline dot */
         .ksa-nav-dot {
           width: 4px; height: 4px;
           border-radius: 50%;
@@ -193,7 +161,6 @@ export default function Navbar() {
           margin: 0 auto;
           margin-top: 3px;
         }
-        /* toggle button */
         .ksa-toggle {
           border-radius: 10px;
           box-shadow: ${NEO.raisedSm};
@@ -205,7 +172,6 @@ export default function Navbar() {
         .ksa-toggle:hover {
           box-shadow: ${NEO.inset};
         }
-        /* profile chip */
         .ksa-profile-chip {
           border-radius: 50px;
           box-shadow: ${NEO.raisedSm};
@@ -217,14 +183,12 @@ export default function Navbar() {
           box-shadow: ${NEO.inset};
           border-color: rgba(214,177,92,0.3);
         }
-        /* avatar */
         .ksa-avatar {
           background: ${NEO.base};
           box-shadow: ${NEO.inset};
           border-radius: 50%;
           display: flex; align-items: center; justify-content: center;
         }
-        /* scrollbar in mobile */
         .ksa-drawer::-webkit-scrollbar { width: 0; }
       `}</style>
 
@@ -233,6 +197,7 @@ export default function Navbar() {
         aria-label="Main Navigation"
         className="ksa-nav"
         style={{
+          position: "relative",
           position: isHome ? "fixed" : "sticky",
           top: 0,
           zIndex: 50,
@@ -241,13 +206,12 @@ export default function Navbar() {
           ...(isTransparent
             ? { background: "transparent", boxShadow: "none", borderBottom: "1px solid transparent" }
             : {
-                background: NEO.base,
-                boxShadow: `${NEO.raised}, 0 1px 0 rgba(214,177,92,0.1)`,
-                borderBottom: "1px solid rgba(214,177,92,0.12)",
-              }),
+              background: NEO.base,
+              boxShadow: `${NEO.raised}, 0 1px 0 rgba(214,177,92,0.1)`,
+              borderBottom: "1px solid rgba(214,177,92,0.12)",
+            }),
         }}
       >
-        {/* subtle top accent line */}
         {!isTransparent && (
           <div style={{
             height: "2px",
@@ -256,6 +220,7 @@ export default function Navbar() {
         )}
 
         <div style={{
+          position: "relative",
           maxWidth: 1280,
           margin: "0 auto",
           padding: "0 20px",
@@ -266,7 +231,6 @@ export default function Navbar() {
           gap: 16,
         }}>
 
-          {/* ─── BRAND ─── */}
           <Link
             to="/"
             style={{ display: "flex", alignItems: "center", gap: 14, textDecoration: "none", outline: "none" }}
@@ -277,7 +241,7 @@ export default function Navbar() {
               whileTap={{ scale: 0.96 }}
               style={{ width: 48, height: 48, display: "grid", placeItems: "center", padding: 6, flexShrink: 0 }}
             >
-              <img src={logo} alt="Vaidehi Logo" style={{ width: "100%", filter: "brightness(1.1) contrast(1.05)" }} />
+              <img src={logo} alt="Kaumudi Logo" style={{ width: "100%", filter: "brightness(1.1) contrast(1.05)" }} />
             </motion.div>
 
             <div style={{ lineHeight: 1.15 }}>
@@ -291,7 +255,7 @@ export default function Navbar() {
                   textShadow: "0 0 14px rgba(214,177,92,0.4)",
                 }}
               >
-                VAIDEHI
+                KAUMUDI
               </div>
               <div style={{
                 fontSize: 9,
@@ -306,7 +270,6 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* ─── DESKTOP NAV ─── */}
           <ul style={{
             display: "none",
             alignItems: "center",
@@ -322,7 +285,7 @@ export default function Navbar() {
                   <Link
                     to={to}
                     aria-current={isActive ? "page" : undefined}
-                    className={isActive ? "ksa-neo-pill-active" : "ksa-neo-pill"}
+                    className=""
                     style={{
                       display: "block",
                       padding: "7px 18px",
@@ -343,10 +306,8 @@ export default function Navbar() {
             })}
           </ul>
 
-          {/* ─── RIGHT ACTIONS ─── */}
           <div style={{ display: "flex", alignItems: "center", gap: 12, flexShrink: 0 }}>
 
-            {/* Desktop: authenticated */}
             {isStudentLoggedIn ? (
               <div className="desktop-action" style={{ display: "none", alignItems: "center", gap: 10 }}>
                 <Link to="/student/overview" style={{ textDecoration: "none" }}>
@@ -387,7 +348,6 @@ export default function Navbar() {
               </div>
             )}
 
-            {/* Mobile toggle */}
             <motion.button
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
@@ -400,22 +360,20 @@ export default function Navbar() {
               <AnimatePresence mode="wait" initial={false}>
                 {open
                   ? <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.18 }}>
-                      <X size={22} color={NEO.gold} />
-                    </motion.span>
+                    <X size={22} color={NEO.gold} />
+                  </motion.span>
                   : <motion.span key="m" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.18 }}>
-                      <Menu size={22} color={NEO.gold} />
-                    </motion.span>
+                    <Menu size={22} color={NEO.gold} />
+                  </motion.span>
                 }
               </AnimatePresence>
             </motion.button>
           </div>
         </div>
 
-        {/* ─── MOBILE DRAWER ─── */}
         <AnimatePresence>
           {open && (
             <>
-              {/* backdrop */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -428,7 +386,6 @@ export default function Navbar() {
                 }}
               />
 
-              {/* panel */}
               <motion.div
                 id="mobile-menu"
                 ref={mobileMenuRef}
@@ -450,7 +407,6 @@ export default function Navbar() {
                   boxShadow: `0 12px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(214,177,92,0.1)`,
                 }}
               >
-                {/* gold top accent */}
                 <div style={{
                   height: 1,
                   background: "linear-gradient(90deg, transparent 0%, rgba(214,177,92,0.4) 50%, transparent 100%)",
@@ -462,7 +418,6 @@ export default function Navbar() {
                   animate="show"
                   style={{ padding: "20px 20px 28px" }}
                 >
-                  {/* profile chip (mobile) */}
                   {isStudentLoggedIn && (
                     <motion.div variants={fadeUp} style={{ marginBottom: 12 }}>
                       <Link to="/student/overview" onClick={() => setOpen(false)} style={{ textDecoration: "none" }}>
@@ -480,10 +435,8 @@ export default function Navbar() {
                     </motion.div>
                   )}
 
-                  {/* divider */}
                   {isStudentLoggedIn && <div className="ksa-divider" style={{ marginBottom: 12 }} />}
 
-                  {/* nav links */}
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     {NAV_ITEMS.map(({ label, to }) => {
                       const isActive = pathname === to;
@@ -514,10 +467,8 @@ export default function Navbar() {
                     })}
                   </div>
 
-                  {/* divider */}
                   <div className="ksa-divider" style={{ margin: "18px 0" }} />
 
-                  {/* CTA */}
                   <motion.div variants={fadeUp}>
                     {isStudentLoggedIn ? (
                       <motion.button
@@ -566,7 +517,6 @@ export default function Navbar() {
           )}
         </AnimatePresence>
 
-        {/* responsive CSS — can't use Tailwind lg: inside JSX style, so we inject it */}
         <style>{`
           @media (min-width: 1024px) {
             .desktop-nav { display: flex !important; }

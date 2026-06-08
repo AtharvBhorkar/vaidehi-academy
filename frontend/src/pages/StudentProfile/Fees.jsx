@@ -35,10 +35,8 @@ const FeePurchase = () => {
 
   const loadFees = useCallback(async () => {
     try {
-      // Add cache-busting timestamp
       const res = await getProfileEnrollments();
-      
-      // Also fetch profile to get student's enrollment ID and phone
+
       let enrollmentId = "";
       let studentPhone = "";
       try {
@@ -47,7 +45,6 @@ const FeePurchase = () => {
           enrollmentId = profileRes.data.enrollmentId;
           setStudentEnrollmentId(enrollmentId);
         }
-        // Get phone from profile
         if (profileRes.data?.phone || profileRes.data?.phoneNumber) {
           studentPhone = profileRes.data.phone || profileRes.data.phoneNumber;
           setStudentPhone(studentPhone);
@@ -59,45 +56,31 @@ const FeePurchase = () => {
       console.log("Enrollment response:", res);
       console.log("Enrollment data:", res.data);
 
-      // adjust if your backend structure differs abc
       const formatted = res.data.map((item) => {
-        // Get payment info from enrollment
         const payment = item.payment || {};
 
-        // Get course - it could be an object with _id or just an ObjectId
         const courseData = item.course;
         const courseId = courseData?._id || courseData;
 
-        // Get original amount and discount
         const originalAmount = Number(payment.originalAmount) || 0;
         const discountAmount = Number(payment.discountAmount) || 0;
         const paidAmount = Number(payment.finalAmount) || 0;
         let paymentMode = payment.paymentMode || "FULL";
         const couponCode = payment.couponCode || null;
 
-        // Calculate discounted total (original - discount)
         const discountedTotal = originalAmount - discountAmount;
-
-        // For EMI, remaining is the rest of the installments (70% remaining)
-        // For FULL, remaining is discountedTotal - paidAmount
         let remaining = 0;
         let isPaid = false;
 
-        // Detect EMI by payment pattern: if paidAmount is ~30% of discountedTotal, treat as EMI
-        // This handles cases where paymentMode was saved incorrectly as "FULL"
         const paidPercentage =
           discountedTotal > 0 ? (paidAmount / discountedTotal) * 100 : 0;
-        const isEmiPattern = paidPercentage > 0 && paidPercentage < 50; // Paid less than 50% suggests EMI
+        const isEmiPattern = paidPercentage > 0 && paidPercentage < 50;
 
         if (paymentMode === "EMI" || isEmiPattern) {
-          // For EMI, remaining is the remaining amount after first payment
-          paymentMode = "EMI"; // Force EMI mode for display
+          paymentMode = "EMI";
           remaining = discountedTotal - paidAmount;
-          // console.log("EMI calculation:", { discountedTotal, paidAmount, remaining, paidPercentage });
-          // Only fully paid if remaining is 0 or negative
           isPaid = remaining <= 0;
         } else {
-          // For FULL payment
           remaining = discountedTotal - paidAmount;
           isPaid = remaining <= 0;
         }
@@ -109,24 +92,18 @@ const FeePurchase = () => {
           date: new Date(item.createdAt).toLocaleDateString(),
           desc: courseData?.title || "Course",
           type: courseData?.category || "Academic",
-          // Total includes processing fee (discountedTotal + 99)
           totalAmount: discountedTotal + 99,
           paidAmount: paidAmount,
-          // Remaining is course amount without processing fee
           remaining: Math.max(discountedTotal - paidAmount, 0),
-          // Add payment mode and coupon info
           paymentMode: paymentMode,
           couponCode: couponCode,
           discountAmount: discountAmount,
           originalAmount: originalAmount,
           isPaid: isPaid,
-          // Add payment ID for Receipt No. column
           paymentId: payment._id || payment.id || null,
-          // Add enrollment ID for receipt - use student's fixed enrollment ID
-          enrollmentId: enrollmentId || (item._id 
-            ? `KSA-${new Date(item.createdAt).getFullYear()}-${String(item._id).slice(-6).toUpperCase()}` 
+          enrollmentId: enrollmentId || (item._id
+            ? `KSA-${new Date(item.createdAt).getFullYear()}-${String(item._id).slice(-6).toUpperCase()}`
             : '-'),
-          // Store the raw enrollment ID
           rawEnrollmentId: item._id,
         };
       });
@@ -151,8 +128,7 @@ const FeePurchase = () => {
 
   const totalFee = paymentHistory.reduce(
     (sum, item) => {
-      // Total enrollment = discounted course price + processing fee (99)
-      // item.totalAmount already includes processing fee
+
       return sum + item.totalAmount;
     },
     0,
@@ -160,7 +136,6 @@ const FeePurchase = () => {
 
   const totalPaid = paymentHistory.reduce(
     (sum, item) => {
-      // Paid amount includes processing fee (99) if payment was made
       const processingFee = item.paidAmount > 0 ? 99 : 0;
       return sum + item.paidAmount + processingFee;
     },
@@ -324,7 +299,6 @@ const FeePurchase = () => {
                   ? "EMI installment payment successful!"
                   : "Payment successful!",
               );
-              // Force complete page reload with cache bypass
               window.location.reload();
             } else {
               alert("Payment verification failed.");
@@ -385,22 +359,19 @@ const FeePurchase = () => {
           ? "Partial"
           : "Pending";
 
-    // Get user details from localStorage
     const studentName =
       localStorage.getItem("Vaidehi_user_name") ||
       `${(localStorage.getItem("Vaidehi_user_first_name") || "").trim()} ${(localStorage.getItem("Vaidehi_user_last_name") || "").trim()}`.trim() ||
       "Student";
     const studentEmail = localStorage.getItem("Vaidehi_user_email") || "";
     const studentId = localStorage.getItem("Vaidehi_user_id") || "";
-    // Use studentPhone from state (fetched from profile), fallback to localStorage
-    const phone = studentPhone || 
+    const phone = studentPhone ||
       localStorage.getItem("Vaidehi_user_phone") ||
       localStorage.getItem("Vaidehi_user_whatsapp") ||
       "-";
     const studentAddress =
       localStorage.getItem("Vaidehi_user_address") || "Not Provided";
 
-    // Calculate financial details
     const basePrice = item.originalAmount || 0;
     const discount = item.discountAmount || 0;
     const discountPercentage =
@@ -408,10 +379,8 @@ const FeePurchase = () => {
     const processingFee = 99;
     const subtotalAfterDiscount = basePrice - discount;
     const taxableAmount = subtotalAfterDiscount + processingFee;
-    // const gstAmount = Math.round(taxableAmount * 0.18);
     const netTotal = taxableAmount;
 
-    // Get current timestamp
     const now = new Date();
     const timeString = now.toLocaleTimeString("en-IN", {
       hour: "2-digit",
@@ -472,14 +441,12 @@ const FeePurchase = () => {
             flex-direction: column;
         }
 
-        /* Academic Header Strip */
         .academic-strip {
             background: linear-gradient(135deg, #74271E 0%, #8B3D2F 50%, #C9A050 100%);
             height: 6px;
             width: 100%;
         }
 
-        /* Main Header */
         .receipt-header {
             padding: 30px 40px 20px;
             border-bottom: 2px solid #f0e9dc;
@@ -561,7 +528,6 @@ const FeePurchase = () => {
             margin-left: 4px;
         }
 
-        /* Watermark */
         .watermark {
             position: absolute;
             top: 50%;
@@ -576,7 +542,6 @@ const FeePurchase = () => {
             z-index: 0;
         }
 
-        /* Content Sections */
         .receipt-content {
             padding: 30px 40px;
             position: relative;
@@ -584,7 +549,6 @@ const FeePurchase = () => {
             flex-grow: 1;
         }
 
-        /* Info Grid */
         .info-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -620,7 +584,6 @@ const FeePurchase = () => {
             margin-top: 2px;
         }
 
-        /* Academic Details */
         .academic-details {
             background: #fff;
             border-radius: 12px;
@@ -667,7 +630,6 @@ const FeePurchase = () => {
             color: #1f2937;
         }
 
-        /* Transaction Table */
         .transaction-table {
             width: 100%;
             margin-bottom: 25px;
@@ -690,7 +652,6 @@ const FeePurchase = () => {
             font-size: 13px;
         }
 
-        /* Fee Breakdown */
         .fee-breakdown {
             margin-bottom: 25px;
         }
@@ -722,7 +683,6 @@ const FeePurchase = () => {
             color: #74271E;
         }
 
-        /* Payment Summary */
         .payment-summary {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -743,7 +703,6 @@ const FeePurchase = () => {
         .summary-amount { font-size: 20px; font-weight: 800; color: #1f2937; }
         .summary-label { font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; }
 
-        /* Footer */
         .receipt-footer {
             padding: 30px 40px;
             border-top: 1px solid #f0e9dc;
@@ -776,7 +735,6 @@ const FeePurchase = () => {
             line-height: 1.5;
         }
 
-        /* Action Buttons */
         .action-buttons {
             position: fixed;
             bottom: 30px;
@@ -999,7 +957,6 @@ const FeePurchase = () => {
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 pb-16 mt-8 px-4 sm:px-6 lg:px-2">
-      {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 bg-gradient-to-r from-[#74271E] to-[#8b3d32] p-8 rounded-3xl text-white">
         <div>
           <h2 className="text-4xl font-bold font-serif mb-2">Fee Ledger</h2>
@@ -1016,7 +973,6 @@ const FeePurchase = () => {
         </div>
       </div>
 
-      {/* SUMMARY CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {feeSummary.map((item, idx) => (
           <div
@@ -1049,9 +1005,7 @@ const FeePurchase = () => {
         ))}
       </div>
 
-      {/* PAYMENT HISTORY TABLE */}
       <div className="bg-white rounded-3xl shadow-2xl shadow-[#74271E]/10 border border-gray-100 overflow-hidden">
-        {/* Header */}
         <div className="px-8 py-6 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
@@ -1069,9 +1023,6 @@ const FeePurchase = () => {
             </div>
 
             <div>
-              {/* <span className="text-xs font-semibold bg-[#74271E]/10 text-[#74271E] px-4 py-2 rounded-lg">
-                {paymentHistory.length} Records
-              </span> */}
               <button
                 onClick={handleRefresh}
                 disabled={refreshing}
@@ -1087,21 +1038,19 @@ const FeePurchase = () => {
           </div>
         </div>
 
-        {/* Table */}
         <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
           <table className="w-full table-fixed text-sm">
-            {/* Header */}
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr className="text-gray-500 uppercase tracking-wider text-xs">
                 <th className="w-[140px] px-6 py-4 text-left font-semibold">
                   Date
                 </th>
 
-                <th className="px-6 py-4 text-left font-semibold">
+                <th className="w-[160px] px-4 py-4 text-left font-semibold">
                   Description
                 </th>
 
-                <th className="w-[170px] px-6 py-4 text-left font-semibold">
+                <th className="w-[110px] px-4 py-4 text-left font-semibold">
                   Receipt No.
                 </th>
 
@@ -1123,7 +1072,6 @@ const FeePurchase = () => {
               </tr>
             </thead>
 
-            {/* Body */}
             <tbody className="divide-y divide-gray-100">
               {currentRows.map((item) => {
                 const isPaid = item.isPaid;
@@ -1134,7 +1082,6 @@ const FeePurchase = () => {
                     key={item.id}
                     className="hover:bg-[#74271E]/5 transition-colors duration-200"
                   >
-                    {/* Date */}
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-2 text-gray-700 font-medium">
                         <Calendar size={14} className="text-gray-400" />
@@ -1142,10 +1089,9 @@ const FeePurchase = () => {
                       </div>
                     </td>
 
-                    {/* Description */}
-                    <td className="px-6 py-5">
+                    <td className="px-4 py-5">
                       <div className="space-y-1">
-                        <p className="font-semibold text-gray-800">
+                        <p className="font-semibold text-gray-800 truncate max-w-[140px]" title={item.desc}>
                           {item.desc}
                         </p>
 
@@ -1170,7 +1116,6 @@ const FeePurchase = () => {
                       </div>
                     </td>
 
-                    {/* Receipt */}
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-2 text-gray-600 font-mono text-xs">
                         <Hash size={12} className="text-[#c9a050]" />
@@ -1180,14 +1125,12 @@ const FeePurchase = () => {
                       </div>
                     </td>
 
-                    {/* Total */}
                     <td className="px-6 py-5">
                       <span className="font-bold text-[#74271E] text-base">
                         {formatINR(item.totalAmount)}
                       </span>
                     </td>
 
-                    {/* Remaining */}
                     <td className="px-6 py-5">
                       {remaining > 0 ? (
                         <span className="font-semibold text-amber-600">
@@ -1201,7 +1144,6 @@ const FeePurchase = () => {
                       )}
                     </td>
 
-                    {/* Status */}
                     <td className="px-6 py-5 text-center">
                       {isPaid ? (
                         <span className="inline-flex items-center gap-1 px-3 py-1 bg-green-50 text-green-700 border border-green-200 rounded-full text-xs font-semibold">
@@ -1224,7 +1166,6 @@ const FeePurchase = () => {
                       )}
                     </td>
 
-                    {/* Actions */}
                     <td className="px-6 py-5 text-right">
                       <button
                         onClick={() => handleDownloadReceipt(item)}
@@ -1241,7 +1182,6 @@ const FeePurchase = () => {
           </table>
         </div>
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="flex items-center justify-between px-8 py-4 border-t border-gray-100 bg-gray-50/50">
             <div className="text-sm text-gray-500">
@@ -1274,11 +1214,10 @@ const FeePurchase = () => {
                   <button
                     key={i}
                     onClick={() => setCurrentPage(i + 1)}
-                    className={`w-8 h-8 flex items-center justify-center rounded-lg text-xs font-medium transition-all duration-300 ${
-                      currentPage === i + 1
-                        ? "bg-[#74271E] text-white shadow-md"
-                        : "text-gray-600 hover:bg-gray-100"
-                    }`}
+                    className={`w-8 h-8 flex items-center justify-center rounded-lg text-xs font-medium transition-all duration-300 ${currentPage === i + 1
+                      ? "bg-[#74271E] text-white shadow-md"
+                      : "text-gray-600 hover:bg-gray-100"
+                      }`}
                   >
                     {i + 1}
                   </button>

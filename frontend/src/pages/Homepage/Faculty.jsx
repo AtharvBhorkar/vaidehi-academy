@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import faculty1 from "../../assets/home/faculty1.webp";
-import faculty2 from "../../assets/home/faculty2.webp";
-import faculty3 from "../../assets/home/faculty3.webp";
-import faculty4 from "../../assets/home/faculty4.webp";
+import faculty1 from "../../assets/home/faculty1.png";
+import faculty2 from "../../assets/home/faculty2.png";
+import faculty3 from "../../assets/about/teacher5.jpg"; // reuse
+import faculty4 from "../../assets/about/teacher6.jpg"; // reuse
 
 const NEO_BG = "#F2E6D9";
 
@@ -54,10 +54,10 @@ const renderIcon = (i) =>
   i === "temple" ? <TempleIcon /> : i === "book" ? <BookIcon /> : i === "scroll" ? <ScrollIcon /> : <QuillIcon />;
 
 const faculty = [
-  { name: "Acharya V. Shastri", role: "Dean of Vyakarana", image: faculty1, icon: "temple" },
-  { name: "Dr. Meera Iyer", role: "Head of Sahitya", image: faculty2, icon: "book" },
+  { name: "Dr. Ananth Narayan", role: "HOD Â· Vyakarana Shastra", image: faculty1, icon: "temple" },
+  { name: "Acharya Meera Iyer", role: "Dean Â· Vedic Studies", image: faculty2, icon: "book" },
   { name: "Swami Vidyananda", role: "Chief of Darshana Studies", image: faculty3, icon: "scroll" },
-  { name: "Prof. Rahul Dev", role: "Spoken Sanskrit Expert", image: faculty4, icon: "quill" },
+  { name: "Prof. Rahul Dev", role: "Expert Â· Epigraphy", image: faculty4, icon: "quill" },
 ];
 
 const Faculty = () => {
@@ -69,16 +69,14 @@ const Faculty = () => {
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 relative z-10">
 
-        {/* Heading */}
-        <motion.div
+         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="relative text-center"
         >
-          {/* Neumorphic inset pill badge */}
-          <span
+           <span
             className="inline-flex items-center gap-2 rounded-full px-5 py-1.5 text-xs font-semibold uppercase tracking-[0.25em]"
             style={{
               color: "#B86A45",
@@ -97,8 +95,7 @@ const Faculty = () => {
             Our Distinguished Faculty
           </h3>
 
-          {/* Ornament divider */}
-          <div className="mx-auto mt-5 flex items-center justify-center gap-3">
+           <div className="mx-auto mt-5 flex items-center justify-center gap-3">
             <span className="h-px w-16" style={{ background: "linear-gradient(to right, transparent, #D19A5B)" }} />
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="#D19A5B" strokeWidth="1.5">
               <path d="M12 3c1 3 3 5 6 6-3 1-5 3-6 6-1-3-3-5-6-6 3-1 5-3 6-6z" />
@@ -107,8 +104,7 @@ const Faculty = () => {
           </div>
         </motion.div>
 
-        {/* Grid */}
-        <motion.div
+         <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -124,24 +120,21 @@ const Faculty = () => {
               className="group relative"
               style={{ willChange: "transform" }}
             >
-              {/* Outer neumorphic raised card */}
-              <div
+               <div
                 className="relative rounded-[32px] px-6 pb-4 pt-16 text-center transition-shadow duration-300"
                 style={{
                   background: NEO_BG,
                   boxShadow: "10px 10px 24px rgba(90,56,38,0.18), -10px -10px 24px rgba(255,255,255,0.78)",
                 }}
               >
-                {/* Light-edge gloss overlay */}
-                <div
+                 <div
                   className="pointer-events-none absolute inset-0 rounded-[32px]"
                   style={{
                     background: "linear-gradient(145deg, rgba(255,255,255,0.45) 0%, transparent 40%)",
                   }}
                 />
 
-                {/* Avatar — neumorphic raised outer + inset inner well */}
-                <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
+                 <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
                   <div
                     className="flex items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-105"
                     style={{
@@ -171,8 +164,7 @@ const Faculty = () => {
                           style={{ willChange: "transform" }}
                         />
                       </div>
-                      {/* Gloss highlight */}
-                      <div
+                       <div
                         className="pointer-events-none absolute inset-0 rounded-full"
                         style={{
                           background: "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.15), transparent 60%)"
@@ -181,21 +173,18 @@ const Faculty = () => {
                     </div>
                   </div>
                 </div>
-                {/* Name */}
-                <h4
+                 <h4
                   className="font-serif text-lg font-bold sm:text-xl transition-colors duration-300 group-hover:text-[#B86A45]"
                   style={{ color: "#5a3826" }}
                 >
                   {f.name}
                 </h4>
 
-                {/* Role */}
-                <p className="mt-1.5 text-sm font-medium" style={{ color: "#A46A3F" }}>
+                 <p className="mt-1.5 text-sm font-medium" style={{ color: "#A46A3F" }}>
                   {f.role}
                 </p>
 
-                {/* Neumorphic inset divider groove */}
-                <div className="mt-5 flex items-center justify-center">
+                 <div className="mt-5 flex items-center justify-center">
                   <div
                     className="h-2 rounded-full overflow-hidden"
                     style={{

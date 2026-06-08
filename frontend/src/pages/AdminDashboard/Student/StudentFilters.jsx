@@ -1,10 +1,15 @@
 import { MdSearch } from "react-icons/md";
+import { motion } from "framer-motion";
 
 export default function StudentFilters({ search, setSearch, filter, setFilter }) {
 
     return (
-        <div className="flex flex-wrap justify-between gap-4">
-
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="flex flex-wrap justify-between gap-4"
+        >
             <div className="relative w-full md:w-[320px]">
                 <MdSearch className="absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -30,6 +35,6 @@ export default function StudentFilters({ search, setSearch, filter, setFilter })
                 ))}
             </div>
 
-        </div>
+        </motion.div>
     )
 }

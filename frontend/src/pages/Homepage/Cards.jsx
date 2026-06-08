@@ -60,17 +60,14 @@ const FeaturedCard = ({ data, index }) => {
         }`}
       style={neumoLight}
     >
-      {/* Soft gradient strip on top */}
       <div className="absolute inset-x-6 top-0 h-1 rounded-full gradient-strip opacity-80" />
 
-      {/* Subtle ambient glow */}
       <div
         aria-hidden
         className={`pointer-events-none absolute -top-10 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full blur-3xl gradient-glow ${data.premium ? "opacity-90" : "opacity-50"
           }`}
       />
 
-      {/* Floating badge top-right */}
       <div className="absolute top-4 right-4 z-10">
         <div
           className={`neo-inset flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium backdrop-blur-sm ${data.badge.tone === "premium"
@@ -89,14 +86,12 @@ const FeaturedCard = ({ data, index }) => {
         </div>
       </div>
 
-      {/* Icon plate */}
       <div className="relative z-10 mb-6 mt-2">
         <div className="neo-inset inline-flex h-14 w-14 items-center justify-center rounded-2xl gradient-warm" style={neumoInset}>
           <Icon className="h-6 w-6 text-primary" strokeWidth={1.5} style={{ color: "#B86A45" }} />
         </div>
       </div>
 
-      {/* Content */}
       <div className="relative z-10 space-y-3">
         <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground" style={{ color: "#5A3626" }}>
           {data.title}
@@ -109,10 +104,9 @@ const FeaturedCard = ({ data, index }) => {
         </div>
       </div>
 
-      {/* CTA */}
       <div className="relative z-10 mt-6">
         <Link to={`/coursedetail/1`}>  <button
-          className="group/btn w-full flex items-center justify-between rounded-2xl px-4 py-5 font-medium transition-all hover:brightness-110 active:scale-95"
+          className="group/btn w-full flex items-center justify-between rounded-2xl px-4 py-5 font-medium transition-all hover:brightness-110 active:scale-95 cursor-pointer"
           style={{
             color: "#F2E6D9",
             background: `
@@ -188,7 +182,6 @@ export default function Cards() {
       className="pt-2 pb-16 sm:pt-12 sm:pb-20 relative overflow-hidden"
       style={{ background: "#f2e6d8" }}
     >
-      {/* Ambient blob */}
       <div
         className="pointer-events-none absolute top-0 right-0 w-80 h-80 rounded-full opacity-15"
         style={{ background: "radial-gradient(circle, #D19A5B, transparent 70%)" }}
@@ -196,7 +189,6 @@ export default function Cards() {
       />
 
       <div className="max-w-[1300px] mx-auto px-6">
-        {/* HEADER */}
         <div className="flex items-end justify-between mb-14 relative">
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -230,14 +222,12 @@ export default function Cards() {
           </motion.div>
         </div>
 
-        {/* FEATURED STATIC CARDS */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-16">
           {featured.map((c, i) => (
             <FeaturedCard key={c.title} data={c} index={i} />
           ))}
         </div>
 
-        {/* DYNAMIC COURSE CAROUSEL */}
         <div className="mt-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -271,7 +261,6 @@ export default function Cards() {
                   className="group rounded-3xl overflow-hidden cursor-pointer"
                   style={neumoLight}
                 >
-                  {/* Image Container */}
                   <Link to={`/coursedetail/${course._id}`} className="block">
                     <div
                       className="m-3 rounded-2xl overflow-hidden"
@@ -291,9 +280,7 @@ export default function Cards() {
                     </div>
                   </Link>
 
-                  {/* Content */}
                   <div className="px-6 pb-6 pt-3">
-                    {/* Badge */}
                     <div className="mb-3">
                       <span
                         className="text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
@@ -338,7 +325,6 @@ export default function Cards() {
           </AnimatePresence>
         </div>
 
-        {/* View All CTA */}
         <motion.div
           className="flex justify-center mt-5"
           initial={{ opacity: 0, y: 20 }}

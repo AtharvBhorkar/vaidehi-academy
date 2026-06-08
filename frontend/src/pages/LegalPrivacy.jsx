@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import SEO from "../components/SEO";
 import home5 from "../assets/home/home5.webp";
@@ -8,8 +8,16 @@ export default function PrivacyPolicy() {
 
   const scrollTo = (id) => {
     setActive(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
+
+    useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  
 
   const GoldenDivider = () => (
     <div className="flex items-center gap-3 mb-6">
@@ -53,7 +61,6 @@ export default function PrivacyPolicy() {
         ]}
       />
 
-      {/* HERO */}
       <div className="flex justify-center px-3 sm:px-5">
         <motion.div
           initial={{ opacity: 0, y: -30 }}
@@ -66,7 +73,6 @@ export default function PrivacyPolicy() {
             style={{ backgroundImage: "url(" + home5 + ")" }}
           />
           <div className="absolute inset-0" style={{ backgroundColor: "rgba(90,54,38,0.68)" }} />
-
           <div className="relative z-10 h-full flex flex-col items-center justify-center text-white text-center px-4">
             <h1 className="text-3xl md:text-5xl font-serif font-bold drop-shadow-lg mb-4">
               Privacy Policy
@@ -90,21 +96,33 @@ export default function PrivacyPolicy() {
         </motion.div>
       </div>
 
-      {/* MOBILE TOC PILLS — original */}
       <div className="lg:hidden mt-5 px-3 sm:px-5">
         <div className="flex sm:justify-center gap-2 overflow-x-auto pb-1" style={{ scrollbarWidth: "none" }}>
-          <button onClick={() => scrollTo("introduction")} className="flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold border transition-all duration-200 whitespace-nowrap" style={active === "introduction" ? { backgroundColor: "#5a3626", color: "#fff", borderColor: "#5a3626" } : { backgroundColor: "rgba(255,255,255,0.75)", color: "#5a3626", borderColor: "#c9a87c" }}>Introduction</button>
-          <button onClick={() => scrollTo("data-collection")} className="flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold border transition-all duration-200 whitespace-nowrap" style={active === "data-collection" ? { backgroundColor: "#5a3626", color: "#fff", borderColor: "#5a3626" } : { backgroundColor: "rgba(255,255,255,0.75)", color: "#5a3626", borderColor: "#c9a87c" }}>Data Collection</button>
-          <button onClick={() => scrollTo("use-of-data")} className="flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold border transition-all duration-200 whitespace-nowrap" style={active === "use-of-data" ? { backgroundColor: "#5a3626", color: "#fff", borderColor: "#5a3626" } : { backgroundColor: "rgba(255,255,255,0.75)", color: "#5a3626", borderColor: "#c9a87c" }}>Use of Data</button>
-          <button onClick={() => scrollTo("children-info")} className="flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold border transition-all duration-200 whitespace-nowrap" style={active === "children-info" ? { backgroundColor: "#5a3626", color: "#fff", borderColor: "#5a3626" } : { backgroundColor: "rgba(255,255,255,0.75)", color: "#5a3626", borderColor: "#c9a87c" }}>{"Children's Info"}</button>
-          <button onClick={() => scrollTo("contact-info")} className="flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold border transition-all duration-200 whitespace-nowrap" style={active === "contact-info" ? { backgroundColor: "#5a3626", color: "#fff", borderColor: "#5a3626" } : { backgroundColor: "rgba(255,255,255,0.75)", color: "#5a3626", borderColor: "#c9a87c" }}>Contact Info</button>
+          {[
+            { id: "introduction", label: "Introduction" },
+            { id: "data-collection", label: "Data Collection" },
+            { id: "use-of-data", label: "Use of Data" },
+            { id: "children-info", label: "Children's Info" },
+            { id: "contact-info", label: "Contact Info" },
+          ].map(({ id, label }) => (
+            <button
+              key={id}
+              onClick={() => scrollTo(id)}
+              className="flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold border transition-all duration-200 whitespace-nowrap"
+              style={
+                active === id
+                  ? { backgroundColor: "#5a3626", color: "#fff", borderColor: "#5a3626" }
+                  : { backgroundColor: "rgba(255,255,255,0.75)", color: "#5a3626", borderColor: "#c9a87c" }
+              }
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* MAIN GRID */}
       <div className="w-full px-4 sm:px-6 lg:pl-16 lg:pr-16 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-6 lg:gap-20">
 
-        {/* DESKTOP SIDEBAR — sticky fix */}
         <motion.aside
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -130,16 +148,30 @@ export default function PrivacyPolicy() {
             </h3>
             <div className="w-14 h-[2px] bg-[#d6b25e] mb-4" />
             <div className="flex flex-col gap-1 text-sm">
-              <a href="#introduction" onClick={() => setActive("introduction")} className="block px-3 py-2 rounded-md border-l-4 transition-all duration-200 hover:bg-white/10 hover:translate-x-1" style={active === "introduction" ? { borderColor: "#d6b25e", backgroundColor: "rgba(0,0,0,0.20)", color: "white" } : { borderColor: "transparent", color: "white" }}>Introduction</a>
-              <a href="#data-collection" onClick={() => setActive("data-collection")} className="block px-3 py-2 rounded-md border-l-4 transition-all duration-200 hover:bg-white/10 hover:translate-x-1" style={active === "data-collection" ? { borderColor: "#d6b25e", backgroundColor: "rgba(0,0,0,0.20)", color: "white" } : { borderColor: "transparent", color: "white" }}>Data Collection</a>
-              <a href="#use-of-data" onClick={() => setActive("use-of-data")} className="block px-3 py-2 rounded-md border-l-4 transition-all duration-200 hover:bg-white/10 hover:translate-x-1" style={active === "use-of-data" ? { borderColor: "#d6b25e", backgroundColor: "rgba(0,0,0,0.20)", color: "white" } : { borderColor: "transparent", color: "white" }}>Use of Data</a>
-              <a href="#children-info" onClick={() => setActive("children-info")} className="block px-3 py-2 rounded-md border-l-4 transition-all duration-200 hover:bg-white/10 hover:translate-x-1" style={active === "children-info" ? { borderColor: "#d6b25e", backgroundColor: "rgba(0,0,0,0.20)", color: "white" } : { borderColor: "transparent", color: "white" }}>{"Children's Information"}</a>
-              <a href="#contact-info" onClick={() => setActive("contact-info")} className="block px-3 py-2 rounded-md border-l-4 transition-all duration-200 hover:bg-white/10 hover:translate-x-1" style={active === "contact-info" ? { borderColor: "#d6b25e", backgroundColor: "rgba(0,0,0,0.20)", color: "white" } : { borderColor: "transparent", color: "white" }}>Contact Information</a>
+              {[
+                { id: "introduction", label: "Introduction" },
+                { id: "data-collection", label: "Data Collection" },
+                { id: "use-of-data", label: "Use of Data" },
+                { id: "children-info", label: "Children's Information" },
+                { id: "contact-info", label: "Contact Information" },
+              ].map(({ id, label }) => (
+                <button
+                  key={id}
+                  onClick={() => scrollTo(id)}
+                  className="text-left block w-full px-3 py-2 rounded-md border-l-4 transition-all duration-200 hover:bg-white/10 hover:translate-x-1"
+                  style={
+                    active === id
+                      ? { borderColor: "#d6b25e", backgroundColor: "rgba(0,0,0,0.20)", color: "white" }
+                      : { borderColor: "transparent", color: "white" }
+                  }
+                >
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
         </motion.aside>
 
-        {/* CONTENT */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -148,21 +180,28 @@ export default function PrivacyPolicy() {
           className="px-2 sm:px-4 py-2 leading-relaxed"
           style={{ color: "#6b4b3e" }}
         >
-          <h2 id="introduction" className="font-serif text-2xl sm:text-3xl font-bold mb-8 scroll-mt-32" style={{ color: "#7b2d1f" }}>
+          <h2
+            id="introduction"
+            className="font-serif text-2xl sm:text-3xl font-bold mb-8 scroll-mt-28"
+            style={{ color: "#7b2d1f" }}
+          >
             Welcome to our privacy policy!
           </h2>
-          {/* <GoldenDivider /> */}
           <p className="mb-6 text-sm sm:text-base">
             At Curely, we take your privacy seriously. This policy outlines how we collect, use, and protect your personal information when you interact with our website or services.
           </p>
           <p className="mb-10 text-sm sm:text-base">
             We are committed to maintaining transparency about how data is handled and ensuring that your trust in our platform is respected at every step.
           </p>
-           <GoldenDivider />
-          <h3 id="data-collection" className="font-serif text-xl sm:text-2xl font-bold mb-3 scroll-mt-32" style={{ color: "#7b1f14" }}>
+          <GoldenDivider />
+
+          <h3
+            id="data-collection"
+            className="font-serif text-xl sm:text-2xl font-bold mb-3 scroll-mt-28"
+            style={{ color: "#7b1f14" }}
+          >
             Data Collection
           </h3>
-          
           <p className="mb-4 text-sm sm:text-base">
             We collect information to provide better services, improve user experience, and maintain platform security.
           </p>
@@ -186,12 +225,14 @@ export default function PrivacyPolicy() {
             <li>External service providers</li>
           </ul>
 
-
           <GoldenDivider />
-          <h3 id="use-of-data" className="font-serif text-xl sm:text-2xl font-bold mb-3 scroll-mt-32" style={{ color: "#7b1f14" }}>
+          <h3
+            id="use-of-data"
+            className="font-serif text-xl sm:text-2xl font-bold mb-3 scroll-mt-28"
+            style={{ color: "#7b1f14" }}
+          >
             Use of Data
           </h3>
-          {/* <GoldenDivider /> */}
           <p className="mb-4 text-sm sm:text-base">
             Information collected is used strictly to operate, improve, and secure our services.
           </p>
@@ -201,24 +242,30 @@ export default function PrivacyPolicy() {
             <li>Improving website performance and usability</li>
             <li>Legal and regulatory compliance</li>
           </ul>
-            
-             <GoldenDivider />
-          <h3 id="children-info" className="font-serif text-xl sm:text-2xl font-bold mb-3 scroll-mt-32" style={{ color: "#7b1f14" }}>
+
+          <GoldenDivider />
+          <h3
+            id="children-info"
+            className="font-serif text-xl sm:text-2xl font-bold mb-3 scroll-mt-28"
+            style={{ color: "#7b1f14" }}
+          >
             {"Children's Information"}
           </h3>
-          
           <p className="mb-6 text-sm sm:text-base">
             Our services are not directed toward children under the age of 13. We do not knowingly collect personal information from minors.
           </p>
           <p className="mb-10 text-sm sm:text-base">
             If we become aware that a child has provided personal information, we will take immediate steps to remove such data from our records.
           </p>
-          
-           <GoldenDivider />
-          <h3 id="contact-info" className="font-serif text-xl sm:text-2xl font-bold mb-3 scroll-mt-32" style={{ color: "#7b1f14" }}>
+
+          <GoldenDivider />
+          <h3
+            id="contact-info"
+            className="font-serif text-xl sm:text-2xl font-bold mb-3 scroll-mt-28"
+            style={{ color: "#7b1f14" }}
+          >
             Contact Information
           </h3>
-          
           <div className="pt-2">
             <p className="text-sm sm:text-base mb-3" style={{ color: "#7b5a4c" }}>
               If you have any questions, concerns, or requests related to this Privacy Policy, please contact our support team.

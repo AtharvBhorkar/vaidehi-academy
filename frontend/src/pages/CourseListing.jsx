@@ -794,17 +794,7 @@ const AllCoursesPage = () => {
                 <div className="w-14 h-14 bg-[#FDFCF7] rounded-full flex items-center justify-center mb-5 border border-[#E2D4A6]">
                   <Search className="w-5 h-5 text-stone-300" />
                 </div>
-                <h3 className="text-xl font-bold text-[#2D2417] mb-2">No Shastras Found</h3>
-                <p className="text-stone-500 italic mb-2 text-sm">Try adjusting your filters to find what you seek.</p>
-                <p className="text-sm text-stone-400 mb-6">
-                  {courses.length === 0
-                    ? "There are no active courses available right now."
-                    : `${courses.length} course${courses.length !== 1 ? "s" : ""} fetched — none match current filters.`}
-                </p>
-                <button onClick={resetFilters}
-                  className="px-7 py-2.5 bg-[#74271E] text-white rounded-xl text-xs font-bold uppercase tracking-widest">
-                  Reset All Filters
-                </button>
+                <h3 className="text-xl font-bold text-[#2D2417] mb-2">No Shastras Found</h3> 
               </div>
             )}
 

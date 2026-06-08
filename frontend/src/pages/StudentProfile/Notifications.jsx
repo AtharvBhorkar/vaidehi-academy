@@ -33,7 +33,6 @@ const Notifications = () => {
   const [total, setTotal] = useState(0);
   const navigate = useNavigate();
 
-  // Notification categories
   const categories = [
     { id: "all", label: "All" },
     { id: "payment", label: "Payments" },
@@ -42,7 +41,6 @@ const Notifications = () => {
     { id: "others", label: "Others" },
   ];
 
-  // Get category icon
   const getCategoryIcon = (type) => {
     switch (type?.toLowerCase()) {
       case "payment":
@@ -56,7 +54,6 @@ const Notifications = () => {
     }
   };
 
-  // Get category color
   const getCategoryColor = (type) => {
     switch (type?.toLowerCase()) {
       case "payment":
@@ -70,7 +67,6 @@ const Notifications = () => {
     }
   };
 
-  // ── Fetch notifications from backend ──────────────────────────────
   useEffect(() => {
     fetchNotifications();
   }, []);
@@ -84,16 +80,13 @@ const Notifications = () => {
       params.append("page", page.toString());
 
       const res = await api.get(`/student/notifications?${params.toString()}`);
-      // Backend returns: { success: true, data: [...] }
       const raw = res.data?.data || [];
       const paginationData = res.data?.pagination || {};
 
-      // Update pagination state
       setTotalPages(paginationData.pages || 1);
       setTotal(paginationData.total || 0);
       setCurrentPage(paginationData.page || 1);
 
-      // Normalize backend fields → component fields
       const normalized = raw.map((n) => ({
         id: n._id,
         title: n.title,
@@ -119,19 +112,16 @@ const Notifications = () => {
     }
   };
 
-  // ── Mark single notification as read ──────────────────────────────
   const toggleReadStatus = async (id) => {
     const notif = notifications.find((n) => n.id === id);
     if (!notif) return;
 
-    // Optimistic UI update
     setNotifications((prev) =>
       prev.map((n) => (n.id === id ? { ...n, unread: !n.unread } : n)),
     );
 
     try {
       if (notif.unread) {
-        // Call student-specific endpoint
         await api.patch(`/student/notifications/${id}/read`);
       }
     } catch (err) {
@@ -143,21 +133,17 @@ const Notifications = () => {
     }
   };
 
-  // ── Mark all as read ───────────────────────────────────────────────
   const markAllRead = async () => {
-    // Optimistic UI update
     setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
 
     try {
       await api.patch("/student/notifications/read-all");
     } catch (err) {
       console.error("Failed to mark all as read:", err);
-      // Refetch to restore correct state
       fetchNotifications();
     }
   };
 
-  // ── Handle notification click ────────────────────────────────────────
   const handleNotificationClick = (notification) => {
     setSelectedNotification(notification);
     if (notification.unread) {
@@ -165,7 +151,6 @@ const Notifications = () => {
     }
   };
 
-  // ── Handle action click ─────────────────────────────────────────────
   const handleActionClick = (e, actionUrl) => {
     e.stopPropagation();
     if (actionUrl) {
@@ -174,7 +159,6 @@ const Notifications = () => {
     }
   };
 
-  // ── Filter ─────────────────────────────────────────────────────────
   const filtered = notifications.filter((n) => {
     const matchesSearch =
       n.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -189,10 +173,8 @@ const Notifications = () => {
     return matchesSearch && matchesCategory && matchesTab;
   });
 
-  // Get unread count
   const unreadCount = notifications.filter((n) => n.unread).length;
 
-  // ── Relative time helper ─────────────────────────────────────────
   const timeAgo = (dateStr) => {
     if (!dateStr) return "Just now";
     const diff = Math.floor((Date.now() - new Date(dateStr)) / 1000);
@@ -202,12 +184,10 @@ const Notifications = () => {
     return `${Math.floor(diff / 86400)}d ago`;
   };
 
-  // Format notification details for display
   const formatDetails = (notification) => {
     const details = [];
     const { metadata, type, subType, actionUrl } = notification;
 
-    // Add user details if available (student's own info)
     if (metadata?.userDetails) {
       const user = metadata.userDetails;
       details.push({ label: "Name", value: user.name || "N/A", isBold: true });
@@ -217,7 +197,6 @@ const Notifications = () => {
       }
     }
 
-    // Add type info
     details.push({
       label: "Category",
       value: type?.replace("_", " ").toUpperCase() || "N/A",
@@ -227,7 +206,6 @@ const Notifications = () => {
       value: subType?.replace("_", " ") || "Notification",
     });
 
-    // Add metadata fields
     if (metadata) {
       if (metadata.courseId)
         details.push({
@@ -250,7 +228,6 @@ const Notifications = () => {
         details.push({ label: "Response", value: metadata.response });
     }
 
-    // Add timestamp
     if (notification.createdAt) {
       details.push({
         label: "Received",
@@ -261,7 +238,6 @@ const Notifications = () => {
     return details;
   };
 
-  // ── Render ─────────────────────────────────────────────────────────
   return (
     <div className="max-w-4xl mx-auto antialiased">
       {/* Header */}
@@ -285,7 +261,6 @@ const Notifications = () => {
         </button>
       </div>
 
-      {/* Category Filter */}
       <div className="flex flex-wrap gap-2 mb-6">
         {categories.map((cat) => (
           <button
@@ -307,7 +282,6 @@ const Notifications = () => {
         ))}
       </div>
 
-      {/* Filter & Search */}
       <div className="flex flex-col sm:flex-row gap-4 mb-8 items-center">
         <div className="flex bg-white/50 backdrop-blur-sm border border-gray-200 p-1.5 rounded-2xl w-full sm:w-auto shadow-sm">
           {["All", "Unread"].map((tab) => (
@@ -344,9 +318,7 @@ const Notifications = () => {
         </div>
       </div>
 
-      {/* Main List */}
       <div className="bg-white border border-gray-100 rounded-[2rem] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-        {/* Loading State */}
         {loading && (
           <div className="py-24 flex flex-col items-center justify-center gap-3 text-gray-400">
             <Loader2 size={36} className="animate-spin text-[#74271E]" />
@@ -354,7 +326,6 @@ const Notifications = () => {
           </div>
         )}
 
-        {/* Error State */}
         {!loading && error && (
           <div className="py-24 flex flex-col items-center justify-center text-center px-6 gap-3">
             <p className="text-red-500 font-semibold">{error}</p>
@@ -367,7 +338,6 @@ const Notifications = () => {
           </div>
         )}
 
-        {/* Notifications List */}
         {!loading && !error && (
           <AnimatePresence mode="popLayout">
             {filtered.length > 0 ? (
@@ -383,12 +353,10 @@ const Notifications = () => {
                   } ${notif.unread ? "bg-[#c9a050]/5" : "hover:bg-gray-50/80"}`}
                   onClick={() => handleNotificationClick(notif)}
                 >
-                  {/* Unread accent bar */}
                   {notif.unread && (
                     <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#c9a050] rounded-r-full" />
                   )}
 
-                  {/* Category Icon */}
                   <div
                     className={`mt-1 p-3 rounded-2xl shrink-0 transition-all duration-500 ${
                       notif.unread
@@ -434,7 +402,6 @@ const Notifications = () => {
                       </p>
                     )}
 
-                    {/* Action hint for unread */}
                     {notif.unread && (
                       <span className="text-[10px] text-[#c9a050] font-medium mt-2 block opacity-0 group-hover:opacity-100 transition-opacity">
                         Click to mark as read
@@ -442,7 +409,6 @@ const Notifications = () => {
                     )}
                   </div>
 
-                  {/* Unread indicator dot */}
                   {notif.unread && (
                     <div className="w-2 h-2 bg-[#c9a050] rounded-full mt-2" />
                   )}
@@ -465,7 +431,6 @@ const Notifications = () => {
         )}
       </div>
 
-      {/* NOTIFICATION DETAILS MODAL */}
       <AnimatePresence>
         {selectedNotification && (
           <div
@@ -479,7 +444,6 @@ const Notifications = () => {
               onClick={(e) => e.stopPropagation()}
               className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden"
             >
-              {/* Modal Header */}
               <div className="bg-gradient-to-r from-[#74271E] to-[#5a1b14] p-6 text-white">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
@@ -508,7 +472,6 @@ const Notifications = () => {
                 </div>
               </div>
 
-              {/* Modal Body */}
               <div className="p-6">
                 <div className="mb-4">
                   <p className="text-sm text-gray-600 mb-2 font-medium">
@@ -519,7 +482,6 @@ const Notifications = () => {
                   </p>
                 </div>
 
-                {/* Details */}
                 <div className="border-t border-gray-100 pt-4">
                   <p className="text-sm text-gray-600 mb-3 font-medium">
                     Details
@@ -552,7 +514,6 @@ const Notifications = () => {
                   </div>
                 </div>
 
-                {/* Actions */}
                 <div className="flex gap-3 mt-6">
                   <button
                     onClick={() => setSelectedNotification(null)}
@@ -567,7 +528,6 @@ const Notifications = () => {
         )}
       </AnimatePresence>
 
-      {/* PAGINATION */}
       {!loading && !error && totalPages > 1 && (
         <div className="flex items-center justify-between mt-6 px-2">
           <div className="text-sm text-gray-500">
@@ -590,8 +550,6 @@ const Notifications = () => {
             >
               <ChevronLeft size={20} />
             </button>
-
-            {/* Page numbers */}
             <div className="flex items-center gap-1">
               {Array.from({ length: totalPages }, (_, i) => i + 1).map(
                 (page) => (

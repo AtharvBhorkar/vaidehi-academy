@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   MdSearch,
   MdAdd,
@@ -7,6 +7,11 @@ import {
   MdDelete,
   MdAutoStories,
   MdTranslate,
+  MdAccessTime,
+  MdPerson,
+  MdLanguage,
+  MdSignalCellularAlt,
+  MdMenuBook,
 } from "react-icons/md";
 import { getAllStaff } from "../../lib/api";
 import AddCourse from "./AddCourse";
@@ -18,6 +23,163 @@ import {
   toggleCourseStatus,
 } from "../../lib/api";
 
+/* ─── Decorative SVG motifs (identical to FacultyManagement) ─── */
+const MandalaRing = ({ size = 120, opacity = 0.08, className = "" }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 120 120"
+    className={`pointer-events-none select-none ${className}`}
+    style={{ opacity }}
+  >
+    <circle
+      cx="60"
+      cy="60"
+      r="55"
+      fill="none"
+      stroke="#D4AF37"
+      strokeWidth="0.8"
+      strokeDasharray="4 3"
+    />
+    <circle
+      cx="60"
+      cy="60"
+      r="44"
+      fill="none"
+      stroke="#D4AF37"
+      strokeWidth="0.5"
+    />
+    <circle
+      cx="60"
+      cy="60"
+      r="32"
+      fill="none"
+      stroke="#D4AF37"
+      strokeWidth="0.8"
+      strokeDasharray="2 4"
+    />
+    <circle
+      cx="60"
+      cy="60"
+      r="18"
+      fill="none"
+      stroke="#D4AF37"
+      strokeWidth="0.5"
+    />
+    {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => (
+      <line
+        key={i}
+        x1="60"
+        y1="5"
+        x2="60"
+        y2="22"
+        stroke="#D4AF37"
+        strokeWidth="0.7"
+        transform={`rotate(${deg} 60 60)`}
+      />
+    ))}
+    {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => (
+      <polygon
+        key={i}
+        points="60,26 63,34 57,34"
+        fill="#D4AF37"
+        transform={`rotate(${deg} 60 60)`}
+      />
+    ))}
+  </svg>
+);
+
+const DiamondDivider = () => (
+  <div className="flex items-center gap-2 my-1">
+    <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]/40" />
+    <div className="w-1.5 h-1.5 bg-[#D4AF37] rotate-45 flex-shrink-0" />
+    <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[#D4AF37]/40" />
+  </div>
+);
+
+const CornerOrnament = ({ position = "tl", size = 28 }) => {
+  const corners = {
+    tl: "top-0 left-0",
+    tr: "top-0 right-0 rotate-90",
+    br: "bottom-0 right-0 rotate-180",
+    bl: "bottom-0 left-0 -rotate-90",
+  };
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 28 28"
+      className={`absolute ${corners[position]} pointer-events-none select-none`}
+      style={{ opacity: 0.35 }}
+    >
+      <path
+        d="M2 2 L14 2 L2 14 Z"
+        fill="none"
+        stroke="#D4AF37"
+        strokeWidth="1"
+      />
+      <path d="M2 2 L8 2 L2 8 Z" fill="#D4AF37" />
+      <circle cx="16" cy="16" r="1.5" fill="#D4AF37" />
+    </svg>
+  );
+};
+
+/* ─── Stat Card ─── */
+const StatCard = ({
+  label,
+  value,
+  icon: Icon,
+  pct,
+  sub,
+  delay = 0,
+  barColor,
+}) => (
+  <motion.div
+    initial={{ opacity: 0, y: 24, scale: 0.95 }}
+    animate={{ opacity: 1, y: 0, scale: 1 }}
+    transition={{ delay, type: "spring", stiffness: 260, damping: 22 }}
+    className="relative overflow-hidden rounded-2xl bg-[#FBF4E2] border border-[#D4AF37]/20"
+    style={{
+      boxShadow:
+        "0 4px 24px rgba(107,29,20,0.08), inset 0 1px 0 rgba(212,175,55,0.15)",
+    }}
+  >
+    <div className="absolute inset-0 bg-gradient-to-br from-[#D4AF37]/5 via-transparent to-[#6b1d14]/5 pointer-events-none" />
+    <CornerOrnament position="tl" size={22} />
+    <CornerOrnament position="br" size={22} />
+    <div className="px-5 pt-5 pb-4">
+      <div className="flex justify-between items-center mb-3">
+        <p className="text-[10px] uppercase tracking-widest font-black text-[#856966]">
+          {label}
+        </p>
+        <div
+          className="w-9 h-9 rounded-xl bg-[#6b1d14] flex items-center justify-center shadow-md"
+          style={{ boxShadow: "0 4px 12px rgba(107,29,20,0.35)" }}
+        >
+          <Icon size={16} className="text-[#D4AF37]" />
+        </div>
+      </div>
+      <motion.p
+        key={value}
+        initial={{ scale: 1.3, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        className="text-3xl font-black text-[#6b1d14] leading-none mb-3"
+      >
+        {value}
+      </motion.p>
+      <div className="h-1 w-full rounded-full bg-[#D4AF37]/20 overflow-hidden">
+        <div
+          className="h-1 rounded-full transition-all duration-700"
+          style={{ width: `${pct}%`, background: barColor || "#6b1d14" }}
+        />
+      </div>
+      <p className="text-[10px] text-[#856966] mt-1.5 font-medium">{sub}</p>
+    </div>
+    <div className="h-0.5 w-full bg-gradient-to-r from-[#6b1d14]/60 via-[#D4AF37] to-[#6b1d14]/60" />
+  </motion.div>
+);
+
+/* ══════════════════════════════════════════════ */
 const CourseManagement = () => {
   const initialForm = {
     title: "",
@@ -43,23 +205,17 @@ const CourseManagement = () => {
     instructor: "",
   };
 
-  /* ================= STATE ================= */
-
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [loading, setLoading] = useState(true);
   const [savingCourse, setSavingCourse] = useState(false);
   const [error, setError] = useState("");
   const [staffList, setStaffList] = useState([]);
-
   const [courses, setCourses] = useState([]);
-
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editId, setEditId] = useState(null);
   const [form, setForm] = useState(initialForm);
   const [hasPendingCurriculum, setHasPendingCurriculum] = useState(false);
-
-  /* ================= FETCH COURSES ================= */
 
   const fetchCourses = async () => {
     setLoading(true);
@@ -67,13 +223,12 @@ const CourseManagement = () => {
       const response = await getAllCoursesForAdmin();
       const payload = response?.data ?? response;
       const data = Array.isArray(payload) ? payload : payload?.data || [];
-
       const formatted = data.map((course, index) => ({
         id: course._id || index,
         title: course.title,
         description: course.description,
         faculty: course.instructor?.name || "",
-        instructor: course.instructor?._id || "", // ✅ ADD THIS
+        instructor: course.instructor?._id || "",
         level: course.level || "Beginner",
         dur: course.duration,
         mode: course.mode,
@@ -91,17 +246,11 @@ const CourseManagement = () => {
       }));
       setCourses(formatted);
     } catch (err) {
-      console.error("Failed to fetch courses:", err);
       setError("Failed to load courses. Please try again.");
     } finally {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    fetchCourses();
-    fetchStaff();
-  }, []);
 
   const fetchStaff = async () => {
     try {
@@ -113,17 +262,25 @@ const CourseManagement = () => {
     }
   };
 
-  /* ================= FILTER ================= */
+  useEffect(() => {
+    fetchCourses();
+    fetchStaff();
+  }, []);
 
-  const filteredCourses = useMemo(() => {
-    return courses.filter(
-      (c) =>
-        c.title.toLowerCase().includes(search.toLowerCase()) &&
-        (filter === "All" || c.status === filter),
-    );
-  }, [search, filter, courses]);
+  const filteredCourses = useMemo(
+    () =>
+      courses.filter(
+        (c) =>
+          c.title.toLowerCase().includes(search.toLowerCase()) &&
+          (filter === "All" || c.status === filter),
+      ),
+    [search, filter, courses],
+  );
 
-  /* ================= ACTIONS ================= */
+  const total = courses.length;
+  const published = courses.filter((c) => c.status === "Published").length;
+  const draft = courses.filter((c) => c.status === "Draft").length;
+  const pct = (n) => (total ? Math.round((n / total) * 100) : 0);
 
   const openAdd = () => {
     setEditId(null);
@@ -132,9 +289,7 @@ const CourseManagement = () => {
   };
 
   const openEdit = (course) => {
-    console.log("Opening edit for course:", course);
     setEditId(course.id);
-    // Parse curriculum if it's a string, otherwise use as-is
     let curriculumText = "";
     if (course.curriculum) {
       if (typeof course.curriculum === "string") {
@@ -144,88 +299,66 @@ const CourseManagement = () => {
             null,
             2,
           );
-        } catch (e) {
+        } catch {
           curriculumText = course.curriculum;
         }
       } else if (Array.isArray(course.curriculum)) {
-        // Even if array is empty, we need to show it as JSON string
         curriculumText = JSON.stringify(course.curriculum, null, 2);
       }
     }
-    console.log("curriculumText:", curriculumText);
-    console.log("batchSchedule:", course.batchSchedule);
-
-    // First set the form data
     setForm({
       ...initialForm,
       ...course,
       duration: course.dur || course.duration || "",
-      curriculumText: curriculumText,
+      curriculumText,
       batchSchedule: course.batchSchedule || [],
     });
-
-    // Then open the drawer after a small delay to ensure state is updated
-    setTimeout(() => {
-      setDrawerOpen(true);
-    }, 100);
+    setTimeout(() => setDrawerOpen(true), 100);
   };
-
-  /* ================= SAVE COURSE ================= */
-  // In CourseManagement.jsx — replace the saveCourse payload section with this:
 
   const saveCourse = async (e) => {
     e.preventDefault();
-
-    // Check for pending curriculum items
     if (hasPendingCurriculum) {
       setError(
         "Please click 'Add Module' to save your curriculum module before submitting.",
       );
       return;
     }
-
     setSavingCourse(true);
     setError("");
-
     try {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      if (form.startDate) {
-        const sd = new Date(form.startDate);
-        if (sd < today) {
-          setError("Start date must be upcoming (today or later).");
-          setSavingCourse(false);
-          return;
-        }
+      if (form.startDate && new Date(form.startDate) < today) {
+        setError("Start date must be today or later.");
+        setSavingCourse(false);
+        return;
       }
-      if (form.endDate) {
-        const ed = new Date(form.endDate);
-        if (ed < today) {
-          setError("End date must be upcoming (today or later).");
-          setSavingCourse(false);
-          return;
-        }
+      if (form.endDate && new Date(form.endDate) < today) {
+        setError("End date must be today or later.");
+        setSavingCourse(false);
+        return;
       }
-      if (form.startDate && form.endDate) {
-        const sd = new Date(form.startDate);
-        const ed = new Date(form.endDate);
-        if (ed < sd) {
-          setError("End date cannot be before start date.");
-          setSavingCourse(false);
-          return;
-        }
+      if (
+        form.startDate &&
+        form.endDate &&
+        new Date(form.endDate) < new Date(form.startDate)
+      ) {
+        setError("End date cannot be before start date.");
+        setSavingCourse(false);
+        return;
       }
+
       const payload = new FormData();
       payload.append("title", form.title);
       payload.append("description", form.description);
       payload.append("syllabus", form.syllabus || "");
-      // Parse curriculumText to curriculum array
       let curriculumData = [];
       if (form.curriculumText) {
         try {
           curriculumData = JSON.parse(form.curriculumText);
-        } catch (err) {
-          console.error("Invalid curriculum JSON:", err);
+        } catch {
+          /* invalid */
         }
       }
       payload.append("curriculum", JSON.stringify(curriculumData));
@@ -234,8 +367,6 @@ const CourseManagement = () => {
       payload.append("mode", form.mode);
       payload.append("price", Number(form.price));
       payload.append("level", form.level);
-
-      // ✅ language → JSON stringified array (validator parses JSON.parse on string)
       const langs =
         typeof form.language === "string"
           ? form.language
@@ -246,30 +377,18 @@ const CourseManagement = () => {
             ? form.language
             : ["Sanskrit"];
       payload.append("language", JSON.stringify(langs));
-
-      // ✅ dates → ISO 8601 format
-      if (form.startDate) {
+      if (form.startDate)
         payload.append("startDate", new Date(form.startDate).toISOString());
-      }
-      if (form.endDate) {
+      if (form.endDate)
         payload.append("endDate", new Date(form.endDate).toISOString());
-      }
-
-      // ✅ batch schedule
       payload.append("batchSchedule", JSON.stringify(form.batchSchedule || []));
-
-      // ✅ Image file
-      if (form.imageFile) {
-        payload.append("image", form.imageFile);
-      }
-
+      if (form.imageFile) payload.append("image", form.imageFile);
       if (form.video1File) payload.append("video1", form.video1File);
       if (form.video2File) payload.append("video2", form.video2File);
 
       if (editId) {
         const response = await updateCourse(editId, payload);
         const updated = response?.data?.data || response?.data;
-
         setCourses((prev) =>
           prev.map((c) =>
             c.id === editId
@@ -277,7 +396,6 @@ const CourseManagement = () => {
                   ...c,
                   title: updated.title,
                   description: updated.description,
-                  // ✅ Extract strings, never store objects
                   faculty: updated.instructor?.name || updated.faculty || "",
                   instructor:
                     updated.instructor?._id || updated.instructor || "",
@@ -301,63 +419,52 @@ const CourseManagement = () => {
           setSavingCourse(false);
           return;
         }
-
         const response = await createCourse(payload);
         const created = response?.data?.data || response?.data;
-
-        const newCourse = {
-          id: created._id,
-          title: created.title,
-          description: created.description,
-          faculty: created.instructor?.name || created.faculty || "",
-          instructor: created.instructor?._id || created.instructor || "",
-          level: created.level || "Beginner",
-          dur: created.duration,
-          mode: created.mode,
-          price: created.price,
-          status: created.status === "ACTIVE" ? "Published" : "Draft",
-          image: created.image?.url || "",
-          language: created.language,
-          syllabus: created.syllabus,
-          startDate: created.startDate?.split("T")[0] || "",
-          endDate: created.endDate?.split("T")[0] || "",
-          icon: <MdTranslate />,
-        };
-
-        setCourses((prev) => [newCourse, ...prev]);
+        setCourses((prev) => [
+          {
+            id: created._id,
+            title: created.title,
+            description: created.description,
+            faculty: created.instructor?.name || created.faculty || "",
+            instructor: created.instructor?._id || created.instructor || "",
+            level: created.level || "Beginner",
+            dur: created.duration,
+            mode: created.mode,
+            price: created.price,
+            status: created.status === "ACTIVE" ? "Published" : "Draft",
+            image: created.image?.url || "",
+            language: created.language,
+            syllabus: created.syllabus,
+            startDate: created.startDate?.split("T")[0] || "",
+            endDate: created.endDate?.split("T")[0] || "",
+            icon: <MdTranslate />,
+          },
+          ...prev,
+        ]);
       }
-
       setDrawerOpen(false);
       setEditId(null);
       setForm(initialForm);
     } catch (err) {
-      console.error("Save course error:", err);
       const validationErrors = err?.response?.data?.errors;
-      let msg;
-      if (
+      const msg =
         validationErrors &&
         Array.isArray(validationErrors) &&
         validationErrors.length > 0
-      ) {
-        msg = validationErrors.join(", ");
-      } else {
-        msg =
-          err?.response?.data?.message ||
-          err?.response?.data?.errors?.[0]?.message ||
-          "Failed to save course. Please try again.";
-      }
+          ? validationErrors.join(", ")
+          : err?.response?.data?.message ||
+            "Failed to save course. Please try again.";
       setError(msg);
     } finally {
       setSavingCourse(false);
     }
   };
 
-  /* ================= TOGGLE STATUS ================= */
   const toggleStatus = async (id) => {
     try {
       const response = await toggleCourseStatus(id);
-      const newStatus = response?.data?.status; // "ACTIVE" | "INACTIVE"
-
+      const newStatus = response?.data?.status;
       setCourses((prev) =>
         prev.map((c) =>
           c.id === id
@@ -375,105 +482,200 @@ const CourseManagement = () => {
         ),
       );
     } catch (err) {
-      console.error("Toggle status error:", err);
       setError("Failed to update course status.");
     }
   };
 
-  /* ================= DELETE ================= */
   const deleteCourseItem = async (id) => {
     if (!window.confirm("Are you sure you want to delete this course?")) return;
-
     try {
       await deleteCourse(id);
       setCourses((prev) => prev.filter((c) => c.id !== id));
     } catch (err) {
-      console.error("Delete course error:", err);
       setError("Failed to delete course.");
     }
   };
 
-  /* ================= UI ================= */
-
-  if (loading) {
+  /* ─── Loading ─── */
+  if (loading)
     return (
-      <div className="flex justify-center py-40">
+      <div
+        className="min-h-screen flex flex-col items-center justify-center gap-4"
+        style={{
+          background:
+            "radial-gradient(ellipse at 20% 10%,#f0d9a8 0%,#F3E6C9 40%,#ecdbb8 100%)",
+        }}
+      >
         <motion.div
           animate={{ rotate: 360 }}
-          transition={{ repeat: Infinity, duration: 1.4 }}
-          className="w-14 h-14 border-4 border-[#D1B062] border-t-[#6b1d14] rounded-full"
+          transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+          className="w-9 h-9 rounded-full border-[3px] border-[#E8D5A3] border-t-[#6b1d14]"
         />
+        <p className="text-[#856966] text-sm font-black tracking-widest uppercase">
+          Loading courses…
+        </p>
       </div>
     );
-  }
 
+  /* ─── Render ─── */
   return (
-    <main className="w-full bg-[#F3E6C9] p-6 space-y-8">
-      {/* HEADER */}
-      <div className="relative rounded-3xl overflow-hidden text-white shadow-lg">
-        <div className="absolute inset-0 bg-gradient-to-r from-[#6b1d14] via-[#7a2318] to-[#6b1d14]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(209,176,98,0.22),transparent_60%)]" />
-        <div className="relative px-6 md:px-8 py-6 md:py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/10 flex items-center justify-center text-xl md:text-2xl">
-              <MdAutoStories />
+    <main
+      className="min-h-screen p-4 md:p-6 space-y-8"
+      style={{
+        background:
+          "radial-gradient(ellipse at 20% 10%,#f0d9a8 0%,#F3E6C9 40%,#ecdbb8 100%)",
+      }}
+    >
+      {/* ─── HEADER ─── */}
+      <div
+        className="relative overflow-hidden rounded-3xl px-8 py-10 text-white shadow-2xl"
+        style={{
+          background:
+            "linear-gradient(135deg,#4a0f0a 0%,#6b1d14 45%,#7e2419 100%)",
+        }}
+      >
+        {/* Glow blobs */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute -top-12 -left-12 w-56 h-56 rounded-full bg-[#D4AF37]/20 blur-3xl" />
+          <div className="absolute bottom-0 right-0 w-72 h-40 rounded-full bg-[#D4AF37]/10 blur-2xl" />
+        </div>
+        <MandalaRing
+          size={280}
+          opacity={0.07}
+          className="absolute -right-10 -top-10"
+        />
+        <MandalaRing
+          size={160}
+          opacity={0.06}
+          className="absolute left-4 bottom-0 translate-y-1/2"
+        />
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent" />
+        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent" />
+
+        <div className="relative flex justify-between items-center flex-wrap gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 mb-2">
+              <div className="h-px w-8 bg-[#D4AF37]" />
+              <span className="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37] font-bold">
+                Academy Portal
+              </span>
             </div>
-            <div>
-              <h1 className="text-xl md:text-3xl font-black tracking-tight">
-                Course Management
-              </h1>
-              <p className="text-xs md:text-sm text-white/80">
-                Create, edit and publish academy courses with ease.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={openAdd}
-              className="flex items-center gap-2 bg-[#d6b15c] text-[#4a2b07] px-4 md:px-5 py-2 rounded-xl font-semibold shadow hover:scale-105 transition"
+            <h1
+              className="text-3xl md:text-4xl font-black tracking-tight"
+              style={{ textShadow: "0 2px 12px rgba(0,0,0,0.3)" }}
             >
-              <MdAdd /> <span className="hidden sm:inline">Add Course</span>
-              <span className="sm:hidden">New</span>
-            </button>
+              Course Management
+            </h1>
+            <p className="text-sm text-white/70 font-medium">
+              Create, edit and publish academy courses with ease
+            </p>
           </div>
+
+          <motion.button
+            onClick={openAdd}
+            whileHover={{
+              scale: 1.05,
+              boxShadow: "0 8px 28px rgba(212,175,55,0.45)",
+            }}
+            whileTap={{ scale: 0.96 }}
+            className="flex items-center gap-2 px-6 py-3 rounded-2xl font-black text-sm shadow-lg"
+            style={{
+              background:
+                "linear-gradient(135deg,#D4AF37 0%,#e6c85a 50%,#D4AF37 100%)",
+              color: "#4a0f0a",
+              boxShadow:
+                "0 4px 16px rgba(212,175,55,0.35), inset 0 1px 0 rgba(255,255,255,0.25)",
+            }}
+          >
+            <MdAdd size={18} />
+            Add Course
+          </motion.button>
         </div>
       </div>
 
-      {/* ERROR BANNER */}
-      {error && (
-        <div className="bg-red-100 text-red-700 border border-red-300 px-4 py-3 rounded-xl">
-          {error}
-          <button
-            className="ml-4 text-xs underline"
-            onClick={() => setError("")}
-          >
-            Dismiss
-          </button>
-        </div>
-      )}
+      {/* ─── STATS ─── */}
+      <div className="grid sm:grid-cols-3 gap-4 -mt-10 relative z-10">
+        <StatCard
+          label="Total Courses"
+          value={total}
+          icon={MdMenuBook}
+          pct={100}
+          sub={`${published} published`}
+          delay={0.05}
+          barColor="#6b1d14"
+        />
+        <StatCard
+          label="Published"
+          value={published}
+          icon={MdAutoStories}
+          pct={pct(published)}
+          sub={`${pct(published)}% of total`}
+          delay={0.1}
+          barColor="#15803d"
+        />
+        <StatCard
+          label="Drafts"
+          value={draft}
+          icon={MdTranslate}
+          pct={pct(draft)}
+          sub={`${pct(draft)}% of total`}
+          delay={0.15}
+          barColor="#b45309"
+        />
+      </div>
 
-      {/* SEARCH + FILTER */}
-      <div className="bg-[#FBF4E2] rounded-2xl p-6 space-y-4">
-        <div className="relative">
-          <MdSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-[#856966]" />
+      {/* ─── ERROR ─── */}
+      <AnimatePresence>
+        {error && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="flex items-center justify-between bg-red-50 border border-red-200 rounded-2xl px-5 py-3 text-red-600 font-semibold text-sm shadow"
+          >
+            <span className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-red-500 flex-shrink-0" />
+              {error}
+            </span>
+            <button
+              onClick={() => setError("")}
+              className="text-xs underline ml-4"
+            >
+              Dismiss
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ─── TOOLBAR ─── */}
+      <div className="flex items-center flex-wrap gap-3">
+        <div className="relative flex-1 min-w-[200px] max-w-sm">
+          <MdSearch
+            size={16}
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#856966] pointer-events-none"
+          />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search course..."
-            className="w-full pl-10 py-3 rounded-xl bg-white outline-none"
+            placeholder="Search by title…"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#FBF4E2] border-2 border-[#D4AF37]/30 focus:border-[#D4AF37] focus:outline-none text-[#6b1d14] placeholder-[#856966]/50 text-sm font-medium shadow-sm transition"
           />
         </div>
-
-        <div className="flex gap-3">
+        <div className="flex gap-1.5 bg-[#FBF4E2] border border-[#D4AF37]/25 rounded-xl p-1 shadow-sm">
           {["All", "Published", "Draft"].map((tab) => (
             <button
               key={tab}
               onClick={() => setFilter(tab)}
-              className={`px-5 py-2 rounded-lg text-sm font-semibold ${
+              className="px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-all"
+              style={
                 filter === tab
-                  ? "bg-[#6b1d14] text-white"
-                  : "text-[#6b1d14] border border-[#D1B062]/40"
-              }`}
+                  ? {
+                      background: "linear-gradient(135deg,#4a0f0a,#6b1d14)",
+                      color: "#D4AF37",
+                      boxShadow: "0 2px 8px rgba(107,29,20,0.3)",
+                    }
+                  : { background: "transparent", color: "#856966" }
+              }
             >
               {tab}
             </button>
@@ -481,198 +683,59 @@ const CourseManagement = () => {
         </div>
       </div>
 
-      {/* EMPTY STATE */}
+      {/* ─── EMPTY STATE ─── */}
       {filteredCourses.length === 0 && (
-        <div className="text-center py-20 text-[#856966]">
-          <MdAutoStories className="mx-auto text-5xl mb-3 opacity-40" />
-          <p className="text-lg font-semibold">No courses found</p>
-        </div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center py-20"
+        >
+          <div className="w-16 h-16 rounded-2xl bg-[#FBF4E2] border border-[#D4AF37]/25 flex items-center justify-center mx-auto mb-4 shadow text-3xl">
+            📚
+          </div>
+          <p className="text-lg font-black text-[#6b1d14]/60">
+            No courses found
+          </p>
+          <p className="text-sm text-[#856966] mt-1">
+            {search || filter !== "All"
+              ? "Try adjusting your search or filters"
+              : "Get started by creating your first course"}
+          </p>
+          {!search && filter === "All" && (
+            <motion.button
+              onClick={openAdd}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="mt-4 px-6 py-2.5 rounded-xl font-black text-sm text-[#D4AF37]"
+              style={{
+                background: "linear-gradient(135deg,#4a0f0a,#6b1d14)",
+                boxShadow: "0 4px 16px rgba(107,29,20,0.3)",
+              }}
+            >
+              Create New Course
+            </motion.button>
+          )}
+        </motion.div>
       )}
 
-      {/* GRID */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-        {filteredCourses.map((course) => (
-          <div
-            key={course.id || course._id}
-            className="group rounded-3xl overflow-hidden shadow-lg bg-[#FBF4E2] hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1"
-          >
-            {/* Image / hero section */}
-            <div className="relative h-48 bg-gradient-to-br from-[#7a1f16] to-[#6b1d14]">
-              {course.imagePreview || course.image ? (
-                <img
-                  src={course.imagePreview || course.image}
-                  alt={course.title || "Course thumbnail"}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src =
-                      "https://via.placeholder.com/400x200?text=Course+Image";
-                  }}
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-white text-5xl opacity-80">
-                  {course.icon || "📚"}
-                </div>
-              )}
+      {/* ─── COURSE GRID ─── */}
+      {filteredCourses.length > 0 && (
+        <motion.div layout className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <AnimatePresence>
+            {filteredCourses.map((course) => (
+              <CourseCard
+                key={course.id || course._id}
+                course={course}
+                onEdit={() => openEdit(course)}
+                onDelete={() => deleteCourseItem(course.id || course._id)}
+                onToggle={() => toggleStatus(course.id || course._id)}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      )}
 
-              {/* Status badge */}
-              <div className="absolute top-3 left-3">
-                <span
-                  className={`text-xs font-semibold px-3 py-1.5 rounded-full shadow-lg ${
-                    course.status === "Published"
-                      ? "bg-[#6b1d14] text-white"
-                      : "bg-[#EFE3D5] text-[#6b1d14]"
-                  }`}
-                >
-                  {course.status || "Draft"}
-                </span>
-              </div>
-
-              {/* Mode badge (optional) */}
-              {course.mode && (
-                <div className="absolute top-3 right-3">
-                  <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-[#6b1d14] shadow-lg">
-                    {course.mode}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Content section */}
-            <div className="p-5 bg-[#FBF4E2] space-y-4">
-              {/* Title and description */}
-              <div>
-                <h3 className="text-lg font-bold text-[#6b1d14] leading-tight line-clamp-2">
-                  {course.title || "Untitled Course"}
-                </h3>
-                <p className="text-sm text-[#856966] mt-2 line-clamp-2">
-                  {course.description || "No description available"}
-                </p>
-              </div>
-
-              {/* Tags row */}
-              <div className="flex flex-wrap items-center gap-2">
-                {course.level && (
-                  <span className="text-xs font-medium text-[#6b1d14] bg-white/80 px-3 py-1.5 rounded-full shadow-sm">
-                    {course.level}
-                  </span>
-                )}
-                {course.duration && (
-                  <span className="text-xs font-medium text-[#6b1d14] bg-white/80 px-3 py-1.5 rounded-full shadow-sm">
-                    {course.duration}
-                  </span>
-                )}
-                {!course.level && !course.duration && (
-                  <span className="text-xs text-[#856966]">
-                    No details available
-                  </span>
-                )}
-              </div>
-
-              {/* Price and faculty */}
-              <div className="flex items-center justify-between border-t border-[#E6D9C4] pt-3">
-                <div>
-                  <div className="text-sm text-[#856966]">Faculty</div>
-                  <div className="text-sm font-semibold text-[#6b1d14]">
-                    {course.faculty || "Faculty Not Assigned"}
-                  </div>
-                </div>
-                <div className="text-right">
-                  <div className="text-sm text-[#856966]">Price</div>
-                  <div className="text-lg font-extrabold text-[#6b1d14]">
-                    ₹
-                    {course.price
-                      ? Number(course.price).toLocaleString("en-IN")
-                      : "—"}
-                  </div>
-                </div>
-              </div>
-
-              {/* Action buttons */}
-              <div className="flex items-center justify-between pt-2">
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => openEdit(course)}
-                    className="p-2.5 bg-white rounded-xl border border-[#E6D9C4] text-[#6b1d14] hover:bg-[#EFE3D5] hover:border-[#6b1d14] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#6b1d14] focus:ring-offset-2"
-                    aria-label="Edit course"
-                    title="Edit course"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-5 w-5"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                      />
-                    </svg>
-                  </button>
-                  <button
-                    onClick={() => deleteCourseItem(course.id || course._id)}
-                    className="p-2.5 bg-white rounded-xl border border-[#E6D9C4] text-[#6b1d14] hover:bg-red-50 hover:border-red-500 hover:text-red-600 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
-                    aria-label="Delete course"
-                    title="Delete course"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-5 w-5"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                      />
-                    </svg>
-                  </button>
-                </div>
-
-                <button
-                  onClick={() => toggleStatus(course.id || course._id)}
-                  className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 transform active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 ${
-                    course.status === "Published"
-                      ? "bg-[#6b1d14] text-white hover:bg-[#6b1d14] focus:ring-[#6b1d14]"
-                      : "text-[#6b1d14] bg-white border border-white hover:border-[#6b1d14] focus:ring-[#6b1d14]"
-                  }`}
-                  aria-pressed={course.status === "Published"}
-                >
-                  {course.status === "Published" ? "Published" : "Publish"}
-                </button>
-              </div>
-            </div>
-          </div>
-        ))}
-
-        {/* Empty state */}
-        {filteredCourses.length === 0 && (
-          <div className="col-span-full text-center py-16 px-4">
-            <div className="bg-[#FBF4E2] rounded-3xl p-12 max-w-md mx-auto">
-              <div className="text-6xl mb-4">📚</div>
-              <h3 className="text-xl font-bold text-[#6b1d14] mb-2">
-                No Courses Found
-              </h3>
-              <p className="text-[#856966] mb-6">
-                Get started by creating your first course
-              </p>
-              <button
-                onClick={openAdd}
-                className="px-6 py-3 bg-[#6b1d14] text-white rounded-xl font-semibold hover:bg-[#8b2d21] transition-colors"
-              >
-                Create New Course
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-
+      {/* ─── DRAWER ─── */}
       <AddCourse
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
@@ -688,5 +751,267 @@ const CourseManagement = () => {
     </main>
   );
 };
+
+/* ══════════════════════════════════════════════════
+   COURSE CARD
+══════════════════════════════════════════════════ */
+function CourseCard({ course, onEdit, onDelete, onToggle }) {
+  const isPublished = course.status === "Published";
+  const initials = course.title
+    ? course.title
+        .split(" ")
+        .map((w) => w[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase()
+    : "CR";
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 28, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.94, y: -10 }}
+      whileHover={{ y: -4, boxShadow: "0 16px 48px rgba(107,29,20,0.18)" }}
+      transition={{ type: "spring", stiffness: 280, damping: 26 }}
+      className="relative overflow-hidden rounded-3xl bg-[#FBF4E2] border border-[#D4AF37]/25 flex flex-col"
+      style={{
+        boxShadow:
+          "0 4px 20px rgba(107,29,20,0.09), inset 0 1px 0 rgba(212,175,55,0.12)",
+      }}
+    >
+      {/* Gold top stripe */}
+      <div className="h-1 w-full bg-gradient-to-r from-[#6b1d14] via-[#D4AF37] to-[#6b1d14] flex-shrink-0" />
+
+      {/* Warm gradient wash */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#D4AF37]/6 via-transparent to-[#6b1d14]/4 pointer-events-none" />
+
+      {/* Corner ornaments */}
+      <CornerOrnament position="tl" size={22} />
+      <CornerOrnament position="br" size={22} />
+
+      {/* Mandala bg */}
+      <MandalaRing
+        size={130}
+        opacity={0.045}
+        className="absolute -right-8 -bottom-8"
+      />
+
+      {/* ─── IMAGE / HERO ─── */}
+      <div className="relative h-44 overflow-hidden flex-shrink-0 bg-[#EFE3D5]">
+        {course.imagePreview || course.image ? (
+          <img
+            src={course.imagePreview || course.image}
+            alt={course.title || "Course thumbnail"}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.style.display = "none";
+            }}
+          />
+        ) : (
+          <div
+            className="w-full h-full flex items-center justify-center"
+            style={{
+              background: "linear-gradient(135deg,#EFE3D5 0%,#e0d0bb 100%)",
+            }}
+          >
+            <div
+              className="w-16 h-16 rounded-2xl flex items-center justify-center text-lg font-black text-[#D4AF37]"
+              style={{
+                background: "linear-gradient(135deg,#6b1d14,#9a2a1f)",
+                boxShadow: "0 4px 16px rgba(107,29,20,0.35)",
+              }}
+            >
+              {initials}
+            </div>
+          </div>
+        )}
+        {/* gradient overlay */}
+        {(course.imagePreview || course.image) && (
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top,rgba(107,29,20,0.45) 0%,transparent 55%)",
+            }}
+          />
+        )}
+
+        {/* Status badge */}
+        <div className="absolute top-3 left-3 z-10">
+          <span
+            className="text-[9px] font-black tracking-widest uppercase px-2.5 py-1 rounded-full inline-flex items-center gap-1"
+            style={
+              isPublished
+                ? {
+                    background: "rgba(107,29,20,0.88)",
+                    color: "#D4AF37",
+                    border: "1px solid rgba(212,175,55,0.35)",
+                    backdropFilter: "blur(6px)",
+                  }
+                : {
+                    background: "rgba(251,244,226,0.92)",
+                    color: "#856966",
+                    border: "1px solid rgba(209,176,98,0.3)",
+                    backdropFilter: "blur(6px)",
+                  }
+            }
+          >
+            <span
+              className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+              style={{ background: isPublished ? "#D4AF37" : "#856966" }}
+            />
+            {course.status || "Draft"}
+          </span>
+        </div>
+
+        {/* Mode badge */}
+        {course.mode && (
+          <div className="absolute top-3 right-3 z-10">
+            <span
+              className="text-[9px] font-black tracking-widest uppercase px-2.5 py-1 rounded-full"
+              style={{
+                background: "rgba(251,244,226,0.92)",
+                color: "#6b1d14",
+                border: "1px solid rgba(209,176,98,0.3)",
+                backdropFilter: "blur(6px)",
+              }}
+            >
+              {course.mode}
+            </span>
+          </div>
+        )}
+
+        {/* Edit / Delete */}
+        <div className="absolute bottom-3 right-3 z-10 flex gap-2">
+          <motion.button
+            onClick={onEdit}
+            whileHover={{ scale: 1.15 }}
+            whileTap={{ scale: 0.85 }}
+            className="w-8 h-8 rounded-xl flex items-center justify-center shadow-lg transition"
+            style={{ background: "rgba(251,244,226,0.92)", color: "#1d4ed8" }}
+            title="Edit course"
+          >
+            <MdEdit size={15} />
+          </motion.button>
+          <motion.button
+            onClick={onDelete}
+            whileHover={{ scale: 1.15 }}
+            whileTap={{ scale: 0.85 }}
+            className="w-8 h-8 rounded-xl flex items-center justify-center shadow-lg transition"
+            style={{ background: "rgba(251,244,226,0.92)", color: "#dc2626" }}
+            title="Delete course"
+          >
+            <MdDelete size={15} />
+          </motion.button>
+        </div>
+      </div>
+
+      {/* ─── CONTENT ─── */}
+      <div className="relative p-5 flex flex-col gap-3 flex-1">
+        {/* Title + description */}
+        <div>
+          <h3 className="font-black text-[#6b1d14] text-base leading-tight line-clamp-2">
+            {course.title || "Untitled Course"}
+          </h3>
+          <p className="text-xs text-[#856966] mt-1 line-clamp-2 leading-relaxed">
+            {course.description || "No description available"}
+          </p>
+        </div>
+
+        <DiamondDivider />
+
+        {/* Meta chips */}
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            { icon: MdSignalCellularAlt, val: course.level },
+            { icon: MdAccessTime, val: course.dur || course.duration },
+            {
+              icon: MdLanguage,
+              val: Array.isArray(course.language)
+                ? course.language.join(", ")
+                : course.language,
+            },
+          ]
+            .filter((m) => m.val)
+            .map(({ icon: Icon, val }, i) => (
+              <span
+                key={i}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold"
+                style={{
+                  background: "#D4AF37]/10",
+                  backgroundColor: "rgba(212,175,55,0.1)",
+                  color: "#6b1d14",
+                  border: "1px solid rgba(212,175,55,0.2)",
+                }}
+              >
+                <Icon size={10} />
+                {val}
+              </span>
+            ))}
+        </div>
+
+        {/* Faculty + price row */}
+        <div className="flex items-center justify-between pt-3 mt-auto border-t border-[#D4AF37]/20">
+          <div className="flex items-center gap-2 min-w-0">
+            <div
+              className="w-7 h-7 rounded-lg bg-[#6b1d14] flex items-center justify-center flex-shrink-0"
+              style={{ boxShadow: "0 2px 8px rgba(107,29,20,0.3)" }}
+            >
+              <MdPerson size={13} className="text-[#D4AF37]" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[9px] text-[#856966] leading-none uppercase tracking-wider font-bold">
+                Faculty
+              </p>
+              <p className="text-xs font-black text-[#6b1d14] truncate">
+                {course.faculty || "Not Assigned"}
+              </p>
+            </div>
+          </div>
+          <div className="text-right flex-shrink-0">
+            <p className="text-[9px] text-[#856966] leading-none uppercase tracking-wider font-bold">
+              Price
+            </p>
+            <p className="text-lg font-black text-[#6b1d14]">
+              {course.price
+                ? `₹${Number(course.price).toLocaleString("en-IN")}`
+                : "Free"}
+            </p>
+          </div>
+        </div>
+
+        {/* Publish toggle */}
+        <motion.button
+          onClick={onToggle}
+          whileHover={
+            isPublished
+              ? { scale: 1.02, boxShadow: "0 8px 24px rgba(107,29,20,0.25)" }
+              : { scale: 1.02 }
+          }
+          whileTap={{ scale: 0.97 }}
+          className="w-full py-2.5 rounded-xl font-black text-xs uppercase tracking-widest transition-all"
+          style={
+            isPublished
+              ? {
+                  background:
+                    "linear-gradient(135deg,#4a0f0a 0%,#6b1d14 50%,#7e2419 100%)",
+                  color: "#D4AF37",
+                  boxShadow: "0 4px 14px rgba(107,29,20,0.28)",
+                }
+              : {
+                  background: "#EFE3D5",
+                  color: "#6b1d14",
+                  border: "1px solid rgba(209,176,98,0.3)",
+                }
+          }
+        >
+          {isPublished ? "✓ Published" : "Publish Course"}
+        </motion.button>
+      </div>
+    </motion.div>
+  );
+}
 
 export default CourseManagement;
