@@ -593,7 +593,7 @@ export default function Contact() {
               <Lotus />
               <span
                 style={{
-                  fontSize: "3em",
+                  fontSize: "2em",
                   letterSpacing: ".25em",
                   color: "#e1b27c",
                   fontWeight: 700,

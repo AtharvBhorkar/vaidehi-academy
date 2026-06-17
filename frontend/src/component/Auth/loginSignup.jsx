@@ -347,11 +347,11 @@ const AuthPage = () => {
             <Particles />
 
             {/* Logo chip — clicking navigates to home */}
-            <div className="absolute top-8 left-8 md:top-10 md:left-10 z-30">
+            <div className="absolute top-4 left-8 md:top-10 md:left-10 z-30">
               <motion.button
                 whileHover={{scale:1.04,y:-1}}
                 onClick={() => navigate('/')}
-                className="flex items-center gap-3 w-fit p-3 rounded-2xl cursor-pointer"
+                className="flex items-center gap-3 w-fit p-2 ml-7 md:ml-0 rounded-2xl cursor-pointer"
                 style={{
                   background:'rgba(242,230,217,0.1)',
                   backdropFilter:'blur(20px)',
